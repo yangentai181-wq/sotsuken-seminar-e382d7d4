@@ -1257,6 +1257,19 @@
       <nav class="v-nav" aria-label="研究管理の案内"><a href="#seminar-brief">ゼミ報告・相談</a><a href="#weekly-progress">今週の進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">研究概要</a><a href="#research-four-steps">4段階の現在地</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
     </header>
     <main>
+<!-- FOUR-GROUP-TASKS:START -->
+<section class="v-wrap v-section" id="ai-workbench" aria-labelledby="ai-workbench-title">
+<h2 id="ai-workbench-title">4群の実証へ：AI作業と判断の管理</h2>
+<p><strong>11用途・4群を実証対象とし、共通設定の成立範囲と限界を明らかにする</strong></p>
+<p>提出：1月18日（提出年は確認待ち） ／ 本人の時間：週2時間 ／ 更新：2026-11-07</p>
+<p>現在の方針は4群すべての実証です。下段の過去資料にある「1用途を選ぶ」は当時の案です。代表用途の検証だけで群全体の合格とはしません。保存・アーカイブは全群共通で確認します。</p>
+<p><strong>次の作業：P0の現状監査。</strong> この台帳は実装タスクの状態です。用途の品質合格や共有チェックとは別で、常時稼働・自動実験はまだ開始していません。</p>
+<div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>作業</th><th>状態</th><th>担当</th><th>依存</th><th>完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>着手可能</td><td>AI・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>未着手</td><td>AI・基盤</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>未着手</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>未着手</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>未着手</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>未着手</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>未着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
+<details><summary>本人の判断待ち・週2時間の使い方</summary><ul><li>提出年の確認</li><li>計算・API予算と利用端末</li><li>予備実験後の評価基準・最終評価範囲の承認</li></ul>
+<p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
+<p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
+</section>
+<!-- FOUR-GROUP-TASKS:END -->
       <section class="v-wrap v-section" id="seminar-brief" aria-labelledby="seminar-brief-title">
         <div class="v-heading"><h2 id="seminar-brief-title">ゼミ報告と相談したいこと</h2><p>2026年10月21日更新 · 10月19日までの実験記録を整理</p></div>
         <div class="brief-intro">
@@ -1407,8 +1420,12 @@
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <div class="v-heading"><h2 id="research-log-title">研究ログ</h2><p>いつ、何を進めたか</p></div>
 <p class="log-intro">成果と、その時点で残った課題を日付ごとに記録します。各日付を開くと、作業内容と資料を確認できます。</p>
-<p class="log-meta">18件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">19件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
+<details class="log-day" id="log-day-2026-11-07"><summary><time datetime="2026-11-07">2026.11.07</time><span>1件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261107-four-group-foundation"><span class="log-category">マスタ整備</span><h3>4群の実証へAI作業台帳と管理欄を整備</h3><p>11用途・4群を対象とする方針を先頭に示し、依存関係・担当・完了条件を持つ9タスクの台帳とHTML生成・検証コマンドを整備。本人の週2時間と判断待ちを明記しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> P0の現状監査から着手する段階。評価器・実験ランナー・常時稼働は未実装。提出年と計算/API予算は確認待ち。共有チェックは変更していません。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業と判断の管理 →</a></div><span>記録追加：2026-11-07</span></div></article>
+</div></details>
 <details class="log-day" id="log-day-2026-10-21"><summary><time datetime="2026-10-21">2026.10.21</time><span>1件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
 <article class="log-entry" id="log-20261021-seminar-brief"><span class="log-category">マスタ整備</span><h3>ゼミ報告の要点と相談3点をマスタ先頭へ整理</h3><p>11用途の評価案、軽量化の予備比較、形状特徴追加の4建物比較、色データの判断訂正を先頭に要約。卒論の中心用途・分類改善の範囲・品質目標と部材の評価範囲を相談3点としてまとめ、Jevの人工文による比較を補足にしました。10月19日の保存済み結果を整理したもので、新しい実験は行っていません。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 主用途と卒論の範囲は相談前。品質基準は暫定で、形状特徴の継続条件を満たす候補は0件。写真RGBの分類効果、未使用建物での最終評価、Jevの実データ接続は未確認です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-brief">ゼミ報告と相談事項 →</a></div><span>記録追加：2026-10-21</span></div></article>
