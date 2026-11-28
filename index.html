@@ -1254,24 +1254,58 @@
       <p class="v-eyebrow">研究管理マスタ <span>建築点群リサーチ</span></p>
       <h1>点群データの効果的なリダクション手法についての研究</h1>
       <p class="v-lead">研究課題、進捗、比較実験、論文執筆までをこのページで管理します。</p>
-      <nav class="v-nav" aria-label="研究管理の案内"><a href="#seminar-brief">ゼミ報告・相談</a><a href="#weekly-progress">今週の進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">研究概要</a><a href="#research-four-steps">4段階の現在地</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
+      <nav class="v-nav" aria-label="研究管理の案内"><a href="#seminar-brief">ゼミ報告・相談</a><a href="#ai-workbench">AI作業台帳</a><a href="#weekly-progress">これまでの進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">研究概要</a><a href="#research-four-steps">10月19日の4段階</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
     </header>
     <main>
-<!-- FOUR-GROUP-TASKS:START -->
-<section class="v-wrap v-section" id="ai-workbench" aria-labelledby="ai-workbench-title">
-<h2 id="ai-workbench-title">4群の実証へ：AI作業と判断の管理</h2>
-<p><strong>11用途・4群を実証対象とし、共通設定の成立範囲と限界を明らかにする</strong></p>
-<p>提出：1月18日（提出年は確認待ち） ／ 本人の時間：週2時間 ／ 更新：2026-11-07</p>
-<p>現在の方針は4群すべての実証です。下段の過去資料にある「1用途を選ぶ」は当時の案です。代表用途の検証だけで群全体の合格とはしません。保存・アーカイブは全群共通で確認します。</p>
-<p><strong>次の作業：P0の現状監査。</strong> この台帳は実装タスクの状態です。用途の品質合格や共有チェックとは別で、常時稼働・自動実験はまだ開始していません。</p>
-<div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>作業</th><th>状態</th><th>担当</th><th>依存</th><th>完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>着手可能</td><td>AI・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>未着手</td><td>AI・基盤</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>未着手</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>未着手</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>未着手</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>未着手</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>未着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
-<details><summary>本人の判断待ち・週2時間の使い方</summary><ul><li>提出年の確認</li><li>計算・API予算と利用端末</li><li>予備実験後の評価基準・最終評価範囲の承認</li></ul>
-<p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
-<p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
-</section>
-<!-- FOUR-GROUP-TASKS:END -->
       <section class="v-wrap v-section" id="seminar-brief" aria-labelledby="seminar-brief-title">
-        <div class="v-heading"><h2 id="seminar-brief-title">ゼミ報告と相談したいこと</h2><p>2026年10月21日更新 · 10月19日までの実験記録を整理</p></div>
+        <div class="v-heading"><h2 id="seminar-brief-title">ゼミ報告と相談したいこと</h2><p>2026年11月28日更新</p></div>
+        <div class="brief-intro" id="seminar-opening-comparison">
+          <h3>11月30日のゼミでは、照合済みの人工開口8組を説明します。</h3>
+          <p>人工の窓・ドア各1形状から4組ずつ作り、同じ格子・同じ点数で、選ぶ点が異なる2種類の間引きを比べました。比較の基準として無削減も測りました。</p>
+          <p>幅・高さの誤差がともに10&nbsp;mm以内だったのは、無削減8/8組、均一間引き8/8組、形状特徴を考慮した間引き7/8組。位置合わせの3指標（並進・回転・四隅のずれ）をすべて満たしたのは、どの方式も0/8組でした。寸法と位置は別々に評価する必要があります。</p>
+          <p><strong>夜間の追加検証9件は、ゼミで説明する8組には加えません。</strong></p>
+        </div>
+        <h3 id="seminar-overnight">夜間の人工データ追加検証9件</h3>
+        <p>メッシュ・梁・管・室・分類の5件と、図面・変化検出・保存・探索課題の採点の4件で、保存した結果を別の計算で確かめました。</p>
+        <div class="brief-results">
+          <article class="seminar-card">
+            <h3>面の復元・構造・流体・音響</h3>
+            <p>撮影方向に相当する情報を使うと、窓・ドアともに開口を誤って横切る検査線は162本から0本に減りました。復元面の位置精度は暫定基準に未達です。</p>
+            <p>梁・管・室は各1形状で、無削減と間引き2方式の結果が一致しました。</p>
+          </article>
+          <article class="seminar-card">
+            <h3>図面・変化検出・分類</h3>
+            <p>幅が合っていても、図面の開口端がずれる例を確認しました。変化検出は、位置合わせのずれの残り方で結果が変わりました。</p>
+            <p>分類では、部材の点が失われる場合と、残った点がすべて誤分類される場合を区別できました。</p>
+          </article>
+          <article class="seminar-card">
+            <h3>保存・探索課題の採点</h3>
+            <p>ファイルの照合値が正しくても、属性の欠落や元の点との対応の誤りを検出できました。保存時の必須項目は未確定です。</p>
+            <p>探索課題で未回答者を見落とさないために、回答と参加予定表を突き合わせる必要がありました。</p>
+          </article>
+        </div>
+        <h3 id="seminar-research-status">現在の到達点</h3>
+        <ul>
+          <li><strong>G1 寸法・位置合わせ。</strong>追加の人工開口1対を通常経路Bで比較し、独立照合済みです。幅の誤差は無削減＋0.86&nbsp;mm、均一間引き＋16.94&nbsp;mm、形状特徴を考慮した間引き−7.38&nbsp;mm。位置合わせの3指標を同時に満たした方式は0/3でした。既知姿勢経路Aは人工データでの通し試験と統括照合に合格し、準備完了です。保存済み研究データを使ったAの比較は本人承認待ちで、未実行です。</li>
+          <li><strong>G4 表示・共有。</strong>実機と人の回答待ちです。初回の点群表示の測定、画面取得の負荷を調べる実機比較、探索課題の実回答はいずれも0件です。</li>
+          <li><strong>P3 11用途の正式比較。</strong>未着手です。方式の採用や、複数用途で同じ設定を使えるかは未判定です。</li>
+        </ul>
+        <div class="brief-criteria" id="seminar-evidence-limits">
+          <p><strong>実測への適用は未検証。</strong>人工の窓・ドア各1形状、および人工の梁・管・室各1形状の結果は、実測や実建物へ一般化できません。<a href="#criteria-proposal">暫定基準</a>の数値は研究用で、実務上の妥当性は未検証です。この比較に向けた現地での採寸や点群取得は未実施です。</p>
+          <p>長谷川家住宅での実測比較は保留です。候補を選んだのは統括とSolで、本人は候補選定に関与していません。本人への資料照会は取り下げました（11月20日訂正）。</p>
+        </div>
+        <div class="seminar-next brief-questions" id="seminar-decisions">
+          <h3>本人の判断を待っている3点</h3>
+          <ol>
+            <li><strong>G1の追加試験を進めるか。</strong>承認後、Solが保存済みの同じ点を既知の正しい姿勢で重ね、3方式の寸法を測ります。統括が点と測り方をBと照合し、比較表を更新できれば完了です。</li>
+            <li><strong>G4の実機をいつ使えるか。</strong>サブ画面と作業時間が必要です。画面取得の負荷を全9対で確かめる場合は、観測だけで18分かかります。実機の記録と探索課題の実回答が揃った段階で、統括が照合します。</li>
+            <li><strong>11月30日のゼミで何を確認するか。</strong>人工データの結果を仮梗概にどこまで載せるか、追加するなら最低限何を示すか、提出指定は何かを先生に確認します。</li>
+          </ol>
+        </div>
+        <details class="report-detail" id="seminar-brief-archive">
+          <summary>過去のゼミ報告・相談（2026年10月21日）</summary>
+          <div>
+        <div class="v-heading"><h3>ゼミ報告と相談したいこと</h3><p>2026年10月21日更新 · 10月19日までの実験記録を整理</p></div>
         <div class="brief-intro">
           <p class="v-eyebrow">今回伝えること</p>
           <h3>用途別の評価案を具体化し、<br>実験で改善点と限界を切り分けました。</h3>
@@ -1316,10 +1350,26 @@
         </div>
         <details class="report-detail"><summary>補足：Jevによる要求読取りの予備実験</summary><div><p>利用者の文章から品質・速度・容量などの優先事項を読み取る補助として、確認処理付きJevを固定ルールと比較しました。人工の48文では48/48正答でした。ただし、実利用者による評価や点群の分類品質の改善を示す結果ではありません。</p><p>実測の品質基準を満たす候補がないため、点群処理への接続は保留しています。<a href="evidence/record-29.html">条件・結果・限界を見る →</a></p></div></details>
         <p class="v-note">次の作業案は先生との相談前の案です。今回の更新は保存済み結果の整理で、新しい点群実験は行っていません。詳しい経緯は下の進捗・研究ログから確認できます。</p>
+          </div>
+        </details>
       </section>
+<!-- FOUR-GROUP-TASKS:START -->
+<section class="v-wrap v-section" id="ai-workbench" aria-labelledby="ai-workbench-title">
+<h2 id="ai-workbench-title">4群の実証へ：AI作業と判断の管理</h2>
+<p><strong>11用途・4群を実証対象とし、共通設定の成立範囲と限界を明らかにする</strong></p>
+<p>提出：1月18日（提出年は確認待ち） ／ 本人の時間：週2時間 ／ 更新：2026-11-28</p>
+<p>現在の方針は4群すべての実証です。下段の過去資料にある「1用途を選ぶ」は当時の案です。代表用途の検証だけで群全体の合格とはしません。保存・アーカイブは全群共通で確認します。</p>
+<p><strong>現在の作業：着手可能・実行中の作業はありません</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
+<p><strong>P2-G4の保留理由</strong> 実機と人の回答待ち。初回の点群表示の測定、画面取得負荷の実機比較、探索課題の実回答はいずれも0件。</p>
+<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>Sol・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>Sol・統括</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>未着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
+<details><summary>本人の判断待ち・週2時間の使い方</summary><ul><li>G1の既知姿勢経路Aだけを保存済み研究データで実行するか</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li></ul>
+<p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
+<p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
+</section>
+<!-- FOUR-GROUP-TASKS:END -->
       <section class="v-wrap v-section" id="weekly-progress" aria-labelledby="weekly-progress-title">
         <div class="v-heading"><h2 id="weekly-progress-title">これまでの進捗</h2><p>2026年10月19日 ゼミ報告 · 10月12日 11時ごろ〜10月19日</p></div>
-        <div class="weekly-lead"><div><p class="v-eyebrow">各2写真で、調整用と検証用を分けて位置を補正しました</p><h3>6写真の補正前後を比較。<br>全体の改善とRGB採用増は確認できませんでした。</h3><p>72の対応候補を事前に分割し、32点で調整・34点で検証しました。検証RMSEは3写真で改善、2写真で悪化、1写真で横ばい。全体20.44→20.46px、RGBの最終採用は全3建物0→0点でした。</p></div><aside class="weekly-position"><span>いまの段階</span><strong>03 <span>位置補正の前後比較まで</span></strong><a href="#research-four-steps">4段階の現在地へ →</a></aside></div>
+        <div class="weekly-lead"><div><p class="v-eyebrow">各2写真で、調整用と検証用を分けて位置を補正しました</p><h3>6写真の補正前後を比較。<br>全体の改善とRGB採用増は確認できませんでした。</h3><p>72の対応候補を事前に分割し、32点で調整・34点で検証しました。検証RMSEは3写真で改善、2写真で悪化、1写真で横ばい。全体20.44→20.46px、RGBの最終採用は全3建物0→0点でした。</p></div><aside class="weekly-position"><span>10月19日時点</span><strong>03 <span>位置補正の前後比較まで</span></strong><a href="#research-four-steps">4段階の現在地へ →</a></aside></div>
         <div class="status-grid weekly-grid">
           <article class="seminar-card weekly-compact"><div class="weekly-card-head"><span>評価基準</span><span class="weekly-state">数値案・4群あり</span></div><h3>8系統を11用途に分けて整理</h3><p class="weekly-brief">必要情報・測り方・数値案・資源上限を11用途で整理。</p><details class="report-detail"><summary>取り組んだ内容を見る</summary><div><p>用途ごとに、残す情報・評価指標・独立した基準データ・未確定事項を記録しました。共通設定で群内の全用途を満たせるか、検証する方針も具体化しています。</p></div></details><p class="weekly-limit">到達点：品質・時間・容量の数値案と4群の仮説まで。基準の正式固定と実験での検証はこれからです。</p><div class="weekly-links"><a href="#research-four-steps">進め方と現在地を見る →</a></div></article>
           <article class="seminar-card weekly-compact"><div class="weekly-card-head"><span>根拠資料</span><span class="weekly-state">対応づけ済み</span></div><h3>21件を評価方法に対応づけ</h3><p class="weekly-brief">資料マップと、学術資料11件のやさしい説明を作成。</p><details class="report-detail"><summary>取り組んだ内容を見る</summary><div><p>論文・公式資料の使える根拠、該当箇所、適用限界を整理しました。21資料×11用途の対応マップと、学術資料11件のやさしいダイジェストをHTMLにまとめました。</p></div></details><p class="weekly-limit">確認の深さは資料ごとに異なります。全21件の全文精読を示すものではありません。</p><div class="weekly-links"><a href="evidence/sources-21.html">根拠資料と対応マップを開く →</a><a href="evidence/sources-21.html#paper-digest">論文のダイジェストを読む →</a></div></article>
@@ -1331,7 +1381,7 @@
       </section>
 
       <section class="v-wrap v-section" id="research-four-steps" aria-labelledby="four-steps-title">
-        <div class="v-heading"><h2 id="four-steps-title">4段階の進め方と現在地</h2><p>記録確認：2026年10月19日</p></div>
+        <div class="v-heading"><h2 id="four-steps-title">10月19日時点の4段階</h2><p>当時の進め方と記録</p></div>
         <div class="stage-now"><p class="stage-kicker">現在地 · 03の一部</p><h3>各2写真で位置補正を比較。RGB確保に残る制約を確認しました。</h3><p><strong>①は数値案まで、②は4群の仮説まで進みました。</strong>③は部材分類1対象・3方式を実測し、原因診断とRGB追加の4建物比較、RGB入力の問題の発見、3建物9写真との対応・RGB候補の取得と採用条件の適用、さらに各2写真の調整・検証を分けた補正前後比較まで進みました。全体の誤差改善は未確認で、採用RGBは前後とも0点です。分類品質の暫定基準は未達。残る代表用途の比較と④の最終選定はこれからです。</p></div>
         <p class="stage-hint">各段階を開くと、できたこと・次の作業・達成条件を確認できます。</p>
         <div class="stage-list">
@@ -1420,8 +1470,34 @@
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <div class="v-heading"><h2 id="research-log-title">研究ログ</h2><p>いつ、何を進めたか</p></div>
 <p class="log-intro">成果と、その時点で残った課題を日付ごとに記録します。各日付を開くと、作業内容と資料を確認できます。</p>
-<p class="log-meta">19件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">27件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
+<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>2件<span class="log-day-categories">実験準備・予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-g1-known-pose-preparation"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを準備し、人工データで照合</h3><p>読込みが止まる原因に対応し、人工データで保存点の統合から寸法の比較表までの通し試験と統括の別計算が合格しました。通常経路Bの保存済み入力と測り方を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 保存済み研究データでのAは本人承認待ちで未実行です。Aの数値結果と用途の判定は出ていません。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">G1の現在地 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-overnight-artificial-checks"><span class="log-category">予備実験</span><h3>夜間の人工データ追加検証9件とG1通常経路Bを照合</h3><p>夜間の追加検証9件の保存値を別計算で確かめました。窓・ドアとも視点情報で開口を横切る検査線は162本から0本になりましたが、面の位置精度は未達でした。梁・管・室では各1形状の固定条件で3方式が一致しました。別の人工開口1対では通常経路Bを独立照合し、位置合わせ3指標を同時に満たした方式は0/3でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 追加検証9件はゼミの人工開口8組とは別です。実測、G4の実機計測と実回答、P3の正式比較は未実施です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-overnight">夜間の追加検証 →</a></div><span>記録追加：2026-11-28</span></div></article>
+</div></details>
+<details class="log-day" id="log-day-2026-11-25"><summary><time datetime="2026-11-25">2026.11.25</time><span>1件<span class="log-day-categories">予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261125-eight-opening-pairs"><span class="log-category">予備実験</span><h3>人工開口8組の同点数比較を独立照合</h3><p>人工の窓・ドア各1形状から4組ずつ用意しました。幅と高さの誤差がともに10 mm以内だったのは、無削減8/8組、均一間引き8/8組、形状特徴を考慮した間引き7/8組。位置合わせの3指標の同時達成は全方式0/8組でした。保存結果を別計算で照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 独立照合は当初の期限後に行いました。人工の2形状での開発比較で、実測・実建物での性能や方式の一般的な優劣は未判定です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-opening-comparison">11月30日のゼミで説明する比較 →</a></div><span>記録追加：2026-11-28</span></div></article>
+</div></details>
+<details class="log-day" id="log-day-2026-11-22"><summary><time datetime="2026-11-22">2026.11.22</time><span>1件<span class="log-day-categories">実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261122-g4-live-test-handoff"><span class="log-category">実験準備</span><h3>G4の実機試験と探索課題の手順を照合</h3><p>初回表示の計測と画面取得の負荷比較について、固定入力、カメラ、9対18区間の割付を読み戻しました。人が部材を探す課題では、匿名割付と採点の準備を確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 実機の計測と人の回答は0件です。サブ画面、作業時間、表示内容の識別手順を決めてから実機で確かめます。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">表示・共有の現在地 →</a></div><span>記録追加：2026-11-28</span></div></article>
+</div></details>
+<details class="log-day" id="log-day-2026-11-21"><summary><time datetime="2026-11-21">2026.11.21</time><span>2件<span class="log-day-categories">実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261121-g1-g3-evaluators"><span class="log-category">実験準備</span><h3>G1・G2・G3の評価器で正解・失敗・欠測を確認</h3><p>寸法・位置、面・物理解析、部材分類の評価器を用意しました。設計値や解析式が既知の例、欠測や評価不能の例を照合し、分類では予測を元の点に戻して採点できることを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 評価器の動作確認までです。実建物での品質や未使用の建物での分類性能は未確認です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業台帳 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261121-common-experiment-runner"><span class="log-category">実験準備</span><h3>3方式の共通実験基盤を照合</h3><p>人工点群の固定条件で無削減・均一間引き・形状特徴を考慮した間引きを実行し、資源計測、保存結果の読戻し、中断からの再開、重複防止、上限での停止を確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 点選択と位置合わせの実行基盤を確認した段階です。方式ごとの用途品質は未判定です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業台帳 →</a></div><span>記録追加：2026-11-28</span></div></article>
+</div></details>
+<details class="log-day" id="log-day-2026-11-20"><summary><time datetime="2026-11-20">2026.11.20</time><span>2件<span class="log-day-categories">予備実験・評価設計</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261120-opening-diagnostics-and-field-correction"><span class="log-category">予備実験</span><h3>開口と分類の追加診断を照合し、実測候補の記述を訂正</h3><p>人工開口では復元面が開口を横切る回数と開口縁の法線の向きで、改善の判断が一致しない例を確認しました。既存点群の同一建物2区画では、保存された特徴を固定モデルへ入力した全320,458保持点の予測が保存済み予測と一致しました。長谷川家住宅は統括とSolが挙げた候補で、本人は候補選定に関与していないことを明記し、本人への資料照会を取り下げました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 誤分類の原因は未確定です。長谷川家住宅での実測比較は保留し、同じ対象の点群と独立した測線・寸法の対応が必要です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-evidence-limits">実測への適用範囲 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261120-eleven-use-audit"><span class="log-category">評価設計</span><h3>11用途の入力と評価条件を棚卸し</h3><p>11用途の入力、独立参照の有無、人が確認する項目を整理しました。部分的に重なる人工の点群1対で3方式を比べ、無削減を含めて位置合わせに課題が残ることを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 同じ対象の独立実測と未使用の評価対象、物理解析の試験条件、実機・人の評価が必要です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業台帳 →</a></div><span>記録追加：2026-11-28</span></div></article>
+</div></details>
 <details class="log-day" id="log-day-2026-11-07"><summary><time datetime="2026-11-07">2026.11.07</time><span>1件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
 <article class="log-entry" id="log-20261107-four-group-foundation"><span class="log-category">マスタ整備</span><h3>4群の実証へAI作業台帳と管理欄を整備</h3><p>11用途・4群を対象とする方針を先頭に示し、依存関係・担当・完了条件を持つ9タスクの台帳とHTML生成・検証コマンドを整備。本人の週2時間と判断待ちを明記しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> P0の現状監査から着手する段階。評価器・実験ランナー・常時稼働は未実装。提出年と計算/API予算は確認待ち。共有チェックは変更していません。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業と判断の管理 →</a></div><span>記録追加：2026-11-07</span></div></article>
@@ -1471,7 +1547,7 @@
 <div class="log-entry-foot"><div class="log-links"><a href="evidence/record-15.html">当時の確認結果 →</a></div><span>記録追加：2026-10-19</span></div></article>
 </div></details>
 </div>
-<p class="log-note">日付は記録で確認できた作業日です。過去分は後から整理した記録を含み、時刻は推測していません。現在の到達点は「4段階の現在地」、完了チェックは「チェックリスト」で確認できます。</p>
+<p class="log-note">日付は記録で確認できた作業日です。過去分は後から整理した記録を含み、時刻は推測していません。現在の到達点はページ先頭の「ゼミ報告と相談したいこと」、完了チェックは「チェックリスト」で確認できます。</p>
 <aside class="log-howto"><h3>ログを追加するとき</h3><p>Codexに「今日、○○を行った。結果は△△。ログに追加して」と伝えてください。マスタ更新時にも、作業日・成果・残る課題・資料を追記します。訂正は元の記録を残して追加します。</p></aside>
 </section>
 <!-- RESEARCH LOG END -->
