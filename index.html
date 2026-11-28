@@ -1286,7 +1286,7 @@
         </div>
         <h3 id="seminar-research-status">現在の到達点</h3>
         <ul>
-          <li><strong>G1 寸法・位置合わせ。</strong>追加の人工開口1対を通常経路Bで比較し、独立照合済みです。幅の誤差は無削減＋0.86&nbsp;mm、均一間引き＋16.94&nbsp;mm、形状特徴を考慮した間引き−7.38&nbsp;mm。位置合わせの3指標を同時に満たした方式は0/3でした。既知姿勢経路Aは人工データでの通し試験と統括照合に合格し、準備完了です。保存済み研究データを使ったAの比較は本人承認待ちで、未実行です。</li>
+          <li><strong>G1 寸法・位置合わせ。</strong>追加の人工開口1対を通常経路Bで比較し、独立照合済みです。幅の誤差は無削減＋0.86&nbsp;mm、均一間引き＋16.94&nbsp;mm、形状特徴を考慮した間引き−7.38&nbsp;mm。位置合わせの3指標を同時に満たした方式は0/3でした。既知姿勢経路Aは人工データでの通し試験と統括照合に合格し、準備完了です。保存済み研究データを使うA単独試験は本人が1回の実行を承認済みで、実行と照合の結果待ちです。</li>
           <li><strong>G4 表示・共有。</strong>実機と人の回答待ちです。初回の点群表示の測定、画面取得の負荷を調べる実機比較、探索課題の実回答はいずれも0件です。</li>
           <li><strong>P3 11用途の正式比較。</strong>未着手です。方式の採用や、複数用途で同じ設定を使えるかは未判定です。</li>
         </ul>
@@ -1295,9 +1295,9 @@
           <p>長谷川家住宅での実測比較は保留です。候補を選んだのは統括とSolで、本人は候補選定に関与していません。本人への資料照会は取り下げました（11月20日訂正）。</p>
         </div>
         <div class="seminar-next brief-questions" id="seminar-decisions">
-          <h3>本人の判断を待っている3点</h3>
+          <h3>本人との確認事項</h3>
           <ol>
-            <li><strong>G1の追加試験を進めるか。</strong>承認後、Solが保存済みの同じ点を既知の正しい姿勢で重ね、3方式の寸法を測ります。統括が点と測り方をBと照合し、比較表を更新できれば完了です。</li>
+            <li><strong>G1の追加試験は、本人が1回の実行を承認済みです。</strong>実行と照合の結果待ちです。Solが保存済みの同じ点を既知の正しい姿勢で重ねて3方式の寸法を測り、統括が点と測り方をBと照合して比較表を更新できれば完了です。</li>
             <li><strong>G4の実機をいつ使えるか。</strong>サブ画面と作業時間が必要です。画面取得の負荷を全9対で確かめる場合は、観測だけで18分かかります。実機の記録と探索課題の実回答が揃った段階で、統括が照合します。</li>
             <li><strong>11月30日のゼミで何を確認するか。</strong>人工データの結果を仮梗概にどこまで載せるか、追加するなら最低限何を示すか、提出指定は何かを先生に確認します。</li>
           </ol>
@@ -1362,7 +1362,7 @@
 <p><strong>現在の作業：着手可能・実行中の作業はありません</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
 <p><strong>P2-G4の保留理由</strong> 実機と人の回答待ち。初回の点群表示の測定、画面取得負荷の実機比較、探索課題の実回答はいずれも0件。</p>
 <div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>Sol・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>Sol・統括</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>未着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
-<details><summary>本人の判断待ち・週2時間の使い方</summary><ul><li>G1の既知姿勢経路Aだけを保存済み研究データで実行するか</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li></ul>
+<details><summary>本人との確認・週2時間の使い方</summary><ul><li>G1の既知姿勢経路Aは本人が1回の実行を承認済み。実行と照合の結果待ち</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li></ul>
 <p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
 <p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
 </section>
@@ -1470,9 +1470,11 @@
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <div class="v-heading"><h2 id="research-log-title">研究ログ</h2><p>いつ、何を進めたか</p></div>
 <p class="log-intro">成果と、その時点で残った課題を日付ごとに記録します。各日付を開くと、作業内容と資料を確認できます。</p>
-<p class="log-meta">27件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">28件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>2件<span class="log-day-categories">実験準備・予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>3件<span class="log-day-categories">実験準備・予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-g1-known-pose-approval"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを、保存済み研究データで1回行う承認を受領</h3><p>人工データでの準備完了後、保存済みの点を既知姿勢で重ねて3方式の寸法を測るA単独試験について、本人が1回の実行を承認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 実行と統括照合の結果待ちです。比較値の掲載と用途の判定は保留です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">G1の現在地 →</a><a href="#log-20261128-g1-known-pose-preparation">承認前の準備記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g1-known-pose-preparation"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを準備し、人工データで照合</h3><p>読込みが止まる原因に対応し、人工データで保存点の統合から寸法の比較表までの通し試験と統括の別計算が合格しました。通常経路Bの保存済み入力と測り方を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 保存済み研究データでのAは本人承認待ちで未実行です。Aの数値結果と用途の判定は出ていません。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">G1の現在地 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-overnight-artificial-checks"><span class="log-category">予備実験</span><h3>夜間の人工データ追加検証9件とG1通常経路Bを照合</h3><p>夜間の追加検証9件の保存値を別計算で確かめました。窓・ドアとも視点情報で開口を横切る検査線は162本から0本になりましたが、面の位置精度は未達でした。梁・管・室では各1形状の固定条件で3方式が一致しました。別の人工開口1対では通常経路Bを独立照合し、位置合わせ3指標を同時に満たした方式は0/3でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 追加検証9件はゼミの人工開口8組とは別です。実測、G4の実機計測と実回答、P3の正式比較は未実施です。</p>
