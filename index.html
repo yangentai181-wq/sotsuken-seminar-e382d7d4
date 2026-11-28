@@ -1034,26 +1034,61 @@ html { scroll-padding-top:56px; }
 .dashboard-decisions p b { color:#14594f; white-space:nowrap; }
 .dashboard-roadmap-items > summary, .dashboard-archive > summary { cursor:pointer; padding-block:10px; color:#123e3a; font-weight:750; }
 .dashboard-roadmap-items #goal-roadmap-checklist { padding-inline:0; }
-.dashboard-results h2, #research-log h2, #preparation-evidence h2 { margin:0 0 10px; color:#123e3a; font-size:clamp(22px,3vw,30px); }
-#latest-results-caveat { margin:0 0 14px; max-width:56rem; color:#334155; }
-.matrix-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; line-height:1.55; table-layout:fixed; }
-.matrix-table caption { text-align:left; color:#334155; font-weight:750; padding:0 0 6px; }
-.matrix-table th, .matrix-table td { border:1px solid #cbd9dc; padding:8px; vertical-align:top; overflow-wrap:anywhere; }
-.matrix-table thead th { background:#edf6f3; color:#123e3a; }
+.dashboard-results h2, #research-log h2, #preparation-evidence h2, .dashboard-glossary h2 { margin:0 0 10px; color:#123e3a; font-size:clamp(22px,3vw,30px); }
+.dashboard-results {
+  --matrix-text:#182b33; --matrix-muted:#394b55; --matrix-accent:#14594f;
+  --matrix-card:#fff; --matrix-alt:#f4f7f7; --matrix-panel:#edf5f3; --matrix-border:#becfce;
+  --matrix-fill:#19675b; --matrix-track:#cbdeda; --matrix-lead:#164c89; --matrix-lead-bg:#e5efff;
+  --state-comparable:#124b38; --state-comparable-bg:#dff3e8;
+  --state-baseline:#713f12; --state-baseline-bg:#fff0cc;
+  --state-no-difference:#264678; --state-no-difference-bg:#e5efff;
+  --state-unmeasured:#354158; --state-unmeasured-bg:#e9edf3;
+  color:var(--matrix-text);
+}
+.dashboard-results h2, .dashboard-results a { color:var(--matrix-accent); }
+.dashboard-results a { text-decoration:underline; text-underline-offset:2px; }
+.matrix-summary { margin-bottom:14px; padding:12px 16px; border:1px solid var(--matrix-border); border-radius:10px; background:var(--matrix-panel); }
+.matrix-summary h3 { margin:0; color:var(--matrix-accent); font-size:16px; }
+.matrix-summary ul { display:grid; gap:5px 24px; grid-template-columns:repeat(2,minmax(0,1fr)); padding-inline-start:18px; margin:6px 0 8px; font-size:13px; line-height:1.55; }
+.matrix-summary li::marker { color:var(--matrix-accent); }
+#latest-results-caveat { margin:0; color:var(--matrix-muted); font-size:12px; line-height:1.55; }
+.matrix-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; line-height:1.5; table-layout:fixed; }
+.matrix-table caption { text-align:left; color:var(--matrix-muted); font-weight:750; padding:0 0 5px; }
+.matrix-table th, .matrix-table td { border:1px solid var(--matrix-border); padding:7px 8px; vertical-align:top; overflow-wrap:anywhere; }
+.matrix-table thead th { background:var(--matrix-panel); color:var(--matrix-accent); }
 .matrix-table thead th:nth-child(1) { width:13%; }
-.matrix-table thead th:nth-child(2) { width:12%; }
-.matrix-table thead th:nth-child(n+3):nth-child(-n+5) { width:9%; }
-.matrix-table thead th:nth-child(6) { width:23%; }
-.matrix-table tbody { background:#fff; }
-.matrix-table tbody tr:nth-child(even) { background:#f6f9f8; }
-.matrix-table th small { display:block; color:#475569; }
-.matrix-state, .matrix-pass { font-weight:750; }
-.matrix-pass { font-variant-numeric:tabular-nums; }
+.matrix-table thead th:nth-child(2) { width:14%; }
+.matrix-table thead th:nth-child(n+3):nth-child(-n+5) { width:10%; }
+.matrix-table thead th:nth-child(6) { width:19%; }
+.matrix-table tbody { background:var(--matrix-card); }
+.matrix-table tbody tr:nth-child(even) { background:var(--matrix-alt); }
+.matrix-table th small { display:block; color:var(--matrix-muted); }
+.matrix-badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:12px; font-weight:750; color:var(--state-unmeasured); background:var(--state-unmeasured-bg); }
+.matrix-badge[data-state=comparable] { color:var(--state-comparable); background:var(--state-comparable-bg); }
+.matrix-badge[data-state=baseline_not_established] { color:var(--state-baseline); background:var(--state-baseline-bg); }
+.matrix-badge[data-state=no_difference] { color:var(--state-no-difference); background:var(--state-no-difference-bg); }
+.matrix-pass { display:block; font-weight:750; font-variant-numeric:tabular-nums; }
+.matrix-track { display:block; height:5px; margin-top:4px; border-radius:4px; background:var(--matrix-track); }
+.matrix-track > span { display:block; height:100%; border-radius:inherit; background:var(--matrix-fill); }
+.matrix-table td.matrix-method-leading { background:var(--matrix-lead-bg); color:var(--matrix-lead); }
+.matrix-method-leading .matrix-track > span { background:var(--matrix-lead); }
+.matrix-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .matrix-mobile-label { display:none; }
-.matrix-evidence p { margin:3px 0 0; }
-.matrix-sources { margin-top:10px; color:#334155; font-size:13px; }
-.matrix-source summary { cursor:pointer; padding:5px 0; }
+.matrix-check { color:var(--matrix-muted); font-weight:650; }
+.matrix-row-detail > summary, .matrix-source > summary { cursor:pointer; color:var(--matrix-accent); }
+.matrix-evidence p { margin:5px 0; }
+.matrix-evidence ul, .matrix-source ul { margin:5px 0 0; padding-inline-start:16px; }
+.matrix-legend, .matrix-source-list { margin-top:8px; padding:7px 10px; border:1px solid var(--matrix-border); border-radius:7px; background:var(--matrix-card); font-size:13px; }
+.matrix-legend > summary, .matrix-source-list > summary { color:var(--matrix-accent); font-weight:700; cursor:pointer; }
+.matrix-legend ul { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; padding:0; list-style:none; }
+.matrix-legend dl { margin:8px 0 0; }
+.matrix-legend dt { font-weight:750; }
+.matrix-legend dd { margin:0 0 6px; }
+.matrix-source > summary { padding-block:5px; }
 .matrix-source code { overflow-wrap:anywhere; }
+.dashboard-glossary dl { margin:0; color:#334155; font-size:14px; }
+.dashboard-glossary dt { font-weight:750; }
+.dashboard-glossary dd { margin:0 0 8px; }
 .log-archive { margin-top:10px; padding:6px 10px; border:1px solid #cbd9dc; border-radius:8px; background:#fff; }
 .log-archive > summary { color:#14594f; font-weight:700; cursor:pointer; }
 .dashboard-archive { margin-top:15px; border-top:1px solid #d8e2e8; }
@@ -1076,17 +1111,35 @@ html { scroll-padding-top:56px; }
  .dashboard-decisions ul { grid-template-columns:1fr; gap:4px; }
  .dashboard-decisions h4 { font-size:13px; }
  .dashboard-decisions p { font-size:12px; line-height:1.45; }
+ .matrix-summary { padding:9px 10px; margin-bottom:10px; }
+ .matrix-summary ul { grid-template-columns:1fr; gap:4px; padding-inline-start:16px; font-size:12px; line-height:1.5; }
  .matrix-table, .matrix-table caption, .matrix-table tbody { display:block; }
  .matrix-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
- .matrix-table tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid #cbd9dc; border-radius:8px; margin-bottom:8px; background:#fff; }
- .matrix-table tbody th, .matrix-table td { padding:7px 8px; border:0; min-width:0; }
- .matrix-table tbody th { grid-column:span 2; color:#123e3a; }
- .matrix-state { align-self:center; text-align:right; }
- .matrix-method { background:#edf6f3; display:flex; flex-direction:column; justify-content:space-between; }
- .matrix-mobile-label { display:block; font-size:11px; color:#334155; }
- .matrix-pass { font-size:15px; }
- .matrix-check, .matrix-evidence { grid-column:1/-1; }
- .matrix-check { border-bottom:1px solid #edf1f3 !important; }
+ .matrix-table tbody tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--matrix-border); border-radius:8px; margin-bottom:7px; background:var(--matrix-card); }
+ .matrix-table tbody th, .matrix-table td { padding:4px 6px; border:0; min-width:0; }
+ .matrix-table tbody th { grid-column:span 2; align-self:center; color:var(--matrix-accent); }
+ .matrix-table tbody th small { display:inline; margin-inline-end:4px; }
+ .matrix-state { align-self:center; text-align:right; white-space:nowrap; }
+ .matrix-badge { padding:1px 4px; font-size:11px; }
+ .matrix-method { display:grid; grid-template-rows:minmax(2.4em,1fr) auto 5px; align-items:end; background:var(--matrix-panel); }
+ .matrix-mobile-label { display:block; font-size:11px; line-height:1.2; color:var(--matrix-muted); word-break:normal; }
+ .matrix-pass { font-size:14px; line-height:1.3; }
+ .matrix-track { margin-top:0; height:4px; }
+ .matrix-check { grid-column:1/3; grid-row:3; align-self:center; font-size:12px; }
+ .matrix-evidence { grid-column:3; grid-row:3; text-align:right; font-size:12px; }
+ .matrix-evidence:has(.matrix-row-detail[open]) { grid-column:1/-1; grid-row:4; text-align:left; border-top:1px solid var(--matrix-border); }
+}
+@media screen and (prefers-color-scheme:dark) {
+ .dashboard-results {
+   --matrix-text:#ebf3f5; --matrix-muted:#c5d5dc; --matrix-accent:#a6eadb;
+   --matrix-card:#15272d; --matrix-alt:#1a2e35; --matrix-panel:#213c40; --matrix-border:#536f75;
+   --matrix-fill:#93dfcb; --matrix-track:#405c62; --matrix-lead:#c5d9ff; --matrix-lead-bg:#263e66;
+   --state-comparable:#a8ebcc; --state-comparable-bg:#153c32;
+   --state-baseline:#ffe193; --state-baseline-bg:#4c3317;
+   --state-no-difference:#c2d8ff; --state-no-difference-bg:#263958;
+   --state-unmeasured:#e0e5ee; --state-unmeasured-bg:#313b4b;
+   background:#102229; border-radius:12px;
+ }
 }
 @media print {
  html { scroll-padding-top:0; }
@@ -1394,7 +1447,7 @@ html { scroll-padding-top:56px; }
     <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>G4の実機と探索課題の回答待ち。</dd></div>
   </dl>
 
-  <section class="dashboard-decisions" aria-labelledby="dashboard-decisions-title"><h3 id="dashboard-decisions-title">本人の判断待ち</h3><ul><li><h4>G4の実機日</h4><p><b>推奨</b> 12月中旬までに1枠。 <b>既定</b> 実機は未測定のまま、他の10用途でP3を進める。</p></li><li><h4>部材探索と参加者</h4><p><b>推奨</b> まず本人1名で手順確認。人数は先生と相談。 <b>既定</b> 探索は実施せず未評価とする。</p></li><li><h4>P3の位置合わせ設定</h4><p><b>推奨</b> 基準は維持。共通範囲＋点対面ICPの採用を先生と相談。 <b>既定</b> 現行設定のまま評価不能。</p></li><li><h4>メッシュは無削減で未成立</h4><p><b>推奨</b> 基準・面復元設定の見直しは本人判断。 <b>既定</b> 評価不能。</p></li></ul></section>
+  <section class="dashboard-decisions" aria-labelledby="dashboard-decisions-title"><h3 id="dashboard-decisions-title">本人の判断待ち</h3><ul><li><h4>G4の実機日</h4><p><b>推奨</b> 12月中旬までに1枠。 <b>既定</b> 実機は未測定のまま、他の10用途でP3を進める。</p></li><li><h4>部材探索と参加者</h4><p><b>推奨</b> まず本人1名で手順確認。人数は先生と相談。 <b>既定</b> 探索は実施せず未評価とする。</p></li><li><h4>P3の位置合わせ設定</h4><p><b>推奨</b> 基準は維持。重なる範囲で面に合わせる位置合わせの採用を先生と相談。 <b>既定</b> 現行設定のまま評価不能。</p></li><li><h4>メッシュは無削減で未成立</h4><p><b>推奨</b> 基準・面復元設定の見直しは本人判断。 <b>既定</b> 評価不能。</p></li></ul></section>
 </section>
 <!-- GOAL ROADMAP SUMMARY END -->
 
@@ -1491,7 +1544,7 @@ html { scroll-padding-top:56px; }
     <ul><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g1-g3">
     <summary><span class="goal-roadmap-label">G1〜G3の予備比較</span><span class="goal-roadmap-status" data-status="in_progress">進行中</span></summary>
-    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><p>W1・W2・W8〜W12の結果を照合。W9はメッシュ1件の欠測があり、W12では対象の採点値が別実装と一致した。比較条件をまとめたP3条件固定案は草案で、本人の承認待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#seminar-p3-pilot">G1の4用途・観測乱数3回の結果</a></li><li><a href="#latest-source-w1">W1の予備比較結果</a></li><li><a href="#latest-source-w2">W2の予備比較結果</a></li><li><a href="#latest-source-w8">W8の位置合わせの原因診断</a></li><li><a href="#latest-source-w9">W9のG2・G3の難しさ条件</a></li><li><a href="#latest-source-w10">W10の共通範囲での位置合わせ試行</a></li><li><a href="#latest-source-w11">W11のG2・G3の3親形状での結果</a></li><li><a href="#latest-source-w12">W12の別実装による採点照合</a></li><li><a href="#p3-conditions-draft">P3条件固定案（草案・本人承認待ち）</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><p>各用途の予備比較と原因診断の結果を照合。難しさを変えた比較ではメッシュ1件の欠測があり、その後の別計算では対象の採点値が別実装と一致した。比較条件をまとめたP3条件固定案は草案で、本人の承認待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#seminar-p3-pilot">G1の4用途・観測乱数3回の結果</a></li><li><a href="#latest-source-w1">構造・流体・音響・分類・保存の観測を変えた比較（11/28）</a></li><li><a href="#latest-source-w2">開口・図面の形状を増やした比較（11/28）</a></li><li><a href="#latest-source-w8">位置合わせが届かない原因の診断（11/28）</a></li><li><a href="#latest-source-w9">構造・流体・音響・分類を難しくした比較（11/28）</a></li><li><a href="#latest-source-w10">重なる範囲で合わせる位置合わせの試行（11/28）</a></li><li><a href="#latest-source-w11">構造・流体・音響・分類の形状を増やした比較（11/28）</a></li><li><a href="#latest-source-w12">採点値の別計算による確認（11/28）</a></li><li><a href="#p3-conditions-draft">P3条件固定案（草案・本人承認待ち）</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g4">
@@ -1510,12 +1563,12 @@ html { scroll-padding-top:56px; }
     <ul><li>
   <details class="goal-roadmap-item" id="goal-item-freeze-trials">
     <summary><span class="goal-roadmap-label">本比較の試行一覧を固定</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　方式・対象・設定・保持率・停止条件を一覧化し、実行前の版を保存する。</p><p>P4試行一覧の雛形を作成し、最終評価用の人工親形状29件を封印。点群の内容確認・採点は未実施。試行の条件固定は本人のP3承認後。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#archive-p4-prep">P4試行一覧の雛形</a></li><li><a href="#p4-heldout-prep">最終評価用の人工親形状29件の封印</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　方式・対象・設定・保持率・停止条件を一覧化し、実行前の版を保存する。</p><p>P4試行一覧の雛形を作成し、最終評価用の人工形状29件を封印。点群の内容確認・採点は未実施。試行の条件固定は本人のP3承認後。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#archive-p4-prep">P4試行一覧の雛形</a></li><li><a href="#p4-heldout-prep">最終評価用の人工形状29件の封印</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-run-final-comparison">
     <summary><span class="goal-roadmap-label">G1〜G4の本比較を実行</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　事前に固定した全試行について、成功・失敗・保留と出力を記録する。</p><p>最終評価用の人工親形状29件を封印し、SHA-256で読戻しを確認した。P4の実行と採点は未実施。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#p4-heldout-prep">最終評価用の人工親形状29件の封印</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　事前に固定した全試行について、成功・失敗・保留と出力を記録する。</p><p>最終評価用の人工形状29件を封印し、SHA-256で読戻しを確認した。P4の実行と採点は未実施。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#p4-heldout-prep">最終評価用の人工形状29件の封印</a></li></ul></div>
   </details>
 </li></ul>
   </details>
@@ -1524,12 +1577,12 @@ html { scroll-padding-top:56px; }
     <ul><li>
   <details class="goal-roadmap-item" id="goal-item-verify-results">
     <summary><span class="goal-roadmap-label">本比較の結果を独立照合</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　別実装または元記録から、集計と主要な結論を照合する。</p><p>予備比較の対象はW12で別実装の採点を照合。本比較の集計と結論の独立照合は実行後。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#latest-source-w12">予備比較の別実装による採点照合</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　別実装または元記録から、集計と主要な結論を照合する。</p><p>予備比較では別実装で採点を照合。本比較の集計と結論の独立照合は実行後。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#latest-source-w12">予備比較の別実装による採点照合</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-prepare-figures">
     <summary><span class="goal-roadmap-label">卒論の図表を作成</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　図表の数値・分母・単位・出典を別計算と照合する。</p><p>W5の再生成パイプラインで開発用の図5点・表10点を照合。W14で草稿に反映済み。正式比較の図表と卒論全体での配置はこれから。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#thesis-figures-prep">図表の再生成</a></li><li><a href="#thesis-results-prep">第6章の予備比較結果と図表の出典照合</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　図表の数値・分母・単位・出典を別計算と照合する。</p><p>図表の再生成手順で開発用の図5点・表10点を照合。草稿に反映済み。正式比較の図表と卒論全体での配置はこれから。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#thesis-figures-prep">図表の再生成</a></li><li><a href="#thesis-results-prep">第6章の予備比較結果と図表の出典照合</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-write-thesis">
@@ -1539,7 +1592,7 @@ html { scroll-padding-top:56px; }
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-archive-artifacts">
     <summary><span class="goal-roadmap-label">データ・コードを保存</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　許諾されたデータ、固定設定、コード、結果、原稿を再利用できるよう整理する。</p><p>保存構成の草案を作成し、最終評価用の人工形状の封印を読戻した。提出時の保存先・権限・対象の確定と代表ランの読戻しはこれから。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#archive-p4-prep">保存構成の草案</a></li><li><a href="#p4-heldout-prep">最終評価用の人工親形状29件の封印</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　許諾されたデータ、固定設定、コード、結果、原稿を再利用できるよう整理する。</p><p>保存構成の草案を作成し、最終評価用の人工形状の封印を読戻した。提出時の保存先・権限・対象の確定と代表ランの読戻しはこれから。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#archive-p4-prep">保存構成の草案</a></li><li><a href="#p4-heldout-prep">最終評価用の人工形状29件の封印</a></li></ul></div>
   </details>
 </li></ul>
   </details>
@@ -1549,79 +1602,80 @@ html { scroll-padding-top:56px; }
 <!-- RESEARCH RESULTS MATRIX START -->
 <section class="v-wrap v-section dashboard-results" id="latest-results" aria-labelledby="latest-results-title">
   <h2 id="latest-results-title">最新の結果</h2>
-  <p id="latest-results-caveat">人工の開発用形状での点診断（暫定閾値）の通過数。用途判定・方式の採用ではない。実建物へ一般化しない。U95未評価。</p>
+  <div class="matrix-summary"><h3>今わかっていること</h3><ul><li>人工データで11用途のうち7用途（寸法・図面・変化検出・構造・流体・音響・部材分類）は、間引きなしで基準を満たしたうえで、間引き方式の違いを比べられる状態になった。</li><li>どちらの間引き方式が有利かは用途と難しさで入れ替わる。図面では形状特徴を考慮した間引きが多く通り（16/24、均一は10/24）、変化検出の小さな変位では逆に少なかった（0/3、均一は1/3）。寸法は同数（17/24）。</li><li>位置合わせは、今の設定では間引きなしでも基準に届かない（0/24）。重なる範囲で面に合わせる位置合わせを試すと、間引きなしで23/24が基準を満たした。採用するかは先生と相談して決める。メッシュは間引きなしでも基準に届かない。</li><li>表示・共有（G4）は実機と人の回答がまだなく未測定。</li></ul><p id="latest-results-caveat">人工の開発用形状での点診断（暫定閾値）の通過数。用途判定・方式の採用ではない。実建物へ一般化しない。<a href="#glossary-u95">U95</a>未評価。</p></div>
   <table class="matrix-table" role="table" aria-describedby="latest-results-caveat">
     <caption>用途×方式の最新結果（人工データ・開発用）</caption>
-    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">用途</th><th scope="col" role="columnheader">状態</th><th scope="col" role="columnheader">無削減</th><th scope="col" role="columnheader">均一間引き</th><th scope="col" role="columnheader">形状特徴を考慮した間引き</th><th scope="col" role="columnheader">統括の照合</th><th scope="col" role="columnheader">根拠</th></tr></thead>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">用途</th><th scope="col" role="columnheader">状態</th><th scope="col" role="columnheader">無削減</th><th scope="col" role="columnheader">均一間引き</th><th scope="col" role="columnheader">形状特徴を考慮した間引き</th><th scope="col" role="columnheader">確認の深さ</th><th scope="col" role="columnheader">根拠</th></tr></thead>
     <tbody role="rowgroup"><tr role="row">
   <th scope="row" role="rowheader"><small>G1</small><span>寸法</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">24/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">17/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">17/24</span></td>
-  <td class="matrix-check" role="cell">統括が選点から誤差まで再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>新規開口8形状×3反復。幅の絶対誤差の中央値 2.85／6.85／6.51 mm</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">24/24</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">17/24</span><span class="matrix-track" aria-hidden="true"><span style="width:70.833333%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">17/24</span><span class="matrix-track" aria-hidden="true"><span style="width:70.833333%"></span></span></td>
+  <td class="matrix-check" role="cell">別計算で一致（点から）</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>新規開口8形状×3反復。幅の絶対誤差の中央値 2.85／6.85／6.51 mm</p><ul><li><a href="#latest-source-w2" title="W2">開口・図面の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G1</small><span>図面・建物モデル</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">24/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">10/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">16/24</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>新規図面8形状×3反復</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">24/24</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">10/24</span><span class="matrix-track" aria-hidden="true"><span style="width:41.666667%"></span></span></td><td class="matrix-method matrix-method-leading" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">16/24</span><span class="matrix-track" aria-hidden="true"><span style="width:66.666667%"></span></span><span class="matrix-sr-only">間引き2方式のうち通過率が高い</span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>新規図面8形状×3反復</p><ul><li><a href="#latest-source-w2" title="W2">開口・図面の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G1</small><span>位置合わせ</span></th>
-  <td class="matrix-state" role="cell">無削減で未成立</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">0/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/24</span></td>
-  <td class="matrix-check" role="cell">統括が選点から誤差まで再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>現行の登録設定では無削減から未達。試行設定（観測だけで決めた共通範囲＋点対面ICP）では無削減23/24・均一20/24・形状特徴20/24（W10）。設定の採用はP3条件固定時の本人判断</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="baseline_not_established">無削減で未成立</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">0/24</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/24</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/24</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td>
+  <td class="matrix-check" role="cell">別計算で一致（点から）</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>現行の登録設定では無削減から未達。試行設定（観測だけから重なる範囲を決め、面に合わせる位置合わせ）では無削減23/24・均一20/24・形状特徴20/24。設定の採用はP3条件固定時の本人判断</p><ul><li><a href="#latest-source-w2" title="W2">開口・図面の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G1</small><span>変化検出</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">4/9</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>難しさ3水準（小変位 3/1/0、局所 3/3/3、勾配 3/2/1）</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method matrix-method-leading" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span><span class="matrix-track" aria-hidden="true"><span style="width:66.666667%"></span></span><span class="matrix-sr-only">間引き2方式のうち通過率が高い</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">4/9</span><span class="matrix-track" aria-hidden="true"><span style="width:44.444444%"></span></span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>難しさ3水準（小変位 3/1/0、局所 3/3/3、勾配 3/2/1）</p><ul><li><a href="#latest-source-w2" title="W2">開口・図面の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>メッシュ・面復元</span></th>
-  <td class="matrix-state" role="cell">無削減で未成立</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">0/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/6</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a><p>視点・照射密度を変えても無削減が未達（1ジョブ失敗で欠測）</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="baseline_not_established">無削減で未成立</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">0/6</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/6</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/6</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td>
+  <td class="matrix-check" role="cell">数の確認のみ</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>視点・照射密度を変えても無削減が未達（1ジョブ失敗で欠測）</p><ul><li><a href="#latest-source-w9" title="W9">構造・流体・音響・分類を難しくした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>構造・振動</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">2/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">6/18</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×難しさ2水準（上端支持1点 9/0/0、2点 9/2/6）。易しい条件（W1）では差なし</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">2/18</span><span class="matrix-track" aria-hidden="true"><span style="width:11.111111%"></span></span></td><td class="matrix-method matrix-method-leading" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">6/18</span><span class="matrix-track" aria-hidden="true"><span style="width:33.333333%"></span></span><span class="matrix-sr-only">間引き2方式のうち通過率が高い</span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>構造・流体・音響・分類を難しくした比較（3形状、11/28）</p><p>3形状×難しさ2水準（上端支持1点 9/0/0、2点 9/2/6）。易しい条件では差なし</p><ul><li><a href="#latest-source-w9" title="W9">構造・流体・音響・分類を難しくした比較（11/28）</a></li><li><a href="#latest-source-w11" title="W11">構造・流体・音響・分類の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>流体</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">8/9</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×小径・端部1区画（9/6/8）。3区画はW9の1形状で差なし</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span><span class="matrix-track" aria-hidden="true"><span style="width:66.666667%"></span></span></td><td class="matrix-method matrix-method-leading" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">8/9</span><span class="matrix-track" aria-hidden="true"><span style="width:88.888889%"></span></span><span class="matrix-sr-only">間引き2方式のうち通過率が高い</span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>構造・流体・音響・分類を難しくした比較（3形状、11/28）</p><p>3形状×小径・端部1区画（9/6/8）。3区画は最初の1形状で差なし</p><ul><li><a href="#latest-source-w9" title="W9">構造・流体・音響・分類を難しくした比較（11/28）</a></li><li><a href="#latest-source-w11" title="W11">構造・流体・音響・分類の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>音響</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×疎な天井4点・6点（各9/0/0）</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>構造・流体・音響・分類を難しくした比較（3形状、11/28）</p><p>3形状×疎な天井4点・6点（各9/0/0）</p><ul><li><a href="#latest-source-w9" title="W9">構造・流体・音響・分類を難しくした比較（11/28）</a></li><li><a href="#latest-source-w11" title="W11">構造・流体・音響・分類の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G3</small><span>部材分類</span></th>
-  <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span></td>
-  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×近接面4・6（各9/0/0）</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="comparable">比較に使える</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span><span class="matrix-track" aria-hidden="true"><span style="width:0.000000%"></span></span></td>
+  <td class="matrix-check" role="cell">別計算で一致</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>構造・流体・音響・分類を難しくした比較（3形状、11/28）</p><p>3形状×近接面4・6（各9/0/0）</p><ul><li><a href="#latest-source-w9" title="W9">構造・流体・音響・分類を難しくした比較（11/28）</a></li><li><a href="#latest-source-w11" title="W11">構造・流体・音響・分類の形状を増やした比較（11/28）</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G4</small><span>表示・共有</span></th>
-  <td class="matrix-state" role="cell">未測定</td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="unmeasured">未測定</span></td>
   <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">—</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">—</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">—</span></td>
   <td class="matrix-check" role="cell">採点の照合なし</td>
-  <td class="matrix-evidence" role="cell"><a href="#g4-day-prep">実機準備の根拠</a><p>実機と人の回答待ち（当日の準備は完了）</p></td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>実機と人の回答待ち（当日の準備は完了）</p><ul><li><a href="#g4-day-prep">実機準備の根拠</a></li></ul></details></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>共通</small><span>保存・アーカイブ</span></th>
-  <td class="matrix-state" role="cell">差が出ない</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">3/3</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">3/3</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">3/3</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w1">根拠 W1</a><p>4点のターゲットで点が減らず、容量評価には使えない</p></td>
+  <td class="matrix-state" role="cell"><span class="matrix-badge" data-state="no_difference">差が出ない</span></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">3/3</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">3/3</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">3/3</span><span class="matrix-track" aria-hidden="true"><span style="width:100.000000%"></span></span></td>
+  <td class="matrix-check" role="cell">数の確認のみ</td>
+  <td class="matrix-evidence" role="cell"><details class="matrix-row-detail"><summary>根拠・補足</summary><p>4点のターゲットで点が減らず、容量評価には使えない</p><ul><li><a href="#latest-source-w1" title="W1">構造・流体・音響・分類・保存の観測を変えた比較（11/28）</a></li></ul></details></td>
 </tr></tbody>
   </table>
-  <div class="matrix-sources"><details class="matrix-source" id="latest-source-w2"><summary>W2 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>5676490dfd2d645faa49769547bde40861a7e58f304881f7763affe937ca1ff1</code></li><li><strong>結果報告</strong> 結果_W2.md <code>352bc8458789393d708556068ae1040a96e9dd41e0b1ec52d2dae5393ef0ba75</code></li><li><strong>統括判断</strong> decision.json <code>240e928f46066da2cd60f2636eec95404c4a9f7d202f77cd7e160df07af0acd8</code></li></ul></details><details class="matrix-source" id="latest-source-w1"><summary>W1 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>faa9ae36620ecd352025c9c78895d4f81402e5b6bee1d299639a5007b7998ed3</code></li><li><strong>結果報告</strong> 結果_W1.md <code>7124c4ddeb23d8e9a386f76de0480c4420cfa8c62aecfa7d51bb92908d90150a</code></li><li><strong>統括判断</strong> decision.json <code>a6a180258608b2a295aa874f187b5bebe5f010f3fe37699c35364dfeaa9d62fb</code></li></ul></details><details class="matrix-source" id="latest-source-night"><summary>night の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>721e37d5d803128cf3065361c7a4610d8d28d8773c5a73d081650a880f744f96</code></li><li><strong>結果報告</strong> 結果_夜間P3予備.md <code>0bc0ba10f23c543607a1d8acf15f5cbfbf361543b39fc4d4ba2ffa7815eb83ee</code></li></ul></details><details class="matrix-source" id="latest-source-w9"><summary>W9 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1d9d8e40d6f589ef05d62591ec1555d177b97855532e6b05411dbf6db6df9f46</code></li><li><strong>結果報告</strong> 結果_W9.md <code>6927d735f301542c0246110fd56f402cb16140b040467f4a358493e4f93db4f1</code></li><li><strong>統括判断</strong> decision.json <code>ee1a3a88312c7c5ef6944b895f220f20e7babefe6f06fe632e59dcf1730b248c</code></li></ul></details><details class="matrix-source" id="latest-source-w10"><summary>W10 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>e22a7ab640e78e8dbb9973682a43cbe4041618e762306b13b5a8b787565b752f</code></li><li><strong>結果報告</strong> 結果_W10.md <code>c7bc295e00a286beaae11836c5984d613936127955bc0825367ddaf9ec514396</code></li><li><strong>統括判断</strong> decision.json <code>82d655ac9ce555eb2753ef08674bc8ec80d8903b48a593b020ba3f4adabdaa49</code></li></ul></details><details class="matrix-source" id="latest-source-w8"><summary>W8 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1faa2ea95bc60e8890a8c9a1a98f02354c1aed0d696768dd45ef420d532e19cf</code></li><li><strong>結果報告</strong> 結果_W8.md <code>cac7c76d1cd776d7ef6ccbf3a39cec84962eb5867fa98aa97b04d573e4c027b2</code></li><li><strong>統括判断</strong> decision.json <code>13b0c8f743ff9622741e051a75e00208367f3ce832f762e99125abe4364092ed</code></li></ul></details><details class="matrix-source" id="latest-source-w11"><summary>W11 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>00b62a7c213cacd3574b36ae74affa23c08afacf91ff7e6aec9308ebd4183f45</code></li><li><strong>結果報告</strong> 結果_W11.md <code>073f2eff90c37d4d7a1cfbf4fc02cd6c5dddceebf7cf036989d2827d9b7f7bdc</code></li><li><strong>統括判断</strong> decision.json <code>aa9e1827d2f45a0902b7fa7660b419b76b526556eecea128d7a437ec55ebf51b</code></li></ul></details><details class="matrix-source" id="latest-source-w12"><summary>W12 の照合済み記録</summary><ul><li><strong>w2</strong> w2.stdout.json <code>04cf00c31627479e66b0da27b7ffe61f3141d265c1186dbfb110e7d9dd46460c</code></li><li><strong>night</strong> night.stdout.json <code>3af30e17abaaa41e8e1729c4d3058c64aa0e81b0fb3fa25db2feef32387af3b6</code></li><li><strong>w1</strong> w1.stdout.json <code>73de83d981182b1320cde3a0e7887c5633a4ab08b5ff26071e6b1b392fc579a0</code></li><li><strong>w9</strong> w9.stdout.json <code>8cb2e535196b7abd3f327792be5bde3fd6ef50ffd2603fc64aaa01de3ccbbbb1</code></li><li><strong>w11b</strong> w11b.stdout.json <code>2a116c087479e9e92fcc6253876169f143689e2e10faa1d4608d96382b779f4b</code></li><li><strong>code</strong> rescore.py <code>f3f4f5a75ae48df9ab96981ae7bb16ef069181c4003506d888f04e48f255decd</code></li></ul></details></div>
+  <details class="matrix-legend"><summary>状態・確認の凡例</summary><ul><li><span class="matrix-badge" data-state="comparable">比較に使える</span></li><li><span class="matrix-badge" data-state="baseline_not_established">無削減で未成立</span></li><li><span class="matrix-badge" data-state="unmeasured">未測定</span></li><li><span class="matrix-badge" data-state="no_difference">差が出ない</span></li></ul><dl><dt>別計算で一致（点から）</dt><dd>AIが選点から誤差まで再計算して一致</dd><dt>数の確認のみ</dt><dd>AIは整合性のみ確認（採点値の再計算なし）</dd><dt>数の確認のみ</dt><dd>AIは記録の整合性と実行時の照合合格を確認（採点値の再計算なし）</dd><dt>別計算で一致</dt><dd>AIが別実装（既存の評価器を使わない）で採点値を再計算して一致</dd></dl></details>
+  <details class="matrix-sources matrix-source-list"><summary>根拠の一覧</summary><details class="matrix-source" id="latest-source-w2"><summary title="W2">開口・図面の形状を増やした比較（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>5676490dfd2d645faa49769547bde40861a7e58f304881f7763affe937ca1ff1</code></li><li><strong title="結果_W2.md">結果報告</strong> <code>352bc8458789393d708556068ae1040a96e9dd41e0b1ec52d2dae5393ef0ba75</code></li><li><strong title="decision.json">確認の記録</strong> <code>240e928f46066da2cd60f2636eec95404c4a9f7d202f77cd7e160df07af0acd8</code></li></ul></details><details class="matrix-source" id="latest-source-w1"><summary title="W1">構造・流体・音響・分類・保存の観測を変えた比較（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>faa9ae36620ecd352025c9c78895d4f81402e5b6bee1d299639a5007b7998ed3</code></li><li><strong title="結果_W1.md">結果報告</strong> <code>7124c4ddeb23d8e9a386f76de0480c4420cfa8c62aecfa7d51bb92908d90150a</code></li><li><strong title="decision.json">確認の記録</strong> <code>a6a180258608b2a295aa874f187b5bebe5f010f3fe37699c35364dfeaa9d62fb</code></li></ul></details><details class="matrix-source" id="latest-source-night"><summary title="night">開口・図面などの観測を変えた予備比較（11/28夜）</summary><ul><li><strong title="summary.json">集計</strong> <code>721e37d5d803128cf3065361c7a4610d8d28d8773c5a73d081650a880f744f96</code></li><li><strong title="結果_夜間P3予備.md">結果報告</strong> <code>0bc0ba10f23c543607a1d8acf15f5cbfbf361543b39fc4d4ba2ffa7815eb83ee</code></li></ul></details><details class="matrix-source" id="latest-source-w9"><summary title="W9">構造・流体・音響・分類を難しくした比較（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>1d9d8e40d6f589ef05d62591ec1555d177b97855532e6b05411dbf6db6df9f46</code></li><li><strong title="結果_W9.md">結果報告</strong> <code>6927d735f301542c0246110fd56f402cb16140b040467f4a358493e4f93db4f1</code></li><li><strong title="decision.json">確認の記録</strong> <code>ee1a3a88312c7c5ef6944b895f220f20e7babefe6f06fe632e59dcf1730b248c</code></li></ul></details><details class="matrix-source" id="latest-source-w10"><summary title="W10">重なる範囲で合わせる位置合わせの試行（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>e22a7ab640e78e8dbb9973682a43cbe4041618e762306b13b5a8b787565b752f</code></li><li><strong title="結果_W10.md">結果報告</strong> <code>c7bc295e00a286beaae11836c5984d613936127955bc0825367ddaf9ec514396</code></li><li><strong title="decision.json">確認の記録</strong> <code>82d655ac9ce555eb2753ef08674bc8ec80d8903b48a593b020ba3f4adabdaa49</code></li></ul></details><details class="matrix-source" id="latest-source-w8"><summary title="W8">位置合わせが届かない原因の診断（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>1faa2ea95bc60e8890a8c9a1a98f02354c1aed0d696768dd45ef420d532e19cf</code></li><li><strong title="結果_W8.md">結果報告</strong> <code>cac7c76d1cd776d7ef6ccbf3a39cec84962eb5867fa98aa97b04d573e4c027b2</code></li><li><strong title="decision.json">確認の記録</strong> <code>13b0c8f743ff9622741e051a75e00208367f3ce832f762e99125abe4364092ed</code></li></ul></details><details class="matrix-source" id="latest-source-w11"><summary title="W11">構造・流体・音響・分類の形状を増やした比較（11/28）</summary><ul><li><strong title="summary.json">集計</strong> <code>00b62a7c213cacd3574b36ae74affa23c08afacf91ff7e6aec9308ebd4183f45</code></li><li><strong title="結果_W11.md">結果報告</strong> <code>073f2eff90c37d4d7a1cfbf4fc02cd6c5dddceebf7cf036989d2827d9b7f7bdc</code></li><li><strong title="decision.json">確認の記録</strong> <code>aa9e1827d2f45a0902b7fa7660b419b76b526556eecea128d7a437ec55ebf51b</code></li></ul></details><details class="matrix-source" id="latest-source-w12"><summary title="W12">採点値の別計算による確認（11/28）</summary><ul><li><strong title="w2.stdout.json">開口・図面の形状を増やした比較（11/28）</strong> <code>04cf00c31627479e66b0da27b7ffe61f3141d265c1186dbfb110e7d9dd46460c</code></li><li><strong title="night.stdout.json">開口・図面などの観測を変えた予備比較（11/28夜）</strong> <code>3af30e17abaaa41e8e1729c4d3058c64aa0e81b0fb3fa25db2feef32387af3b6</code></li><li><strong title="w1.stdout.json">構造・流体・音響・分類・保存の観測を変えた比較（11/28）</strong> <code>73de83d981182b1320cde3a0e7887c5633a4ab08b5ff26071e6b1b392fc579a0</code></li><li><strong title="w9.stdout.json">構造・流体・音響・分類を難しくした比較（11/28）</strong> <code>8cb2e535196b7abd3f327792be5bde3fd6ef50ffd2603fc64aaa01de3ccbbbb1</code></li><li><strong title="w11b.stdout.json">構造・流体・音響・分類の形状を増やした比較（11/28）</strong> <code>2a116c087479e9e92fcc6253876169f143689e2e10faa1d4608d96382b779f4b</code></li><li><strong title="rescore.py">別計算の手順</strong> <code>f3f4f5a75ae48df9ab96981ae7bb16ef069181c4003506d888f04e48f255decd</code></li></ul></details></details>
 </section>
 <!-- RESEARCH RESULTS MATRIX END -->
 <!-- RESEARCH LOG START -->
@@ -1630,28 +1684,28 @@ html { scroll-padding-top:56px; }
 <p class="log-meta">45件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
 <details class="log-day" id="log-day-2026-11-28" open><summary><time datetime="2026-11-28">2026.11.28</time><span>20件<span class="log-day-categories">実験準備・予備実験・マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
-<article class="log-entry" id="log-20261128-p4-seal-thesis-results"><span class="log-category">実験準備</span><h3>最終評価用の人工形状を封印し、卒論の予備比較結果節を作成</h3><p>W13で開発用とは別の人工親形状29件を封印し、525ファイルのSHA-256の一致を確認しました。W14で照合済みの開発結果を第6章にまとめ、第4〜6章に入れた図5点・表10点の数値と出典を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 最終評価用点群の内容確認・採点・方式比較は未実施です。P4はP3条件固定の本人承認後に行います。卒論正本への統合、図表番号と配置、本比較の結果・考察はこれからです。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#p4-heldout-prep">W13の封印と読戻し →</a><a href="#thesis-results-prep">W14の結果節と図表の照合 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-independent-scoring-w12"><span class="log-category">予備実験</span><h3>図面・変化検出・G2・G3の採点を統括が別実装で照合</h3><p>既存の評価器を使わず、図面、変化検出、梁・管・室、部材分類の保存済み人工データを統括が再採点しました。W2・夜間B・W1・W9・W11の対象351行すべてが一致し、最大絶対差は約1×10⁻⁹でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 採点の再現性を確認した範囲です。観測生成、間引き、位置合わせ、メッシュ、アーカイブは今回の照合対象外です。W9のメッシュ1件は欠測のままです。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w12">W12の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-g2g3-parents-w11"><span class="log-category">予備実験</span><h3>梁・管・室・部材分類を人工の親形状各3つで比較</h3><p>G2・G3の比較で、W9の各1親形状に2つずつ追加しました。梁の上端支持1点、室の疎な天井、分類の近接面では、どの親形状でも両間引きが未達でした。梁の上端支持2点と管の端部1区画では、形状特徴を考慮した間引きの優位はW9の1形状ほど強くありませんでした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工形状で各親形状3回の点診断です。実建物への適用と方式の採用は未判断で、U95は未評価です。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w11">W11の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<details class="log-archive"><summary>同日のほかの記録（17件）</summary><div class="log-entries">
-<article class="log-entry" id="log-20261128-overlap-registration-w10"><span class="log-category">予備実験</span><h3>観測から決めた共通範囲で点対面ICPを試行</h3><p>観測から決めた共通範囲で点対面ICPを使うと、位置合わせの3基準を無削減23/24、均一間引き20/24、形状特徴を考慮した間引き20/24が満たしました。共通範囲に絞った点対点ICPは全方式0/24でした。統括が全144姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工8形状×3反復の試行です。法線推定の設定感度とU95は未評価。基準は維持し、試行設定のP3への採用は本人判断です。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w10">W10の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-difficulty-g2g3-w9"><span class="log-category">予備実験</span><h3>G2・G3の難しさ条件で梁・管・室・分類の比較が可能に</h3><p>難しさ条件を加えた梁・管・室・部材分類は無削減で全回通過し、間引きで通過数が変わりました。メッシュは視点と照射密度を変えても無削減で未達で、1ジョブ失敗による欠測で全体判定は incomplete でした。再試行はしていません。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状・各水準3回。統括の照合は整合性確認とSolの照合確認までです。メッシュの基準・設定の見直しは本人判断です。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w9">W9の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-registration-diagnosis-w8"><span class="log-category">予備実験</span><h3>部分重複の観測で位置合わせが基準に届かない原因を診断</h3><p>無削減の位置合わせで、部分的にしか重ならない点群を点対点ICPで合わせることが主因でした。真の姿勢で決めた共通範囲に限ると17/24、真の対応に固定すると24/24が3基準を満たしました。統括が全121姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工の開発用条件です。真の姿勢や対応を使う診断値は観測だけで得られる性能を示しません。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w8">W8の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-p4-seal-thesis-results"><span class="log-category">実験準備</span><h3>最終評価用の人工形状を封印し、卒論の予備比較結果節を作成</h3><p>開発用とは別の人工形状29件を封印し、525ファイルのSHA-256の一致を確認しました。また、照合済みの開発結果を第6章にまとめ、第4〜6章に入れた図5点・表10点の数値と出典を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 最終評価用点群の内容確認・採点・方式比較は未実施です。P4はP3条件固定の本人承認後に行います。卒論正本への統合、図表番号と配置、本比較の結果・考察はこれからです。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#p4-heldout-prep">最終評価用の形状の封印と読戻し →</a><a href="#thesis-results-prep">卒論の結果節と図表の照合 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-independent-scoring-w12"><span class="log-category">予備実験</span><h3>図面・変化検出・G2・G3の採点をAIが別実装で照合</h3><p>既存の評価器を使わず、図面、変化検出、梁・管・室、部材分類の保存済み人工データをAIが再採点しました。保存した5回の予備比較の対象351行すべてが一致し、最大絶対差は約1×10⁻⁹でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 採点の再現性を確認した範囲です。観測生成、間引き、位置合わせ、メッシュ、アーカイブは今回の照合対象外です。難しさを変えた比較のメッシュ1件は欠測のままです。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w12">採点値の別計算による確認（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-g2g3-parents-w11"><span class="log-category">予備実験</span><h3>梁・管・室・部材分類を人工の形状各3つで比較</h3><p>G2・G3の比較で、最初の各1形状に2つずつ追加しました。梁の上端支持1点、室の疎な天井、分類の近接面では、どの形状でも両間引きが未達でした。梁の上端支持2点と管の端部1区画では、形状特徴を考慮した間引きの優位は最初の1形状ほど強くありませんでした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工形状で各形状3回の点診断です。実建物への適用と方式の採用は未判断で、U95は未評価です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w11">構造・流体・音響・分類の形状を増やした比較（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
+<details class="log-archive"><summary>もっと見る（17件）</summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-overlap-registration-w10"><span class="log-category">予備実験</span><h3>観測から決めた重なる範囲で面に合わせる位置合わせを試行</h3><p>観測から決めた重なる範囲で面に合わせる位置合わせを使うと、位置合わせの3基準を無削減23/24、均一間引き20/24、形状特徴を考慮した間引き20/24が満たしました。共通範囲に絞った点対点ICPは全方式0/24でした。AIが全144姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工8形状×3反復の試行です。法線推定の設定感度とU95は未評価。基準は維持し、試行設定のP3への採用は本人判断です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w10">重なる範囲で合わせる位置合わせの試行（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-difficulty-g2g3-w9"><span class="log-category">予備実験</span><h3>G2・G3の難しさ条件で梁・管・室・分類の比較が可能に</h3><p>難しさ条件を加えた梁・管・室・部材分類は無削減で全回通過し、間引きで通過数が変わりました。メッシュは視点と照射密度を変えても無削減で未達で、1ジョブ失敗による欠測で全体判定は incomplete でした。再試行はしていません。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状・各水準3回。AIの照合は記録の整合性と実行時の照合の確認までです。メッシュの基準・設定の見直しは本人判断です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w9">構造・流体・音響・分類を難しくした比較（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-registration-diagnosis-w8"><span class="log-category">予備実験</span><h3>部分重複の観測で位置合わせが基準に届かない原因を診断</h3><p>無削減の位置合わせで、部分的にしか重ならない点群を点対点ICPで合わせることが主因でした。真の姿勢で決めた共通範囲に限ると17/24、真の対応に固定すると24/24が3基準を満たしました。AIが全121姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工の開発用条件です。真の姿勢や対応を使う診断値は観測だけで得られる性能を示しません。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w8">位置合わせが届かない原因の診断（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g1-scale-w2"><span class="log-category">予備実験</span><h3>G1を新しい人工形状と変化検出の3水準で比較</h3><p>開口8形状と図面8形状をそれぞれ3回観測しました。寸法は両間引きで通過数が同じで、図面では形状特徴を考慮した間引きの通過数が多く、変化検出の小変位と勾配では均一間引きの通過数が多い結果でした。現行の位置合わせは無削減でも全回未達でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 開口は選点から誤差まで再計算で一致し、図面・変化検出の照合は整合性確認までです。人工条件での点診断で、U95は未評価です。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w2">W2の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-g2g3-sampling-w1"><span class="log-category">予備実験</span><h3>G2・G3と保存を観測乱数3回で比較</h3><p>梁・管・室・部材分類は3方式とも全回通過し、この人工条件では方式差が出ませんでした。メッシュは無削減でも基準に届きませんでした。保存は点が減らない4点の対照で、属性・メタデータ・ハッシュを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状の試行です。G2・G3の採点値は統括の別計算がなく、容量の評価には点が減る条件が必要です。</p>
-<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w1">W1の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w2">開口・図面の形状を増やした比較（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-g2g3-sampling-w1"><span class="log-category">予備実験</span><h3>G2・G3と保存を観測乱数3回で比較</h3><p>梁・管・室・部材分類は3方式とも全回通過し、この人工条件では方式差が出ませんでした。メッシュは無削減でも基準に届きませんでした。保存は点が減らない4点の対照で、属性・メタデータ・ハッシュを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状の試行です。G2・G3の採点値はAIの別計算がなく、容量の評価には点が減る条件が必要です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w1">構造・流体・音響・分類・保存の観測を変えた比較（11/28） →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-research-master-ui"><span class="log-category">マスタ整備</span><h3>研究管理マスタを現在地・結果・ログ・過去資料に整理</h3><p>ロードマップと本人の判断待ちを先頭に置き、照合済みの根拠を使って11用途×3方式の結果表を生成しました。準備が進んだ項目に根拠を添え、研究ログは最近の記録を先に表示しました。過去の資料と旧チェックは折りたたみから参照できます。</p><p class="log-remaining"><strong>当時の残り・限界</strong> G4の実機計測と実回答、位置合わせの無削減での成立、正式比較の条件固定と承認が残っています。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#goal-roadmap">現在地 →</a><a href="#latest-results">用途別の最新結果 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-thesis-submission-date"><span class="log-category">マスタ整備</span><h3>卒論提出日を2027年1月18日と確認</h3><p>既存計画の1月18日について本人が翌年と回答し、卒論提出日を2027年1月18日としてロードマップと作業台帳に反映しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 提出時刻と提出方法は別途確認します。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#goal-item-submit-thesis">ロードマップの提出日 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-p3-g1-night-pilot"><span class="log-category">予備実験</span><h3>P3の予備比較としてG1の4用途を観測乱数3回で比較</h3><p>暫定基準を満たした回数は、無削減・均一間引き・形状特徴を考慮した間引きの順に、寸法3/3・0/3・2/3、位置合わせは全方式0/3、図面3/3・1/3・1/3、変化検出は全方式3/3でした。位置合わせは無削減も未達で間引きの影響を評価できず、変化検出はこの人工条件で方式差が出ませんでした。自動判定は統括の照合スクリプトの前提誤りで fail と記録され、前提を修正した補足照合は pass でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 図面・変化検出の補足照合は受領・SHA・行数の確認までです。G2・G3は反復用の観測乱数モデル、G4は実機と探索課題の回答が必要です。正式比較の条件固定と本人承認は未実施です。</p>
+<article class="log-entry" id="log-20261128-p3-g1-night-pilot"><span class="log-category">予備実験</span><h3>P3の予備比較としてG1の4用途を観測乱数3回で比較</h3><p>暫定基準を満たした回数は、無削減・均一間引き・形状特徴を考慮した間引きの順に、寸法3/3・0/3・2/3、位置合わせは全方式0/3、図面3/3・1/3・1/3、変化検出は全方式3/3でした。位置合わせは無削減も未達で間引きの影響を評価できず、変化検出はこの人工条件で方式差が出ませんでした。自動判定はAIの照合スクリプトの前提誤りで fail と記録され、前提を修正した補足照合は pass でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 図面・変化検出の補足照合は受領・SHA・行数の確認までです。G2・G3は反復用の観測乱数モデル、G4は実機と探索課題の回答が必要です。正式比較の条件固定と本人承認は未実施です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-p3-pilot">G1の予備比較結果 →</a><a href="#goal-roadmap">現在のロードマップ →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-goal-roadmap"><span class="log-category">マスタ整備</span><h3>卒論のゴールまでの22項目をロードマップに整理</h3><p>ページ上部に完了7／22項目、今ここ、次の締切、G4の阻害を表示し、各項目を開くと完了条件と根拠を確認できるようにしました。作業台帳との状態の整合を公開ビルドで検査します。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 11月30日のゼミで仮梗概の掲載範囲と提出指定を確認します。G4は実機と探索回答待ちで、11用途の正式比較は未着手です。卒論の提出年は確認待ちです。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#goal-roadmap">ゴールまでのロードマップ →</a></div><span>記録追加：2026-11-28</span></div></article>
@@ -1663,11 +1717,11 @@ html { scroll-padding-top:56px; }
 <div class="log-entry-foot"><div class="log-links"><a href="#research-roadmap">完成までのロードマップ →</a><a href="#seminar-opening-comparison">人工開口8組の結果 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g1-corner-diagnosis"><span class="log-category">予備実験</span><h3>G1の隅の欠測を保存データから説明し、別計算で照合</h3><p>人工開口1対の保存点を調べ、約47 mmの格子で1セル1点に絞る際、狭い支持窓（辺に垂直な全幅20 mm・測線帯50 mm）の内外の点が競合することを確認しました。均一間引きで各セルから独立に等確率で点を選ぶ計算では、左上の測定は約60%、右下の欠測は約32%で、確実に測れる隅は右上だけでした。形状特徴を考慮した間引きでは、左上の横辺を測るのに使える点を含む5セルすべてで、優先度最大の点が窓外でした。別計算で支持点数12/12、確率4/4、代表点5/5が一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 実建物・別形状での頻度、格子の位置・幅への感度、寄与した形状記述子、U95は未確認です。用途判定と方式採用は保留です。格子原点を半セルずらす案と格子幅変更を比べる第2段階は本人判断待ちです。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-g1-corner-result">隅の欠測の照合結果 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-g1-known-pose-result"><span class="log-category">予備実験</span><h3>G1の既知姿勢経路Aを独立照合し、幅の誤差と隅の欠測を切り分け</h3><p>人工開口1対で通常経路Bと同じ保存点・抽出条件を使い、正しい姿勢で重ねるAを1回実行し、統括が別計算で照合しました。幅の誤差は無削減、均一間引き、形状特徴を考慮した間引きの順に、Aで−0.243／+0.218／+0.051 mm、Bで+0.857／+16.943／−7.379 mmでした。この1対の大きな幅誤差は主に位置合わせに由来しました。両間引きで点の支えが足りず左上隅を測れなかった問題は、Aでも残りました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工の開発用1対・1回の診断です。95%拡張不確かさ（U95）は未評価で、寸法用途の判定と方式の採用は保留です。実建物や実測への一般化と方式の一般的な順位は未判定です。</p>
+<article class="log-entry" id="log-20261128-g1-known-pose-result"><span class="log-category">予備実験</span><h3>G1の既知姿勢経路Aを独立照合し、幅の誤差と隅の欠測を切り分け</h3><p>人工開口1対で通常経路Bと同じ保存点・抽出条件を使い、正しい姿勢で重ねるAを1回実行し、AIが別計算で照合しました。幅の誤差は無削減、均一間引き、形状特徴を考慮した間引きの順に、Aで−0.243／+0.218／+0.051 mm、Bで+0.857／+16.943／−7.379 mmでした。この1対の大きな幅誤差は主に位置合わせに由来しました。両間引きで点の支えが足りず左上隅を測れなかった問題は、Aでも残りました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工の開発用1対・1回の診断です。95%拡張不確かさ（U95）は未評価で、寸法用途の判定と方式の採用は保留です。実建物や実測への一般化と方式の一般的な順位は未判定です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-g1-a-result">G1の比較結果 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-g1-known-pose-approval"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを、保存済み研究データで1回行う承認を受領</h3><p>人工データでの準備完了後、保存済みの点を既知姿勢で重ねて3方式の寸法を測るA単独試験について、本人が1回の実行を承認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 実行と統括照合の結果待ちです。比較値の掲載と用途の判定は保留です。</p>
+<article class="log-entry" id="log-20261128-g1-known-pose-approval"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを、保存済み研究データで1回行う承認を受領</h3><p>人工データでの準備完了後、保存済みの点を既知姿勢で重ねて3方式の寸法を測るA単独試験について、本人が1回の実行を承認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 実行とAIによる照合の結果待ちです。比較値の掲載と用途の判定は保留です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">G1の現在地 →</a><a href="#log-20261128-g1-known-pose-preparation">承認前の準備記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<article class="log-entry" id="log-20261128-g1-known-pose-preparation"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを準備し、人工データで照合</h3><p>読込みが止まる原因に対応し、人工データで保存点の統合から寸法の比較表までの通し試験と統括の別計算が合格しました。通常経路Bの保存済み入力と測り方を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 保存済み研究データでのAは本人承認待ちで未実行です。Aの数値結果と用途の判定は出ていません。</p>
+<article class="log-entry" id="log-20261128-g1-known-pose-preparation"><span class="log-category">実験準備</span><h3>G1の既知姿勢経路Aを準備し、人工データで照合</h3><p>読込みが止まる原因に対応し、人工データで保存点の統合から寸法の比較表までの通し試験とAIの別計算が合格しました。通常経路Bの保存済み入力と測り方を照合しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 保存済み研究データでのAは本人承認待ちで未実行です。Aの数値結果と用途の判定は出ていません。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-research-status">G1の現在地 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-overnight-artificial-checks"><span class="log-category">予備実験</span><h3>夜間の人工データ追加検証9件とG1通常経路Bを照合</h3><p>夜間の追加検証9件の保存値を別計算で確かめました。窓・ドアとも視点情報で開口を横切る検査線は162本から0本になりましたが、面の位置精度は未達でした。梁・管・室では各1形状の固定条件で3方式が一致しました。別の人工開口1対では通常経路Bを独立照合し、位置合わせ3指標を同時に満たした方式は0/3でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 追加検証9件はゼミの人工開口8組とは別です。実測、G4の実機計測と実回答、P3の正式比較は未実施です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-overnight">夜間の追加検証 →</a></div><span>記録追加：2026-11-28</span></div></article>
@@ -1689,7 +1743,7 @@ html { scroll-padding-top:56px; }
 <div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業台帳 →</a></div><span>記録追加：2026-11-28</span></div></article>
 </div></details>
 <details class="log-day" id="log-day-2026-11-20"><summary><time datetime="2026-11-20">2026.11.20</time><span>2件<span class="log-day-categories">予備実験・評価設計</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
-<article class="log-entry" id="log-20261120-opening-diagnostics-and-field-correction"><span class="log-category">予備実験</span><h3>開口と分類の追加診断を照合し、実測候補の記述を訂正</h3><p>人工開口では復元面が開口を横切る回数と開口縁の法線の向きで、改善の判断が一致しない例を確認しました。既存点群の同一建物2区画では、保存された特徴を固定モデルへ入力した全320,458保持点の予測が保存済み予測と一致しました。長谷川家住宅は統括とSolが挙げた候補で、本人は候補選定に関与していないことを明記し、本人への資料照会を取り下げました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 誤分類の原因は未確定です。長谷川家住宅での実測比較は保留し、同じ対象の点群と独立した測線・寸法の対応が必要です。</p>
+<article class="log-entry" id="log-20261120-opening-diagnostics-and-field-correction"><span class="log-category">予備実験</span><h3>開口と分類の追加診断を照合し、実測候補の記述を訂正</h3><p>人工開口では復元面が開口を横切る回数と開口縁の法線の向きで、改善の判断が一致しない例を確認しました。既存点群の同一建物2区画では、保存された特徴を固定モデルへ入力した全320,458保持点の予測が保存済み予測と一致しました。長谷川家住宅は担当したAIが挙げた候補で、本人は候補選定に関与していないことを明記し、本人への資料照会を取り下げました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 誤分類の原因は未確定です。長谷川家住宅での実測比較は保留し、同じ対象の点群と独立した測線・寸法の対応が必要です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-evidence-limits">実測への適用範囲 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261120-eleven-use-audit"><span class="log-category">評価設計</span><h3>11用途の入力と評価条件を棚卸し</h3><p>11用途の入力、独立参照の有無、人が確認する項目を整理しました。部分的に重なる人工の点群1対で3方式を比べ、無削減を含めて位置合わせに課題が残ることを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 同じ対象の独立実測と未使用の評価対象、物理解析の試験条件、実機・人の評価が必要です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ai-workbench">AI作業台帳 →</a></div><span>記録追加：2026-11-28</span></div></article>
@@ -1709,6 +1763,7 @@ html { scroll-padding-top:56px; }
 <div class="log-entry-foot"><div class="log-links"><a href="#photo-rgb-gate">採用条件・除外・注釈範囲の4図 →</a><a href="evidence/record-26.html">写真別の結果と改善案 →</a></div><span>記録追加：2026-10-19</span></div></article>
 <article class="log-entry" id="log-20261019-photo-rgb-audit"><span class="log-category">予備実験</span><h3>3建物の元写真を照合し、独立RGB候補と注釈範囲を監査</h3><p>5_CB・1_SC・3_SSの9写真を点群と照合。ラベルと配布RGBを参照しない抽出で、重複除外207,680点の写真RGB候補を保存し、347,758点×写真を元画素と全件照合。5_CBは腰壁・端部・踊り場まで階段ラベルが広がり、1_SCは格子・枠と低い開口が要確認、3_SSは確認した扉内部で注釈と概ね整合した。4図、11矩形、18構造対応を記録し、文献台帳へ3引用箇所を追記・再読取。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 候補は正式な分類用RGBではない。手動の構造対応でも最大45.8pxの差、写真にだけある遮蔽物・視点間の色差が残る。Orientation=1と4_CGは未監査。元ラベル・分類器・13特徴を維持し、注釈の正式変更や写真RGBの品質比較は未実施。次は独立対応点・遮蔽マスク・色統合・注釈規約を固め、4建物でRGBだけを再比較。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#photo-rgb-audit">写真・点群の照合図 →</a><a href="evidence/record-25.html">取得範囲・注釈の所見と改善案 →</a></div><span>記録追加：2026-10-19</span></div></article>
+<details class="log-archive"><summary>もっと見る（11件）</summary><div class="log-entries">
 <article class="log-entry" id="log-20261019-rgb-error-diagnosis"><span class="log-category">予備実験</span><h3>3建物の誤りを可視化し、配布RGBの改善判断を訂正</h3><p>5_CBの階段誤検出、1_SC・3_SSの見逃しを4図と点別遷移で診断。3固定モデルの保存予測を完全再現し、形状を固定した5色差替えを実施。多数の単色RGBが正解クラスと完全一致し、ラベル由来の色の混入が強く疑われたため、このRGB条件を改善候補から除外。前回の平均改善を自然色の有効性とする判断を撤回し、数値は再現記録として保持した。出典をPellis et al. (2025)と補足し、文献台帳へ2資料を追記・照合。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 5_CBは色差替えで窓扉誤検出が減っても正解階段は0.28%。1_SC・3_SSの新規見逃しは56.38%／44.56%が窓扉へ戻る一方、正解点が壊れる副作用もある。色の生成履歴、元写真との対応、注釈の意味的正しさは未確定。次はRGBと注釈の監査を先に行い、その後に周辺形状1条件を比較。自然色の有効性・モデル採用・3方式再比較は未検証。</p>
 <p class="log-correction">訂正・補足：<a href="#log-20261019-rgb-four-buildings">元の記録を見る</a></p>
 <div class="log-entry-foot"><div class="log-links"><a href="#rgb-error-diagnosis">診断図と訂正 →</a><a href="evidence/record-24.html">数値・原因の根拠・改善案 →</a></div><span>記録追加：2026-10-19</span></div></article>
@@ -1733,6 +1788,7 @@ html { scroll-padding-top:56px; }
 <div class="log-entry-foot"><div class="log-links"><a href="evidence/sources-21.html">対応マップとダイジェスト →</a></div><span>記録追加：2026-10-19</span></div></article>
 <article class="log-entry" id="log-20261019-literature-sheet"><span class="log-category">文献・資料</span><h3>42件の文献台帳をGoogleスプレッドシートへ移行</h3><p>既存Excelの学術14件・公式28件を復元し、Googleスプレッドシートで共有編集できる台帳にしました。既存の資料IDと本人メモを保持しています。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 移行自体は新しい出典の追加ではありません。この時点では10月12日の根拠資料21件は全件転記していません。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="https://docs.google.com/spreadsheets/d/1LwDvM2xyXUYeaDjIChaddwMYdInrK-cGqJq40TbzEYA/edit">研究文献台帳 →</a></div><span>記録追加：2026-10-19</span></div></article>
+</div></details>
 </div></details>
 <details class="log-day" id="log-day-2026-10-12"><summary><time datetime="2026-10-12">2026.10.12</time><span>3件<span class="log-day-categories">マスタ整備・実験準備・評価設計</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
 <article class="log-entry" id="log-20261012-master-start"><span class="log-category">マスタ整備</span><h3>研究管理マスタと共有チェックリストを運用開始</h3><p>既存の公開ページを研究管理用に整え、50項目のチェックと管理者による更新・端末間の共有を用意しました。初期の完了確認は14項目です。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 14/50はチェック項目数であり、研究全体の完成率ではありません。</p>
@@ -1771,10 +1827,10 @@ html { scroll-padding-top:56px; }
       <div id="seminar-question-prep"><dt>11月30日のゼミで先生に確認すること</dt><dd>仮梗概の掲載範囲と提出方法、予備比較の条件、卒論の構成、実測と実機の予定を1枚にまとめた。先生の回答はゼミで確認する。</dd></div>
       <div id="g4-day-prep"><dt>G4 実機当日の準備</dt><dd>当日手順、記録票、部材探索の資料、照合手順を作成し、模擬実行で確認。実機計測と実回答は未取得。</dd></div>
       <div id="thesis-draft-prep"><dt>卒論の下書き6章</dt><dd>背景、関連研究、目的、方法、限界、予備比較の結果を章別に準備。卒論正本への統合と全体通読はこれから。</dd></div>
-      <div id="thesis-results-prep"><dt>卒論の予備比較の結果節（W14）</dt><dd>照合済みの開発結果を第6章にまとめ、第4〜6章に入れた図5点と表10点を再生成した図表と照合した。卒論全体での番号と配置は未確定。</dd></div>
+      <div id="thesis-results-prep"><dt>卒論の予備比較の結果節</dt><dd>照合済みの開発結果を第6章にまとめ、第4〜6章に入れた図5点と表10点を再生成した図表と照合した。卒論全体での番号と配置は未確定。</dd></div>
       <div id="thesis-figures-prep"><dt>仮梗概の案A・案Bと図表の再生成</dt><dd>案Aと案Bを準備し、案Bが2ページに収まることを確認した。保存済みの結果から図5点と表10点を再生成して照合した。提出版と本比較の図表はこれから。</dd></div>
       <div id="archive-p4-prep"><dt>保存構成とP4試行一覧</dt><dd>保存構成の草案と試行一覧の雛形を作成。保存先と権限、実際に使う対象・基準・実行条件は未確定。</dd></div>
-      <div id="p4-heldout-prep"><dt>P4最終評価用の人工形状（W13）</dt><dd>開発用とは別の人工親形状29件を封印し、SHA-256で読戻しを確認した。点群の内容確認、採点、方式比較は未実施。P4は本人がP3条件固定を承認した後に行う。</dd></div>
+      <div id="p4-heldout-prep"><dt>P4最終評価用の人工形状</dt><dd>開発用とは別の人工形状29件を封印し、SHA-256で読戻しを確認した。点群の内容確認、採点、方式比較は未実施。P4は本人がP3条件固定を承認した後に行う。</dd></div>
       <div id="p3-conditions-draft"><dt>P3条件固定案（草案）</dt><dd>比較対象・難しさの水準・反復数・判定手順の案を整理。位置合わせの設定、メッシュの扱い、G4の実機日程と合わせて本人の承認待ち。</dd></div>
     </dl>
   </section>
@@ -1833,19 +1889,19 @@ html { scroll-padding-top:56px; }
               <li>図面は<strong>3/3・1/3・1/3</strong>。</li>
               <li>変化検出は<strong>全方式3/3</strong>。この人工条件では方式差が出ませんでした。</li>
             </ul>
-            <p>自動判定は統括の照合スクリプトが出力種別を誤って想定したため fail と記録され、前提を直した補足照合は pass でした。図面・変化検出の補足照合は受領・SHA・行数の確認までです。</p>
+            <p>自動判定はAIの照合スクリプトが出力種別を誤って想定したため fail と記録され、前提を直した補足照合は pass でした。図面・変化検出の補足照合は受領・SHA・行数の確認までです。</p>
             <p>G2・G3の反復には観測乱数モデルが必要で、G4は実機待ちです。全用途の正式比較に向けた条件固定と本人承認は未実施です。</p>
           </li>
         </ul>
         <div class="brief-criteria" id="seminar-evidence-limits">
           <p><strong>実測への適用は未検証。</strong>人工の窓・ドア各1形状、および人工の梁・管・室各1形状の結果は、実測や実建物へ一般化できません。<a href="#criteria-proposal">暫定基準</a>の数値は研究用で、実務上の妥当性は未検証です。この比較に向けた現地での採寸や点群取得は未実施です。</p>
-          <p>長谷川家住宅での実測比較は保留です。候補を選んだのは統括とSolで、本人は候補選定に関与していません。本人への資料照会は取り下げました（11月20日訂正）。</p>
+          <p>長谷川家住宅での実測比較は保留です。候補を選んだのは担当したAIで、本人は候補選定に関与していません。本人への資料照会は取り下げました（11月20日訂正）。</p>
         </div>
         <div class="seminar-next brief-questions" id="seminar-decisions">
           <h3>本人との確認事項</h3>
           <ol>
             <li><strong>G1は欠測の原因説明までを卒論に記します。</strong>提出と仮梗概の準備があり、11用途の正式比較の条件固定もこれからです。隅を残す新しい仕組みは、本人または指導教員の要望があれば再検討します。</li>
-            <li><strong>G4の実機をいつ使えるか。</strong>サブ画面と作業時間が必要です。画面取得の負荷を全9対で確かめる場合は、観測だけで18分かかります。実機の記録と探索課題の実回答が揃った段階で、統括が照合します。</li>
+            <li><strong>G4の実機をいつ使えるか。</strong>サブ画面と作業時間が必要です。画面取得の負荷を全9対で確かめる場合は、観測だけで18分かかります。実機の記録と探索課題の実回答が揃った段階で、AIが照合します。</li>
             <li><strong>11月30日のゼミで何を確認するか。</strong>人工データの結果を仮梗概にどこまで載せるか、追加するなら最低限何を示すか、提出指定は何かを先生に確認します。</li>
           </ol>
         </div>
@@ -1909,7 +1965,7 @@ html { scroll-padding-top:56px; }
 <p><strong>現在の作業：P3 11用途の予備比較と条件固定（予備比較着手）</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
 <p>G1の規模拡大とG2・G3の人工予備比較を照合。位置合わせは無削減で未成立。G4は実機と回答待ち。正式条件の固定・承認はこれから。</p>
 <p><strong>P2-G4の保留理由</strong> 実機と人の回答待ち。初回の点群表示の測定、画面取得負荷の実機比較、探索課題の実回答はいずれも0件。</p>
-<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>Sol・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>Sol・統括</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>予備比較着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
+<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>実行・照合担当のAI</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>実行・照合担当のAI</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>予備比較着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
 <details><summary>本人との確認・週2時間の使い方</summary><ul><li>G1の隅の欠測調査は原因説明で区切り、卒論の限界・今後の課題に記す。新しい仕組みは本人または指導教員の要望があれば再検討</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li></ul>
 <p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
 <p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
@@ -2367,8 +2423,8 @@ html { scroll-padding-top:56px; }
     <p><a href="#ai-workbench">作業台帳</a> · <a href="#seminar-opening-comparison">人工開口8組の結果</a> · <a href="#seminar-g1-grid-result">格子変更の結果</a></p>
   </div>
   <div class="rm-jump-next">
-    <p><strong>11月30日のゼミ</strong>　本人が仮梗概に載せる結果と提出指定を確認し、統括が暫定稿に反映します。</p>
-    <p><strong>正式比較の前に</strong>　G4担当と本人が実機計測と探索課題の実回答を揃え、統括が照合します。11用途の正式比較は、実機・実回答と条件の承認が揃い次第、着手可否を判定します。</p>
+    <p><strong>11月30日のゼミ</strong>　本人が仮梗概に載せる結果と提出指定を確認し、AIが暫定稿に反映します。</p>
+    <p><strong>正式比較の前に</strong>　G4担当と本人が実機計測と探索課題の実回答を揃え、AIが照合します。11用途の正式比較は、実機・実回答と条件の承認が揃い次第、着手可否を判定します。</p>
   </div>
   <div class="rm-flow" aria-label="論文提出までの10工程">
 <div class="rm-phase" data-phase="design"><div class="rm-phase-label"><span>01–03</span><h3>研究設計</h3></div>
@@ -2536,7 +2592,7 @@ html { scroll-padding-top:56px; }
 <details class="rm-stage" data-phase="writing" id="roadmap-10">
   <summary><span class="rm-num">10</span><span class="rm-title">レビューを反映し、提出・発表を終える<span class="rm-subtitle">提出物と、その後も使える研究記録をそろえる</span></span><span class="rm-badge" data-state="pending">未達成 · 0/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
   <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　仮梗概の暫定稿は、配布様式で組版を確認しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　本人が正式な提出指定を確認し、統括が修正後の数値・体裁を照合します。</p></div>
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　仮梗概の暫定稿は、配布様式で組版を確認しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　本人が正式な提出指定を確認し、AIが修正後の数値・体裁を照合します。</p></div>
   <p class="rm-goal"><strong>この工程の達成条件：</strong>規定どおりの論文を提出し、研究の問い・方法・結果・限界を発表できる。</p><ul class="rm-list">
 <li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-review" title="完了を切り替える"><input aria-labelledby="rm-title-finish-review" type="checkbox" id="rm-finish-review" disabled aria-describedby="rm-detail-finish-review"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-review">指導教員の確認を受け、指摘に対応する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-review">通読できる原稿を渡し、指摘・修正内容・対応理由を記録する。重要な論理や実験の不足を解消する。</p></div></details></li>
 <li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-format" title="完了を切り替える"><input aria-labelledby="rm-title-finish-format" type="checkbox" id="rm-finish-format" disabled aria-describedby="rm-detail-finish-format"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-format">提出規定と最終PDFを確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-format">書式、ページ数、要旨、引用・図版の利用条件を点検する。PDF全ページを開き、図表の可読性・改ページ・欠落を確認する。</p></div></details></li>
@@ -2549,6 +2605,14 @@ html { scroll-padding-top:56px; }
 </section>
 <!-- RESEARCH ROADMAP END -->
 </details>
+      <section class="v-wrap v-section dashboard-glossary" id="research-glossary" aria-labelledby="research-glossary-title">
+        <h2 id="research-glossary-title">用語集</h2>
+        <dl>
+          <dt>暫定閾値</dt><dd>この比較で暫定的に使った通過基準。</dd>
+          <dt id="glossary-u95">U95</dt><dd>測定値の不確かさを、約95%の包含確率に対応する範囲で示す拡張不確かさ。</dd>
+          <dt>SHA-256</dt><dd>ファイル内容の一致を確かめるために使う値。</dd>
+        </dl>
+      </section>
     </main>
     <footer><div class="wrap">点群リダクション研究・管理マスタ<br>模式図と実測比較図は、それぞれの説明に区別して示しています。研究の判断材料と出典は「詳しい資料」にまとめています。</div></footer>
     <script>
@@ -2565,7 +2629,7 @@ html { scroll-padding-top:56px; }
       window.addEventListener("resize", updateProgress, { passive: true });
       document.addEventListener("toggle", updateProgress, true);
 
-      const reportDetails = [...document.querySelectorAll('.report-detail, .step-disclosure, .log-day, .log-archive, .goal-roadmap-phase, .goal-roadmap-item, .dashboard-roadmap-items, .matrix-source, #past-materials')];
+      const reportDetails = [...document.querySelectorAll('.report-detail, .step-disclosure, .log-day, .log-archive, .goal-roadmap-phase, .goal-roadmap-item, .dashboard-roadmap-items, .matrix-source, .matrix-source-list, .matrix-row-detail, .matrix-legend, #past-materials')];
       let reportPrintState = null;
       window.addEventListener('beforeprint', () => {
         if (reportPrintState) return;
