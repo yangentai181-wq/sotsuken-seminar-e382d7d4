@@ -241,4 +241,27 @@
 <h2>追加精読候補</h2>
 <ul>
 <li><a href="https://doi.org/10.1016/j.jweia.2008.02.058">AIJ guidelines for practical applications of CFD to pedestrian wind environment around buildings (Tominaga et al., 2008)</a>：今回出版社本文を取得できず、孫引きによる数値採用を避けた。外部風環境を主用途に選ぶ場合の追加精読候補。</li>
+</ul>
+<h2>2026-11-29 追記：実データ②（ETH Zurich Stairs）</h2>
+<p>研究文献台帳のS71・S72に対応。照合担当のAIが README と ZIP の SHA-256 を再計算し、取得時の記録と一致することを2026年11月29日に確認した。 文献台帳への転記記録（公開版未収録）・配布ファイルの確認報告（公開版未収録）・取得記録（公開版未収録）</p>
+<p><strong><a href="https://doi.org/10.3929/ethz-b-000721626">Challenging data sets for point cloud registration algorithms（データ配布版）</a></strong>（S71）</p>
+<ul>
+<li>著者・発行：F. Pomerleau, M. Liu, F. Colas, R. Y. Siegwart / ETH Zurich Research Collection / 2025（version 3、2025-05-22）</li>
+<li>資料種別：公開データセット（CC BY 4.0、Open Access）</li>
+<li>該当箇所：配布レコードの Downloads・Rights / License、README PDF p.1「Where do I start?」・p.2「Dataset general characteristics / Permissions」、ZIP内のファイル目録と姿勢CSVのヘッダー</li>
+<li>確認深度：配布元のメタデータ・README・ZIP目録・姿勢CSVの列と行数を確認。点群の中身は未閲覧（P3固定後に事前登録して1回だけ評価するため）</li>
+<li>取得：<code>README.pdf</code>（SHA-256 <code>82b4b972d32669b2d38221edb91c226203685f5d23fcc79db4292e1c94686245</code>）、<code>stairs_26-Aug-2011-14_26_14.zip</code>（2,919,579,746 B、SHA-256 <code>9425564e850b3ccbcbb29b548ffbc28c7811f3537d90e166fb4a6ec60e6bbb5b</code>）、2026-11-28〜29取得</li>
+<li>根拠にできること：独立測量（トータルステーション）による参照姿勢を持つ実測の位置合わせデータが、無料・CC BY 4.0で入手できること</li>
+<li>適用限界：Stairsは階段の1場面。スキャン対ごとの相対姿勢の95%不確かさは公開されていない</li>
+<li>台帳での役割：実データ②（位置合わせ）の入力</li>
+</ul>
+<p><strong><a href="https://doi.org/10.1177/0278364912458814">Challenging data sets for point cloud registration algorithms（原著論文）</a></strong>（S72）</p>
+<ul>
+<li>著者・発行：F. Pomerleau, M. Liu, F. Colas, R. Siegwart / The International Journal of Robotics Research / 2012</li>
+<li>資料種別：査読論文</li>
+<li>該当箇所：ETH公開投稿版 §3.1・表1（全体座標から測量機器への変換の並進SD 0.6〜1.8 mm、回転SD 0.003〜0.006 rad）、§4・表3</li>
+<li>確認深度：ETH公開投稿版の該当本文を確認</li>
+<li>根拠にできること：参照姿勢の取得方法と、変換の推定ばらつきの大きさ</li>
+<li>適用限界：回転の標準偏差は範囲の下端でも約0.172°で、回転の判定基準0.05°の約3.4倍。0.05°付近の合否を判定できる見込みは低い。この標準偏差からスキャン対の相対姿勢のU95は求められない。並進の標準偏差は5 mmより小さく、mm級の比較に使える可能性がある</li>
+<li>台帳での役割：実データ②の参照精度の根拠</li>
 </ul></main></body></html>
