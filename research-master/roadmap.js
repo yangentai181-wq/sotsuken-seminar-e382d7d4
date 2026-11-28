@@ -6,6 +6,11 @@
   const $ = id => document.getElementById(id);
   const config = window.RESEARCH_SYNC || {};
   const authLinkFailed = /(?:^|[&#])error=/.test(location.hash);
+  if (authLinkFailed || /(?:^|[&#])access_token=/.test(location.hash)) {
+    const archive = root.closest('details');
+    if (archive) archive.open = true;
+    requestAnimationFrame(() => $('rm-sync').scrollIntoView({block:'start'}));
+  }
   const inputs = [...root.querySelectorAll('.rm-task input[type=checkbox]')];
   const known = new Map(inputs.map(input => [input.id, input]));
   const stages = [...root.querySelectorAll('.rm-stage')];
