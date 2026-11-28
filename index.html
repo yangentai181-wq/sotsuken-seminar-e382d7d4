@@ -970,6 +970,51 @@
       @media (max-width: 800px) { #seminar-brief .brief-results { grid-template-columns: 1fr; gap: 12px; } }
       @media print { #seminar-brief .brief-results article, #seminar-brief .brief-questions { break-inside: avoid; } }
     </style>
+    <style id="goal-roadmap-style">
+.goal-roadmap-summary { background:#fff; border:1px solid #b9dcd2; border-radius:14px; padding:22px 26px; margin-block:20px 18px; scroll-margin-top:20px; }
+.goal-roadmap-summary h2, #goal-roadmap-checklist h2 { color:#123e3a; font-size:clamp(22px,3vw,29px); line-height:1.4; margin:0 0 8px; }
+.goal-roadmap-goal { color:#334155; font-size:14px; line-height:1.7; margin:0 0 16px; }
+.goal-roadmap-goal strong { display:inline-block; color:#123e3a; }
+.goal-roadmap-score { display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:#123e3a; font-size:clamp(18px,3vw,24px); font-variant-numeric:tabular-nums; }
+.goal-roadmap-progress progress { display:block; width:100%; height:12px; margin:6px 0; border:0; border-radius:100px; background:#dcebe6; appearance:none; accent-color:#0f766e; overflow:hidden; }
+.goal-roadmap-progress progress::-webkit-progress-bar { background:#dcebe6; }
+.goal-roadmap-progress progress::-webkit-progress-value { background:#0f766e; border-radius:100px; }
+.goal-roadmap-progress progress::-moz-progress-bar { background:#0f766e; border-radius:100px; }
+.goal-roadmap-progress p { color:#475569; font-size:12px; margin:0; }
+.goal-roadmap-metrics { display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:12px; margin:16px 0 0; }
+.goal-roadmap-metrics > div { min-width:0; padding:11px 13px; border-radius:8px; background:#edf6f3; }
+.goal-roadmap-metrics dt { font-size:12px; font-weight:750; color:#334155; }
+.goal-roadmap-metrics dd { font-size:14px; font-weight:700; margin:0; }
+.goal-roadmap-metrics small { display:block; color:#475569; font-size:11px; font-weight:400; }
+#goal-roadmap-blocker { background:#fff5e6; }
+#goal-roadmap-checklist { padding-block:24px 30px; scroll-margin-top:18px; }
+.goal-roadmap-phase { margin-block:8px; border:1px solid #cad8e0; border-radius:8px; background:#fff; }
+.goal-roadmap-phase > summary { padding:10px 14px; cursor:pointer; color:#123e3a; font-weight:750; }
+.goal-roadmap-phase-count { float:right; color:#475569; font-size:13px; font-weight:600; }
+.goal-roadmap-phase > ul { padding:0 14px; margin:0; list-style:none; }
+.goal-roadmap-phase > ul > li { border-top:1px solid #e2e8f0; }
+.goal-roadmap-item { scroll-margin-top:18px; }
+.goal-roadmap-item summary { display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; min-height:44px; cursor:pointer; list-style:none; }
+.goal-roadmap-item summary::-webkit-details-marker { display:none; }
+.goal-roadmap-item summary::before { content:'＋'; color:#0f766e; }
+.goal-roadmap-item[open] summary::before { content:'−'; }
+.goal-roadmap-label { flex:1; min-width:0; font-weight:700; }
+.goal-roadmap-item summary time { color:#475569; white-space:nowrap; font-size:12px; }
+.goal-roadmap-status { color:#334155; background:#edf1f5; border-radius:5px; padding:2px 7px; font-size:12px; font-weight:750; white-space:nowrap; }
+.goal-roadmap-status[data-status="done"] { color:#14532d; background:#dcf3e5; }
+.goal-roadmap-status[data-status="in_progress"] { color:#1e40af; background:#e7efff; }
+.goal-roadmap-status[data-status="blocked"] { color:#92400e; background:#fff0d7; }
+.goal-roadmap-item > div { padding:0 0 10px 22px; color:#334155; font-size:14px; }
+.goal-roadmap-item p, .goal-roadmap-evidence { margin:0 0 4px; }
+@media(max-width:680px) {
+ .goal-roadmap-summary { padding:16px; margin-block:14px; }
+ .goal-roadmap-goal { margin-bottom:10px; }
+ .goal-roadmap-metrics { grid-template-columns:1fr; gap:5px; margin-top:10px; }
+ .goal-roadmap-metrics > div { display:grid; grid-template-columns:60px minmax(0,1fr); gap:6px; padding:5px 8px; }
+ .goal-roadmap-metrics dt { padding-top:2px; }
+ .goal-roadmap-metrics dd { line-height:1.55; }
+}
+    </style>
     <style id="research-roadmap-style">
 /* Research roadmap — scoped to preserve the existing research page. */
 #research-roadmap { padding-block:36px 48px; scroll-margin-top:18px; --rm-accent:#0f766e; --rm-tint:#eef8f5; --rm-line:#b9dcd2; }
@@ -1252,10 +1297,168 @@
     <header class="v-header v-wrap">
       <p class="v-eyebrow">研究管理マスタ <span>建築点群リサーチ</span></p>
       <h1>点群データの効果的なリダクション手法についての研究</h1>
-      <p class="v-lead">研究課題、進捗、比較実験、論文執筆までをこのページで管理します。</p>
-      <nav class="v-nav" aria-label="研究管理の案内"><a href="#seminar-brief">ゼミ報告・相談</a><a href="#ai-workbench">AI作業台帳</a><a href="#weekly-progress">これまでの進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">10月19日の研究概要</a><a href="#research-four-steps">10月19日の4段階</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
+<!-- GOAL ROADMAP SUMMARY START -->
+<section class="goal-roadmap-summary" id="goal-roadmap" aria-labelledby="goal-roadmap-title">
+  <h2 id="goal-roadmap-title">ゴールまでのロードマップ</h2>
+  <p class="goal-roadmap-goal">11用途・4群を実証対象とし、共通設定の成立範囲と限界を明らかにする。<strong>卒論提出 1月18日（提出年は確認待ち）</strong></p>
+  <div class="goal-roadmap-progress">
+    <div class="goal-roadmap-score" id="goal-roadmap-count"><strong>完了 7 / 22 項目</strong><strong>31.8%</strong></div>
+    <progress value="7" max="22" aria-labelledby="goal-roadmap-count"></progress>
+    <p>割合は完了項目数に基づきます。作業量の割合とは異なります。</p>
+  </div>
+  <dl class="goal-roadmap-metrics">
+    <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-seminar-scope">ゼミで掲載範囲を確認</a></dd></div>
+    <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2026-11-30">11月30日</time> <strong>あと2日</strong> <span>ゼミで掲載範囲を確認</span> <small>ビルド日 2026-11-28 基準</small></dd></div>
+    <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>G4の実機と探索課題の回答待ち。</dd></div>
+  </dl>
+</section>
+<!-- GOAL ROADMAP SUMMARY END -->
+      <nav class="v-nav" aria-label="研究管理の案内"><a href="#goal-roadmap-checklist">ロードマップの項目</a><a href="#seminar-brief">ゼミ報告・相談</a><a href="#ai-workbench">AI作業台帳</a><a href="#weekly-progress">これまでの進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">10月19日の研究概要</a><a href="#research-four-steps">10月19日の4段階</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">10月の旧チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
     </header>
     <main>
+<!-- GOAL ROADMAP CHECKLIST START -->
+<section class="v-wrap v-section" id="goal-roadmap-checklist" aria-labelledby="goal-roadmap-checklist-title">
+  <h2 id="goal-roadmap-checklist-title">フェーズ別チェックリスト</h2>
+  <details class="goal-roadmap-phase" open>
+    <summary><span>節目と提出</span><span class="goal-roadmap-phase-count">完了 0 / 5</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-seminar-scope">
+    <summary><span class="goal-roadmap-label">ゼミで掲載範囲を確認</span><time datetime="2026-11-30">11月30日</time><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　指導教員に仮梗概へ載せる結果の範囲と、印字・容量・提出方法を確認し、回答を記録する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#seminar-decisions">ゼミの確認事項</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-draft-abstract">
+    <summary><span class="goal-roadmap-label">仮梗概を提出</span><time datetime="2026-12-07">12月7日</time><span class="goal-roadmap-status" data-status="in_progress">進行中</span></summary>
+    <div><p><strong>完了条件</strong>　指導教員の回答を反映した版を本人が提出し、提出版と受付を確認する。</p><p>相談用の暫定稿を準備済み。掲載範囲と提出指定はゼミで確認。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#roadmap-09">暫定稿と提出前の確認</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-supervisor-review">
+    <summary><span class="goal-roadmap-label">指導教員が原稿を確認</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　通読できる版を渡し、指摘と対応を記録する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#roadmap-10">原稿確認の条件</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-submit-thesis">
+    <summary><span class="goal-roadmap-label">卒論を提出</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　本人が指定方法で承認版を提出し、受付と提出版を記録する。</p><p>1月18日。提出年・時刻・提出方法は確認待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">提出日の現在の扱い</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-prepare-presentation">
+    <summary><span class="goal-roadmap-label">発表と質疑を準備</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　目的・方法・結果と限界を発表資料にし、指定時間内の練習と質疑の準備を終える。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#roadmap-10">発表準備の条件</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P0　現状の確認</span><span class="goal-roadmap-phase-count">完了 1 / 1</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-audit-uses">
+    <summary><span class="goal-roadmap-label">11用途の現状を確認</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　各用途の入力、独立した参照、既存の処理、不足、人が確認する作業を一覧化する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#log-20261120-eleven-use-audit">11用途の監査記録</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P1　実験基盤</span><span class="goal-roadmap-phase-count">完了 1 / 1</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-common-runner">
+    <summary><span class="goal-roadmap-label">共通の実験基盤を用意</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　小標本で3方式の実行、資源計測、保存後の読戻し、中断と再開を確認する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#log-20261121-common-experiment-runner">実験基盤の照合</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P2　評価器と開発比較</span><span class="goal-roadmap-phase-count">完了 5 / 6</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-evaluator-g1">
+    <summary><span class="goal-roadmap-label">寸法・位置の評価器を準備</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　寸法・図面・位置合わせ・変化検出で、既知の正解と失敗を識別する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#log-20261121-g1-g3-evaluators">3群の評価器の照合記録</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-evaluator-g2">
+    <summary><span class="goal-roadmap-label">面・物理の評価器を準備</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　メッシュ・構造振動・流体・音響の評価と、その適用条件を検証できるようにする。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#log-20261121-g1-g3-evaluators">3群の評価器の照合記録</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-evaluator-g3">
+    <summary><span class="goal-roadmap-label">部材分類の評価器を準備</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　元の点に予測を戻し、建物別・重要クラス別の評価と失敗テストを通す。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#log-20261121-g1-g3-evaluators">3群の評価器の照合記録</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-evaluator-g4">
+    <summary><span class="goal-roadmap-label">表示・共有の評価器を準備</span><span class="goal-roadmap-status" data-status="blocked">阻害あり</span></summary>
+    <div><p><strong>完了条件</strong>　固定表示条件で性能を測定し、人の探索課題の回答を記録できる状態を実機で確認する。</p><p>G4の実機と探索課題の回答待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#seminar-research-status">実機と回答の準備状況</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-g1-eight-pairs">
+    <summary><span class="goal-roadmap-label">人工開口8組を比較</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　人工開口8組で3方式を比較し、寸法と位置合わせの結果を独立照合する。</p><p>窓・ドア各1形状の開発用比較。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#seminar-opening-comparison">人工開口8組の比較</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-g1-corner-diagnosis">
+    <summary><span class="goal-roadmap-label">既知姿勢と隅の欠測を診断</span><span class="goal-roadmap-status" data-status="done">完了</span></summary>
+    <div><p><strong>完了条件</strong>　既知姿勢で寸法を再計測し、支持点不足と格子条件が欠測に与える影響を照合する。</p><p>人工開口1対の原因説明まで。採用は保留。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#seminar-g1-a-result">既知姿勢と通常経路の比較</a></li><li><a href="#seminar-g1-grid-result">欠測と格子比較</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P3　予備比較と条件固定</span><span class="goal-roadmap-phase-count">完了 0 / 3</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-pilot-g1-g3">
+    <summary><span class="goal-roadmap-label">G1〜G3の予備比較</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-pilot-g4">
+    <summary><span class="goal-roadmap-label">G4の予備比較</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　実機の表示性能と探索課題の回答を確認し、比較条件と評価可否を記録する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-freeze-conditions">
+    <summary><span class="goal-roadmap-label">最終条件を固定し承認を得る</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　対象、評価基準、設定探索予算、対象数と分割を固定し、本人の承認を記録する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P4　本比較</span><span class="goal-roadmap-phase-count">完了 0 / 2</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-freeze-trials">
+    <summary><span class="goal-roadmap-label">本比較の試行一覧を固定</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　方式・対象・設定・保持率・停止条件を一覧化し、実行前の版を保存する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-run-final-comparison">
+    <summary><span class="goal-roadmap-label">G1〜G4の本比較を実行</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　事前に固定した全試行について、成功・失敗・保留と出力を記録する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+  <details class="goal-roadmap-phase">
+    <summary><span>P5　照合・執筆・保存</span><span class="goal-roadmap-phase-count">完了 0 / 4</span></summary>
+    <ul><li>
+  <details class="goal-roadmap-item" id="goal-item-verify-results">
+    <summary><span class="goal-roadmap-label">本比較の結果を独立照合</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　別実装または元記録から、集計と主要な結論を照合する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-prepare-figures">
+    <summary><span class="goal-roadmap-label">卒論の図表を作成</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　図表の数値・分母・単位・出典を別計算と照合する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-write-thesis">
+    <summary><span class="goal-roadmap-label">卒論本文を書く</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　方法・結果・考察・限界を記し、11用途・4群の成立範囲を説明できる。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li><li>
+  <details class="goal-roadmap-item" id="goal-item-archive-artifacts">
+    <summary><span class="goal-roadmap-label">データ・コードを保存</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
+    <div><p><strong>完了条件</strong>　許諾されたデータ、固定設定、コード、結果、原稿を再利用できるよう整理する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+  </details>
+</li></ul>
+  </details>
+</section>
+<!-- GOAL ROADMAP CHECKLIST END -->
       <section class="v-wrap v-section" id="seminar-brief" aria-labelledby="seminar-brief-title">
         <div class="v-heading"><h2 id="seminar-brief-title">ゼミ報告と相談したいこと</h2><p>2026年11月28日更新</p></div>
         <div class="brief-intro" id="seminar-opening-comparison">
@@ -1483,9 +1686,11 @@
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <div class="v-heading"><h2 id="research-log-title">研究ログ</h2><p>いつ、何を進めたか</p></div>
 <p class="log-intro">成果と、その時点で残った課題を日付ごとに記録します。各日付を開くと、作業内容と資料を確認できます。</p>
-<p class="log-meta">33件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">34件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>8件<span class="log-day-categories">予備実験・マスタ整備・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>9件<span class="log-day-categories">マスタ整備・予備実験・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-goal-roadmap"><span class="log-category">マスタ整備</span><h3>卒論のゴールまでの22項目をロードマップに整理</h3><p>ページ上部に完了7／22項目、今ここ、次の締切、G4の阻害を表示し、各項目を開くと完了条件と根拠を確認できるようにしました。作業台帳との状態の整合を公開ビルドで検査します。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 11月30日のゼミで仮梗概の掲載範囲と提出指定を確認します。G4は実機と探索回答待ちで、11用途の正式比較は未着手です。卒論の提出年は確認待ちです。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#goal-roadmap">ゴールまでのロードマップ →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g1-corner-grid-wrapup"><span class="log-category">予備実験</span><h3>G1の格子比較を照合し、隅の欠測調査を原因説明で区切る</h3><p>人工開口1対で現行格子と原点または幅を変えた7条件を比較しました。7条件すべてで左上は測れましたが、1/4セルずらしでは両方式で右下、幅0.9倍の均一間引きで右下、幅1.1倍の均一間引きで左下が欠けました。均一の期待測定隅数は現行格子と原点ずらしで3.17〜3.74、幅0.8倍で3.99、幅1.1・1.2倍で2.79〜2.91でした。幅・高さの誤差は全16行で±0.61 mm以内で、照合は全16行一致しました。欠測の原因説明までを卒論に記すこととしました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工開口1対の結果で、幅変更の点数差と格子の影響は分離できていません。均一の確率は候補固定・セル間独立の仮定に基づき、U95は未評価です。格子設定や方式の採用は保留し、隅を残す新しい仕組みは本人または指導教員の要望があれば再検討します。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#seminar-g1-grid-result">格子比較の結果 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-roadmap-stage-evidence"><span class="log-category">マスタ整備</span><h3>10工程に確認済みの成果と次の作業を反映</h3><p>共通実験基盤、3群の評価器、代表例の再実行、格子変更の診断、仮梗概の暫定稿を工程ごとに照合した。人工開口1対の格子比較では、左上は変更した7条件すべてで測れたが、他の隅が欠ける条件があった。全16行の結果は独立照合と一致した。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 仮梗概の掲載範囲と提出指定、表示・共有の実機計測と探索課題の実回答、正式比較の条件固定、実建物への適用。</p>
@@ -1572,7 +1777,7 @@
 <div class="log-entry-foot"><div class="log-links"><a href="evidence/record-15.html">当時の確認結果 →</a></div><span>記録追加：2026-10-19</span></div></article>
 </div></details>
 </div>
-<p class="log-note">日付は記録で確認できた作業日です。過去分は後から整理した記録を含み、時刻は推測していません。現在の到達点はページ先頭の「ゼミ報告と相談したいこと」、完了チェックは「チェックリスト」で確認できます。</p>
+<p class="log-note">日付は記録で確認できた作業日です。過去分は後から整理した記録を含み、時刻は推測していません。現在の計画は<a href="#goal-roadmap">ページ上部のロードマップ</a>、10月時点の共有チェックは<a href="#research-roadmap">旧計画のチェックリスト</a>で確認できます。</p>
 <aside class="log-howto"><h3>ログを追加するとき</h3><p>Codexに「今日、○○を行った。結果は△△。ログに追加して」と伝えてください。マスタ更新時にも、作業日・成果・残る課題・資料を追記します。訂正は元の記録を残して追加します。</p></aside>
 </section>
 <!-- RESEARCH LOG END -->
@@ -1606,200 +1811,7 @@
         <p class="v-note"><a id="criteria-proposal-detail" href="evidence/record-20.html">11用途の数値表・設定理由・要求比較・出典13件を読む →</a>　文献由来の指標と研究用の目標値、確認済み・未確認を分けて記録しています。</p>
       </section>
 
-<!-- RESEARCH ROADMAP START: 2026-10-12 -->
-<section class="v-wrap" id="research-roadmap" aria-labelledby="roadmap-title">
-  <div class="rm-heading">
-    <div><p class="rm-eyebrow">RESEARCH ROADMAP · 研究の進め方と現在地</p><h2 id="roadmap-title">完成までのロードマップ</h2></div>
-    <p>進捗・準備記録の照合：<time datetime="2026-11-28">2026年11月28日</time></p>
-  </div>
-  <div class="rm-current">
-    <p class="rm-eyebrow">11月28日の到達点</p>
-    <h3>共通実験基盤と3群の評価器を準備し、仮梗概の暫定稿まで作成</h3>
-    <p>11用途の棚卸し、共通実験基盤、寸法・位置／面・接続／分類の評価器は作業台帳で完了。人工開口8組の同点数比較と、別の人工開口1対で格子を変えたときの隅の欠測を照合しました。</p>
-    <p><a href="#ai-workbench">作業台帳</a> · <a href="#seminar-opening-comparison">人工開口8組の結果</a> · <a href="#seminar-g1-grid-result">格子変更の結果</a></p>
-  </div>
-  <div class="rm-jump-next">
-    <p><strong>11月30日のゼミ</strong>　本人が仮梗概に載せる結果と提出指定を確認し、統括が暫定稿に反映します。</p>
-    <p><strong>正式比較の前に</strong>　G4担当と本人が実機計測と探索課題の実回答を揃え、統括が照合します。11用途の正式比較は、実機・実回答と条件の承認が揃い次第、着手可否を判定します。</p>
-  </div>
-  <div class="rm-flow" aria-label="論文提出までの10工程">
-<div class="rm-phase" data-phase="design"><div class="rm-phase-label"><span>01–03</span><h3>研究設計</h3></div>
-<ol class="rm-map" start="1" aria-label="研究設計の工程">
-<li><a href="#roadmap-01"><span class="rm-map-no">01</span><strong>課題・先行研究</strong><small>研究の問いを確認済み</small></a></li>
-<li><a href="#roadmap-02"><span class="rm-map-no">02</span><strong>成功条件</strong><small>評価器は3群で準備済み</small></a></li>
-<li><a href="#roadmap-03"><span class="rm-map-no">03</span><strong>データ・再現環境</strong><small>代表例の再実行を照合</small></a></li>
-</ol></div>
-<div class="rm-phase" data-phase="experiment"><div class="rm-phase-label"><span>04–07</span><h3>比較・検証</h3></div>
-<ol class="rm-map" start="4" aria-label="比較・検証の工程">
-<li><a href="#roadmap-04"><span class="rm-map-no">04</span><strong>同条件比較</strong><small>人工開口8組を照合済み</small></a></li>
-<li><a href="#roadmap-05"><span class="rm-map-no">05</span><strong>5項目の必要性</strong><small>5特徴の個別の効果は未確認</small></a></li>
-<li><a href="#roadmap-06"><span class="rm-map-no">06</span><strong>調整・別建築</strong><small>格子の条件比較まで照合</small></a></li>
-<li><a href="#roadmap-07"><span class="rm-map-no">07</span><strong>実用性・負荷</strong><small>小標本の負荷測定済み・実機待ち</small></a></li>
-</ol></div>
-<div class="rm-phase" data-phase="writing"><div class="rm-phase-label"><span>08–10</span><h3>考察・論文</h3></div>
-<ol class="rm-map" start="8" aria-label="考察・論文の工程">
-<li><a href="#roadmap-08"><span class="rm-map-no">08</span><strong>分析・考察</strong><small>寸法と位置で判定が分かれた</small></a></li>
-<li><a href="#roadmap-09"><span class="rm-map-no">09<span class="rm-priority">11/30ゼミ</span></span><strong>論文執筆</strong><small>仮梗概の暫定稿を作成済み</small></a></li>
-<li><a href="#roadmap-10"><span class="rm-map-no">10</span><strong>推敲・提出・発表</strong><small>提出指定・指導教員の確認待ち</small></a></li>
-</ol></div>
-</div><p class="v-note">初期チェックは記録で完了を確認した項目です。運用開始後の変更は「手動で完了」などの表示で区別します。工程は一方向に限らず、評価設計と実験を往復し、執筆は並行して進めます。</p>
-<div class="rm-sync" id="rm-sync" aria-labelledby="rm-sync-title">
-  <div class="rm-sync-head"><h3 id="rm-sync-title">進捗の共有・編集</h3><span id="rm-connection" data-state="loading">確認中</span></div>
-  <p id="rm-sync-status" role="status" aria-live="polite">保存先を確認しています。</p>
-  <p class="rm-save-note">チェックは公開ページに表示されます。管理者がログインした端末から編集できます。</p>
-  <div class="rm-sync-actions"><button type="button" id="rm-refresh" disabled>最新の進捗を取得</button><button type="button" id="rm-signout" hidden>ログアウト</button><a href="https://yangentai181-wq.github.io/sotsuken-seminar-e382d7d4/#research-roadmap" id="rm-online-link">公開マスタを開く</a></div>
-  <details id="rm-login-panel"><summary>管理者ログイン</summary>
-    <form id="rm-login-form"><label for="rm-email">登録済みのメールアドレス</label><div class="rm-login-fields"><input id="rm-email" name="email" type="email" autocomplete="email" required placeholder="登録済みのメールアドレス" disabled><button id="rm-send-link" type="submit" disabled>ログイン用リンクを送る</button></div></form>
-    <p class="rm-save-note">メールのリンクは、このページを編集したい端末で開いてください。メールアドレスは公開されません。</p>
-    <p id="rm-auth-message" role="status" aria-live="polite"></p>
-  </details>
-</div>
-<div class="rm-checklist-heading">
-  <h3>工程別チェックリスト</h3>
-  <p>共有チェック <b class="rm-count" data-total-count>14 / 50</b>　工程を開き、項目の達成条件と根拠を確認できます。</p>
-</div>
-<div class="master-next">
-  <h3>先に確認する未チェック項目</h3>
-  <ol id="master-next-list"><li><a href="#roadmap-02">成功条件のチェックリストを開く</a></li></ol>
-</div>
-  <div class="rm-tools" hidden><button type="button" id="rm-expand">全工程を開く</button><label class="rm-filter"><input type="checkbox" id="rm-pending-only">未完了の項目だけ表示</label><button type="button" id="rm-export">進捗を書き出す</button><button type="button" id="rm-import-button" disabled>バックアップを読み込む</button><button type="button" id="rm-legacy" hidden disabled>この端末の旧チェックを引き継ぐ</button><input type="file" id="rm-import" accept="application/json,.json" hidden aria-label="保存した進捗ファイルを選択"></div>
-  <p class="rm-save-note">チェック後に「保存済み」と表示されれば、別端末にも反映されます。通信できない間は編集を止め、未保存を明示します。</p>
-  <p class="rm-feedback" role="status" aria-live="polite"></p>
-  <section id="rm-import-preview" class="rm-sync" hidden aria-labelledby="rm-import-title"><h3 id="rm-import-title">引き継ぐ進捗を確認</h3><p>以下の差分だけを保存先に反映します。内容を確認してから反映してください。</p><ul id="rm-import-diff"></ul><button id="rm-import-apply" type="button">この差分を反映する</button><button id="rm-import-cancel" type="button">取り消す</button></section>
-  <noscript><p>現在は記録確認時点のチェックを表示しています。更新・保存にはJavaScriptが必要です。各工程を開いてチェックリストを読むことはできます。</p></noscript>
-<h3 class="rm-group-heading" data-phase="design"><span>01–03</span>研究設計</h3>
-<details class="rm-stage" data-phase="design" id="roadmap-01">
-  <summary><span class="rm-num">01</span><span class="rm-title">研究課題と先行研究を整理する<span class="rm-subtitle">問いと、研究で扱う範囲を定める</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/4</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　本人と、用途ごとの必要品質と間引き設定を共用できる範囲を調べる方針を確認しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　ゼミで仮梗概の掲載範囲と提出指定を確認します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>何の困りごとに対し、既存研究の何を確かめるのかを説明できる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-scope-survey" title="完了を切り替える"><input aria-labelledby="rm-title-scope-survey" type="checkbox" id="rm-scope-survey" checked disabled aria-describedby="rm-detail-scope-survey"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-survey">点群の用途と、用途ごとに必要な情報を整理する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-survey">8系統の出口調査を基に、10月12日に計測／変化検出、構造／流体／音響を分けた11用途の基準案を整理した。10月19日に分類を先行用途とし、11用途の数値案と4群の仮説を追加した。現在は11用途・4群を検証対象とし、同じ設定を使える用途の範囲を確かめる。<a href="#ai-workbench">現在の作業計画</a></p><div class="rm-task-meta"><a href="evidence/record-12.html">根拠：用途別調査記録</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-question" title="完了を切り替える"><input aria-labelledby="rm-title-scope-question" type="checkbox" id="rm-scope-question" disabled aria-describedby="rm-detail-scope-question"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-question">最終的な研究課題を1文にまとめる</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-question">対象の困りごと、対象建築・PC、改善を検証したいことを明記する。現在の研究質問案から、今回答える問いを絞る。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-prior" title="完了を切り替える"><input aria-labelledby="rm-title-scope-prior" type="checkbox" id="rm-scope-prior" disabled aria-describedby="rm-detail-scope-prior"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-prior">先行研究・標準方式とCSCの違いを比較表にする</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-prior">既存研究の方法・評価・対象データを一次資料で確認し、重なる部分と未検証の差を記す。「5項目を使う」だけで新規性を確定しない。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-boundary" title="完了を切り替える"><input aria-labelledby="rm-title-scope-boundary" type="checkbox" id="rm-scope-boundary" disabled aria-describedby="rm-detail-scope-boundary"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-boundary">研究範囲と提出・発表日程を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-boundary">必須の実験、追加できる実験、今回扱わない用途を分け、指導教員と必要水準・期限を確認して記録する。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-</div></details>
-<details class="rm-stage" data-phase="design" id="roadmap-02" open>
-  <summary><span class="rm-num">02</span><span class="rm-title">何を残せれば成功かを決める<span class="rm-subtitle">残したい品質と、成功を判定する基準を定める</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　11用途の評価案を整理し、寸法・位置、面・接続、分類の評価器を人工データで確認しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　表示・共有の実機と実回答を確認し、正式比較の基準を固定します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>用途ごとの独立した評価方法と合格基準を、最終比較の前に固定する。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-quality-problem" title="完了を切り替える"><input aria-labelledby="rm-title-quality-problem" type="checkbox" id="rm-quality-problem" checked disabled aria-describedby="rm-detail-quality-problem"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-problem">保持率だけでは不十分な理由と、用途別の評価軸を整理する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-problem">長尺の点が多く残ることと、寸法・面・分類などの品質が良いことを区別した。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：評価軸と未解決点の記録</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-metrics" title="完了を切り替える"><input aria-labelledby="rm-title-quality-metrics" type="checkbox" id="rm-quality-metrics" disabled aria-describedby="rm-detail-quality-metrics"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-metrics">主評価と補助評価の定義・測り方を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-metrics">11用途の指標と数値案を整理した。寸法・位置、面・接続、分類の評価器は人工データで動作を確認した。表示・共有は実機計測と探索課題の実回答を待っている。群内で同じ設定を使えるかは未判定。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-threshold" title="完了を切り替える"><input aria-labelledby="rm-title-quality-threshold" type="checkbox" id="rm-quality-threshold" disabled aria-describedby="rm-detail-quality-threshold"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-threshold">合格条件と許容誤差を数値で定める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-threshold">11用途の合格ラインと時間・メモリ・一時容量・最終容量の上限案を根拠付きで作成済み。分類は平均IoU70%以上・重要候補の再現率90%以上・無削減からの低下2ポイント以内を主案とする。予備測定で妥当性を確かめ、最終評価前に固定する。正式基準の欄は未固定のまま保持。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-reference" title="完了を切り替える"><input aria-labelledby="rm-title-quality-reference" type="checkbox" id="rm-quality-reference" disabled aria-describedby="rm-detail-quality-reference"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-reference">評価の基準データと測定手順を用意する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-reference">寸法既知の人工形状を使って、寸法と位置合わせを別々に照合した。正式比較に向け、実建物の独立した基準データと測定の不確かさを確認する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-use" title="完了を切り替える"><input aria-labelledby="rm-title-quality-use" type="checkbox" id="rm-quality-use" disabled aria-describedby="rm-detail-quality-use"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-use">11用途を検証し、卒論で詳しく扱う結果の範囲を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-use">11用途・4群について、確認した結果と残る検証項目を整理する。仮梗概では人工開口8組の寸法と位置合わせを中心とし、掲載範囲は11月30日のゼミで相談する。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat">点の選び方を決める形状特徴と、間引き後の品質を測る用途別の指標は役割が異なります。成功は用途ごとの基準で判定します。</p>
-</div></details>
-<details class="rm-stage" data-phase="design" id="roadmap-03">
-  <summary><span class="rm-num">03</span><span class="rm-title">比較を再実行できる状態にする<span class="rm-subtitle">実験の土台をそろえる</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　固定した人工の窓1組を3方式で再実行し、入力・保持点の一致と寸法集計が許容差内で再現することを照合しました。 <a href="#rm-title-data-rerun">根拠を見る</a></p><p><strong>次の作業</strong>　正式比較用データの台帳と、開発用・未使用評価用の分割を固定します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>入力・条件・コード・結果が対応し、同じ手順で再実行できる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-data-code" title="完了を切り替える"><input aria-labelledby="rm-title-data-code" type="checkbox" id="rm-data-code" checked disabled aria-describedby="rm-detail-data-code"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-code">形状特徴・CSC・間引き・保持率評価を実装する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-code">descriptors.py、csc.py、reductions.py、metrics.py の実装を確認した。用途別の合格判定や巨大データへの対応完了を意味しない。</p><div class="rm-task-meta"><a href="evidence/record-10.html">根拠：CSCと関連ソース</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-manifest" title="完了を切り替える"><input aria-labelledby="rm-title-data-manifest" type="checkbox" id="rm-data-manifest" disabled aria-describedby="rm-detail-data-manifest"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-manifest">最終実験用データの台帳を作る</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-manifest">出所、利用条件、建物名、点数、形式、単位・座標系、属性、前処理、保存先を記録する。元データと実験用コピーを追跡できるようにする。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-split" title="完了を切り替える"><input aria-labelledby="rm-title-data-split" type="checkbox" id="rm-data-split" disabled aria-describedby="rm-detail-data-split"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-split">調整用と最終評価用を建物単位で分ける</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-split">既存の建築分割を参考に、今回の最終評価データを固定する。同じ建物の別タイルが、調整と最終評価にまたがらないようにする。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-reproduce" title="完了を切り替える"><input aria-labelledby="rm-title-data-reproduce" type="checkbox" id="rm-data-reproduce" disabled aria-describedby="rm-detail-data-reproduce"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-reproduce">実験コード・版・設定・元CSVを一式に整理する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-reproduce">乱数、近傍設定、削減率、依存環境、実行コマンド、入力から図表までの対応を保存する。10月の記録から参照される未特定の元CSV・コードの所在も確認する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-rerun" title="完了を切り替える"><input aria-labelledby="rm-title-data-rerun" type="checkbox" id="rm-data-rerun" disabled aria-describedby="rm-detail-data-rerun"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-rerun">代表例を入力から集計まで再実行する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-rerun">2026年11月25日、人工開口の窓1組を事前指定どおり3方式で再実行。入力、格子、保持した点、対応数が一致し、保存した変換・寸法は固定許容差内だった。<a href="#seminar-opening-comparison">この再実行と同じ試験計画の開発結果</a></p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat">旧実験のCSVとコード、10月の研究記録・分類結果の一部は確認済みです。すべての新しい記録について、元CSVと実験コードまでそろった状態は未確認です。</p>
-</div></details>
-<h3 class="rm-group-heading" data-phase="experiment"><span>04–07</span>比較・検証</h3>
-<details class="rm-stage" data-phase="experiment" id="roadmap-04">
-  <summary><span class="rm-num">04</span><span class="rm-title">標準方式・単純な方式と同条件で比べる<span class="rm-subtitle">同じ入力・同じ残存点数で、方法の違いを比べる</span></span><span class="rm-badge" data-state="partial">一部完了 · 3/6</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口8組で、幅・高さとも誤差10 mm以内は無削減・均一間引き・形状特徴を考慮した間引きの順に8/8・8/8・7/8組。位置合わせの3基準を満たしたのは全方式0/8組でした。 <a href="#seminar-opening-comparison">根拠を見る</a></p><p><strong>次の作業</strong>　通常の位置合わせで無削減が基準を満たす条件を確認してから、正式比較に進みます。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>同じ入力・実際の残存点数・評価条件で、各方式の品質と負荷を比較できる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-voxel" title="完了を切り替える"><input aria-labelledby="rm-title-compare-voxel" type="checkbox" id="rm-compare-voxel" checked disabled aria-describedby="rm-detail-compare-voxel"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-voxel">ボクセル系5方式を同じ残存点数で比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-voxel">旧CSVの43範囲で、ボクセル系5方式の残存点数一致を確認した。比較結果は既存の保持率などに基づく予備成果。</p><div class="rm-task-meta"><a href="evidence/record-08.html">根拠：5方式の比較CSV</a></div></div></details></li>
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-rates" title="完了を切り替える"><input aria-labelledby="rm-title-compare-rates" type="checkbox" id="rm-compare-rates" checked disabled aria-describedby="rm-detail-compare-rates"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-rates">複数の削減率で予備比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-rates">50・70・90%削減の結果が保存されている。新しい用途別の合格基準による評価は別途行う。</p><div class="rm-task-meta"><a href="evidence/record-09.html">根拠：削減率別の実験記録</a></div></div></details></li>
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-figure" title="完了を切り替える"><input aria-labelledby="rm-title-compare-figure" type="checkbox" id="rm-compare-figure" checked disabled aria-describedby="rm-detail-compare-figure"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-figure">実際の建築点群で残る点の違いを可視化する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-figure">共通入力80,000点から両方式25,136点。同じ格子・視点で比較図を作成した。実測建築の一部分での比較。</p><div class="rm-task-meta"><a href="evidence/record-01.html">根拠：同点数比較図と検証記録</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-simple" title="完了を切り替える"><input aria-labelledby="rm-title-compare-simple" type="checkbox" id="rm-compare-simple" disabled aria-describedby="rm-detail-compare-simple"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-simple">比較方式と点数合わせの手順を固定する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-simple">標準ボクセル、直線性だけで選ぶ方式、CSCを含める。FPS（点同士の距離を離して選ぶ方式）も採用する場合は残存点数をそろえ、条件がそろわない結果は分けて示す。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-quality" title="完了を切り替える"><input aria-labelledby="rm-title-compare-quality" type="checkbox" id="rm-compare-quality" disabled aria-describedby="rm-detail-compare-quality"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-quality">決めた成功条件で各方式を評価する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-quality">人工開口8組では、両間引きの格子と残存点数を揃え、無削減も含めて寸法と位置合わせを照合した。11用途の正式比較では、入力・後工程・基準データ・各方式の条件を事前に固定する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-cost" title="完了を切り替える"><input aria-labelledby="rm-title-compare-cost" type="checkbox" id="rm-compare-cost" disabled aria-describedby="rm-detail-compare-cost"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-cost">点数を変えた品質と処理負荷の関係を記録する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-cost">各方式に同じ探索範囲を与え、品質・点数・時間・メモリを表にする。特徴計算や設定探索にかかった費用も含める。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat">旧6方式比較では、FPSだけ残存点数がほかの方式と一致していません。「6方式すべて同点数で比較済み」とは扱いません。</p>
-</div></details>
-<details class="rm-stage" data-phase="experiment" id="roadmap-05">
-  <summary><span class="rm-num">05</span><span class="rm-title">5項目それぞれが必要かを確かめる<span class="rm-subtitle">1項目ずつ外し、それぞれの効果を確かめる</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　既存の重み変更と並べ替えの対照は完了しました。</p><p><strong>次の作業</strong>　個々の特徴を外す比較の要否を、正式比較で示す主張に合わせて決めます。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>どの項目が保存品質に効き、どの項目を省けるかを実験で説明できる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-features-alpha" title="完了を切り替える"><input aria-labelledby="rm-title-features-alpha" type="checkbox" id="rm-features-alpha" checked disabled aria-describedby="rm-detail-features-alpha"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-alpha">CSCと幾何スコアの混合割合を比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-alpha">混合割合を5条件で比較した結果がある。5項目を1つずつ除く比較とは異なる。</p><div class="rm-task-meta"><a href="evidence/record-06.html">根拠：混合割合5条件の結果</a></div></div></details></li>
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-features-shuffle" title="完了を切り替える"><input aria-labelledby="rm-title-features-shuffle" type="checkbox" id="rm-features-shuffle" checked disabled aria-describedby="rm-detail-features-shuffle"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-shuffle">構造別の重みを並べ替えた対照実験を行う</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-shuffle">重みを20回並べ替えた結果がある。各項目の必要性を個別に確定する実験ではない。</p><div class="rm-task-meta"><a href="evidence/record-07.html">根拠：重み並べ替え20回の結果</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-leave-one" title="完了を切り替える"><input aria-labelledby="rm-title-features-leave-one" type="checkbox" id="rm-features-leave-one" disabled aria-describedby="rm-detail-features-leave-one"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-leave-one">全5項目と、1項目ずつ外した5構成を比較する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-leave-one">項目を外す定義、残存点数、正規化、他の条件を固定する。6構成の結果表を作り、どの品質がどう変わるかを確認する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-small" title="完了を切り替える"><input aria-labelledby="rm-title-features-small" type="checkbox" id="rm-features-small" disabled aria-describedby="rm-detail-features-small"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-small">有効そうな少数項目の構成も比較する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-small">1項目・少数項目・全5項目を比べる。項目数を減らしても十分かを、用途の合格基準と結果のばらつきから判断する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-select" title="完了を切り替える"><input aria-labelledby="rm-title-features-select" type="checkbox" id="rm-features-select" disabled aria-describedby="rm-detail-features-select"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-select">残す項目と、その理由を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-select">平均だけでなく建物・部材ごとの悪化や計算費用を確認し、組み合わせを選ぶ。最終評価用の建物を見て選び直さない。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat">5項目すべてを使うことは前提にしません。「少ない項目で十分だった」という結果も、根拠と適用条件があれば研究成果になります。</p>
-</div></details>
-<details class="rm-stage" data-phase="experiment" id="roadmap-06">
-  <summary><span class="rm-num">06</span><span class="rm-title">重みを調整し、別の建築で確かめる<span class="rm-subtitle">重みを調整し、未使用の建築でも効果を確かめる</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口1対で格子の原点・幅を変え、欠ける隅が変わることを確認しました。 <a href="#seminar-g1-grid-result">根拠を見る</a></p><p><strong>次の作業</strong>　別の形状や実建物での再現と、設定の採用判断が残っています。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>調整用で選んだ設定を固定し、調整に使わない建築で有効性と限界を示す。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-tuning-previous" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-previous" type="checkbox" id="rm-tuning-previous" checked disabled aria-describedby="rm-detail-tuning-previous"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-previous">既存の保持率を目的に構造別重みを探索する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-previous">訓練建築の少数クラス保持率（MCR）を目的に、重みを探索した。探索範囲内の候補であり、あらゆる用途に最適な重みではない。</p><div class="rm-task-meta"><a href="evidence/record-02.html">根拠：既存の重み探索コード</a></div></div></details></li>
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-tuning-holdout" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-holdout" type="checkbox" id="rm-tuning-holdout" checked disabled aria-describedby="rm-detail-tuning-holdout"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-holdout">調整に使わない建築で既存指標を評価する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-holdout">訓練：1_SC・2_OSA・4_CG、検証：3_SS、テスト：5_CB。既存指標の評価CSVを確認した。</p><div class="rm-task-meta"><a href="evidence/record-05.html">根拠：建築を分けた既存の評価結果</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-design" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-design" type="checkbox" id="rm-tuning-design" disabled aria-describedby="rm-detail-tuning-design"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-design">新しい目的に対する探索ルールを先に定める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-design">用途別の主評価、合格条件、重み・近傍・削減率の探索範囲、探索回数と打切り条件を記録する。最終評価データは探索に使わない。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-fit" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-fit" type="checkbox" id="rm-tuning-fit" disabled aria-describedby="rm-detail-tuning-fit"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-fit">選んだ項目の重みを調整用建築で選ぶ</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-fit">工程05で選んだ構成を用い、必要品質を満たす候補から設定を選ぶ。得られた値、採用理由、探索時間を保存する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-final" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-final" type="checkbox" id="rm-tuning-final" disabled aria-describedby="rm-detail-tuning-final"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-final">設定を固定して未使用建築で最終検証する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-final">新しく定めた主評価・合格基準で、改善、悪化、失敗を記録する。再調整した場合は、それまでの結果を最終評価と混ぜない。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat" id="ao-roadmap-link"><a href="#ai-optimization">AIを使うパラメータ最適化の方針を見る →</a> 探索する値・従来方式との比較・成功条件を整理。実験の実装・実行と、合格線の確定はこれからです。</p>
-<p class="rm-caveat">「別の建築での評価」は既に一部実施済みです。これから必要なのは、新しく決める用途別品質に対して、構成と重みを選び直し、最終検証することです。</p>
-</div></details>
-<details class="rm-stage" data-phase="experiment" id="roadmap-07">
-  <summary><span class="rm-num">07</span><span class="rm-title">実際の後工程とPC上の負荷を確かめる<span class="rm-subtitle">軽量化した点群が使えるかを検証する</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　共通基盤で小標本の時間・メモリ・容量を測定し、表示の測定手順を準備しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　G4担当と本人が実機で初回表示・取得負荷を測り、探索課題の実回答を集めます。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>主出口までの品質・処理完了・負荷を、実際の入力と対象PCで示せる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-practical-classification" title="完了を切り替える"><input aria-labelledby="rm-title-practical-classification" type="checkbox" id="rm-practical-classification" checked disabled aria-describedby="rm-detail-practical-classification"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-classification">簡易分類で建築を分けた比較と乱数の影響を調べる</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-classification">CPU分類器での比較と乱数0・1・2の感度確認の記録・成果がある。一貫した改善は確認されていない。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：簡易分類の比較記録</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-output" title="完了を切り替える"><input aria-labelledby="rm-title-practical-output" type="checkbox" id="rm-practical-output" disabled aria-describedby="rm-detail-practical-output"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-output">選んだ主出口の作業を同じ手順で実施する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-output">分類・復元・計測など、主出口の処理条件を固定する。独立した基準で最終出力の品質を測り、単に出力できたことと区別する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-full" title="完了を切り替える"><input aria-labelledby="rm-title-practical-full" type="checkbox" id="rm-practical-full" disabled aria-describedby="rm-detail-practical-full"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-full">代表的な実ファイルを読込から後工程まで処理する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-full">対象PCと入力規模を記録し、既存手段と比較する。原本を保存したまま実行し、完了した規模・止まった工程を記録する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-resource" title="完了を切り替える"><input aria-labelledby="rm-title-practical-resource" type="checkbox" id="rm-practical-resource" disabled aria-describedby="rm-detail-practical-resource"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-resource">全工程の時間・最大メモリ・一時容量を測る</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-resource">読み込み、特徴計算、間引き、書き出し、後工程を含める。失敗した試行も残し、部分点群の結果だけで巨大データへの対応を主張しない。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-boundary" title="完了を切り替える"><input aria-labelledby="rm-title-practical-boundary" type="checkbox" id="rm-practical-boundary" disabled aria-describedby="rm-detail-practical-boundary"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-boundary">分割処理などを使う場合の副作用を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-boundary">使う場合は境界での欠落・重複・特徴の変化を調べる。不要だった場合は採用しない理由を記録する。追加実装は、既存手段で解消しない問題に絞る。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-</div></details>
-<h3 class="rm-group-heading" data-phase="writing"><span>08–10</span>考察・論文</h3>
-<details class="rm-stage" data-phase="writing" id="roadmap-08">
-  <summary><span class="rm-num">08</span><span class="rm-title">結果から使える条件と限界をまとめる<span class="rm-subtitle">成功例・失敗例の両方から結論を作る</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　同じ格子・残存点数の人工比較で、寸法が基準内でも位置合わせが基準外になることを図表にまとめました。 <a href="#seminar-opening-comparison">根拠を見る</a></p><p><strong>次の作業</strong>　独立形状や実建物でも確認し、言える範囲を確定します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>研究の問いに、比較結果と限定条件を伴って答えられる。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-analysis-tradeoff" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-tradeoff" type="checkbox" id="rm-analysis-tradeoff" checked disabled aria-describedby="rm-detail-analysis-tradeoff"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-tradeoff">保持率と幾何誤差の食い違いを分析する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-tradeoff">ArCHの43範囲で、線状点の保持と全体の被覆が両立しない傾向を整理した。用途の品質を別に測る必要性が分かった。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：幾何評価と限界の記録</a></div></div></details></li>
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-analysis-external" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-external" type="checkbox" id="rm-analysis-external" checked disabled aria-describedby="rm-detail-analysis-external"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-external">異なる建築群で再調整なしの確認を記録する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-external">3DITAの8寺院・32範囲に対する外部確認の記録がある。あらゆる建築・用途への有効性を保証する結果ではない。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：3DITA外部確認の記録</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-buildings" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-buildings" type="checkbox" id="rm-analysis-buildings" disabled aria-describedby="rm-detail-analysis-buildings"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-buildings">最終結果を建物単位で集計する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-buildings">範囲・乱数を独立した建物の数に数えず、建物ごとの結果とばらつきを示す。平均値だけで結論を決めない。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-conditions" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-conditions" type="checkbox" id="rm-analysis-conditions" disabled aria-describedby="rm-detail-analysis-conditions"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-conditions">品質・負荷の図と、成功／失敗の事例をそろえる</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-conditions">同点数での差、合格品質での負荷、部材の欠落、向かない条件を同じ物差しで示す。図表から元結果と設定へ戻れるようにする。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-claim" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-claim" type="checkbox" id="rm-analysis-claim" disabled aria-describedby="rm-detail-analysis-claim"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-claim">研究の問いへの答えと限界を文章にする</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-claim">どの特徴をどの程度優先すべきか、既存方式で十分な条件は何かを述べる。新規性・実用性・一般化の主張を証拠の範囲に合わせる。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-</div></details>
-<details class="rm-stage" data-phase="writing" id="roadmap-09">
-  <summary><span class="rm-num">09</span><span class="rm-title">背景から結論まで論文にまとめる<span class="rm-subtitle">背景・関連研究・方法は実験と並行できる</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口8組を中心に、ゼミ用の説明1枚と仮梗概の暫定稿を作成し、掲載数値と保存結果を照合しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　11月30日のゼミで掲載範囲を確認し、暫定稿を修正します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>すべての主張が根拠・図表・引用に対応した通読可能な原稿を作る。</p><ul class="rm-list">
-<li class="rm-task" data-done="true"><label class="rm-check" for="rm-writing-outline" title="完了を切り替える"><input aria-labelledby="rm-title-writing-outline" type="checkbox" id="rm-writing-outline" checked disabled aria-describedby="rm-detail-writing-outline"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-outline">仮題と章立て案を作る</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-outline">背景、関連研究、目的と方法、比較実験、結果、考察と結論の案が既存HTMLにある。本文の完成とは区別する。</p><div class="rm-task-meta"><a href="#next-experiment">根拠：既存の仮題・章立て案</a></div></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-source" title="完了を切り替える"><input aria-labelledby="rm-title-writing-source" type="checkbox" id="rm-writing-source" disabled aria-describedby="rm-detail-writing-source"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-source">論文本文の正本と版管理を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-source">本文ファイルの場所、執筆形式、保存・バックアップ方法を特定する。見つからなければ章立てから原稿を用意する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-first" title="完了を切り替える"><input aria-labelledby="rm-title-writing-first" type="checkbox" id="rm-writing-first" disabled aria-describedby="rm-detail-writing-first"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-first">背景・関連研究・研究目的・方法を執筆する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-first">用語と記号、比較対象、5項目の定義、点の選び方、実験条件を説明する。結果待ちの箇所を区別して、今書ける章から進める。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-results" title="完了を切り替える"><input aria-labelledby="rm-title-writing-results" type="checkbox" id="rm-writing-results" disabled aria-describedby="rm-detail-writing-results"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-results">結果・考察・結論・要旨まで書き通す</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-results">最終図表を組み込み、結果と解釈を分ける。研究の問いに答え、適用範囲・限界・今後の課題を示す。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-evidence" title="完了を切り替える"><input aria-labelledby="rm-title-writing-evidence" type="checkbox" id="rm-writing-evidence" disabled aria-describedby="rm-detail-writing-evidence"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-evidence">図表・引用・数値・再現手順を照合する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-evidence">図の単位・凡例・条件・出典、参考文献、章間の数値一致を点検する。必要な実行手順と補足結果を付録または関連資料にまとめる。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-<p class="rm-caveat">人工開口8組を主結果とした仮梗概の暫定稿を作成済みです。掲載範囲と提出指定は11月30日のゼミで確認します。卒論本文は引き続き執筆工程で管理します。</p>
-</div></details>
-<details class="rm-stage" data-phase="writing" id="roadmap-10">
-  <summary><span class="rm-num">10</span><span class="rm-title">レビューを反映し、提出・発表を終える<span class="rm-subtitle">提出物と、その後も使える研究記録をそろえる</span></span><span class="rm-badge" data-state="pending">未達成 · 0/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
-  <div class="rm-body">
-  <div class="rm-stage-update"><p><strong>確認済み</strong>　仮梗概の暫定稿は、配布様式で組版を確認しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　本人が正式な提出指定を確認し、統括が修正後の数値・体裁を照合します。</p></div>
-  <p class="rm-goal"><strong>この工程の達成条件：</strong>規定どおりの論文を提出し、研究の問い・方法・結果・限界を発表できる。</p><ul class="rm-list">
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-review" title="完了を切り替える"><input aria-labelledby="rm-title-finish-review" type="checkbox" id="rm-finish-review" disabled aria-describedby="rm-detail-finish-review"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-review">指導教員の確認を受け、指摘に対応する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-review">通読できる原稿を渡し、指摘・修正内容・対応理由を記録する。重要な論理や実験の不足を解消する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-format" title="完了を切り替える"><input aria-labelledby="rm-title-finish-format" type="checkbox" id="rm-finish-format" disabled aria-describedby="rm-detail-finish-format"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-format">提出規定と最終PDFを確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-format">書式、ページ数、要旨、引用・図版の利用条件を点検する。PDF全ページを開き、図表の可読性・改ページ・欠落を確認する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-submit" title="完了を切り替える"><input aria-labelledby="rm-title-finish-submit" type="checkbox" id="rm-finish-submit" disabled aria-describedby="rm-detail-finish-submit"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-submit">期限内に提出し、受付を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-submit">提出ファイルと版を固定し、提出先の受付確認を保存する。提出操作だけで完了とせず、受理されたことを確認する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-talk" title="完了を切り替える"><input aria-labelledby="rm-title-finish-talk" type="checkbox" id="rm-finish-talk" disabled aria-describedby="rm-detail-finish-talk"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-talk">発表資料を準備・練習し、発表と質疑を終える</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-talk">問い・比較条件・主結果・限界・結論をまとめ、時間内で話す練習を行う。本番の発表と質疑を実施し、指摘された点を記録する。</p></div></details></li>
-<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-archive" title="完了を切り替える"><input aria-labelledby="rm-title-finish-archive" type="checkbox" id="rm-finish-archive" disabled aria-describedby="rm-detail-finish-archive"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-archive">最終原稿・コード・結果・発表資料を保存する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-archive">再利用できる版と保存場所を記録し、入力の出所・実行環境・元結果・図表の対応を残す。未解決点を引継ぎメモにまとめる。</p></div></details></li>
-</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
-</div></details>
-  <details class="rm-method-note"><summary>完了チェックの判断基準と、今回確認した範囲</summary><ul><li>初期チェックは2026年10月12日の照合を基にしています。2026年11月28日は、人工開口の比較・診断と各用途の準備記録を照合し、ロードマップの説明を更新しました。</li><li>完了チェックは各項目に記載した達成条件を満たした範囲を示します。実装の動作確認、人工データによる予備比較、用途の品質判定はそれぞれの根拠を確認します。</li><li>ArCHの43範囲は5データ内の部分点群です。43の独立した建物とは数えません。3DITAは8寺院・32範囲の記録です。</li><li>手動変更には「手動で完了」などのラベルが付きます。初期の記録確認済み状態と混同せず、次のゼミまでに新しい根拠を記録してください。</li><li>大学・研究室の提出期限や提出規定は未確認です。日程は架空に設定せず、工程01で確認して具体化します。</li></ul></details>
-</section>
-<!-- RESEARCH ROADMAP END -->
+
       <section class="v-wrap v-section seminar-section" id="seminar-comparison" aria-labelledby="seminar-comparison-title">
         <div class="v-heading"><h2 id="seminar-comparison-title">実測建築点群の比較</h2><p>ArCH 2_OSA の一部分・保存済み比較図</p></div>
         <figure class="comparison-figure">
@@ -2108,6 +2120,201 @@
 </details>
 
       </section>
+<!-- RESEARCH ROADMAP START: 2026-10-12 -->
+<section class="v-wrap" id="research-roadmap" aria-labelledby="roadmap-title">
+  <div class="rm-heading">
+    <div><h2 id="roadmap-title">10月時点の旧計画のチェックリスト（現在の計画は上のロードマップ）</h2></div>
+    <p>進捗・準備記録の照合：<time datetime="2026-11-28">2026年11月28日</time></p>
+  </div>
+  <p class="v-note">50項目の名称と用語には、10月時点の原文および手法の旧称が含まれます。<a href="#goal-roadmap">現在のロードマップへ</a></p>
+  <div class="rm-current">
+    <p class="rm-eyebrow">11月28日の到達点</p>
+    <h3>共通実験基盤と3群の評価器を準備し、仮梗概の暫定稿まで作成</h3>
+    <p>11用途の棚卸し、共通実験基盤、寸法・位置／面・接続／分類の評価器は作業台帳で完了。人工開口8組の同点数比較と、別の人工開口1対で格子を変えたときの隅の欠測を照合しました。</p>
+    <p><a href="#ai-workbench">作業台帳</a> · <a href="#seminar-opening-comparison">人工開口8組の結果</a> · <a href="#seminar-g1-grid-result">格子変更の結果</a></p>
+  </div>
+  <div class="rm-jump-next">
+    <p><strong>11月30日のゼミ</strong>　本人が仮梗概に載せる結果と提出指定を確認し、統括が暫定稿に反映します。</p>
+    <p><strong>正式比較の前に</strong>　G4担当と本人が実機計測と探索課題の実回答を揃え、統括が照合します。11用途の正式比較は、実機・実回答と条件の承認が揃い次第、着手可否を判定します。</p>
+  </div>
+  <div class="rm-flow" aria-label="論文提出までの10工程">
+<div class="rm-phase" data-phase="design"><div class="rm-phase-label"><span>01–03</span><h3>研究設計</h3></div>
+<ol class="rm-map" start="1" aria-label="研究設計の工程">
+<li><a href="#roadmap-01"><span class="rm-map-no">01</span><strong>課題・先行研究</strong><small>研究の問いを確認済み</small></a></li>
+<li><a href="#roadmap-02"><span class="rm-map-no">02</span><strong>成功条件</strong><small>評価器は3群で準備済み</small></a></li>
+<li><a href="#roadmap-03"><span class="rm-map-no">03</span><strong>データ・再現環境</strong><small>代表例の再実行を照合</small></a></li>
+</ol></div>
+<div class="rm-phase" data-phase="experiment"><div class="rm-phase-label"><span>04–07</span><h3>比較・検証</h3></div>
+<ol class="rm-map" start="4" aria-label="比較・検証の工程">
+<li><a href="#roadmap-04"><span class="rm-map-no">04</span><strong>同条件比較</strong><small>人工開口8組を照合済み</small></a></li>
+<li><a href="#roadmap-05"><span class="rm-map-no">05</span><strong>5項目の必要性</strong><small>5特徴の個別の効果は未確認</small></a></li>
+<li><a href="#roadmap-06"><span class="rm-map-no">06</span><strong>調整・別建築</strong><small>格子の条件比較まで照合</small></a></li>
+<li><a href="#roadmap-07"><span class="rm-map-no">07</span><strong>実用性・負荷</strong><small>小標本の負荷測定済み・実機待ち</small></a></li>
+</ol></div>
+<div class="rm-phase" data-phase="writing"><div class="rm-phase-label"><span>08–10</span><h3>考察・論文</h3></div>
+<ol class="rm-map" start="8" aria-label="考察・論文の工程">
+<li><a href="#roadmap-08"><span class="rm-map-no">08</span><strong>分析・考察</strong><small>寸法と位置で判定が分かれた</small></a></li>
+<li><a href="#roadmap-09"><span class="rm-map-no">09<span class="rm-priority">11/30ゼミ</span></span><strong>論文執筆</strong><small>仮梗概の暫定稿を作成済み</small></a></li>
+<li><a href="#roadmap-10"><span class="rm-map-no">10</span><strong>推敲・提出・発表</strong><small>提出指定・指導教員の確認待ち</small></a></li>
+</ol></div>
+</div><p class="v-note">初期チェックは記録で完了を確認した項目です。運用開始後の変更は「手動で完了」などの表示で区別します。工程は一方向に限らず、評価設計と実験を往復し、執筆は並行して進めます。</p>
+<div class="rm-sync" id="rm-sync" aria-labelledby="rm-sync-title">
+  <div class="rm-sync-head"><h3 id="rm-sync-title">進捗の共有・編集</h3><span id="rm-connection" data-state="loading">確認中</span></div>
+  <p id="rm-sync-status" role="status" aria-live="polite">保存先を確認しています。</p>
+  <p class="rm-save-note">チェックは公開ページに表示されます。管理者がログインした端末から編集できます。</p>
+  <div class="rm-sync-actions"><button type="button" id="rm-refresh" disabled>最新の進捗を取得</button><button type="button" id="rm-signout" hidden>ログアウト</button><a href="https://yangentai181-wq.github.io/sotsuken-seminar-e382d7d4/#research-roadmap" id="rm-online-link">公開マスタを開く</a></div>
+  <details id="rm-login-panel"><summary>管理者ログイン</summary>
+    <form id="rm-login-form"><label for="rm-email">登録済みのメールアドレス</label><div class="rm-login-fields"><input id="rm-email" name="email" type="email" autocomplete="email" required placeholder="登録済みのメールアドレス" disabled><button id="rm-send-link" type="submit" disabled>ログイン用リンクを送る</button></div></form>
+    <p class="rm-save-note">メールのリンクは、このページを編集したい端末で開いてください。メールアドレスは公開されません。</p>
+    <p id="rm-auth-message" role="status" aria-live="polite"></p>
+  </details>
+</div>
+<div class="rm-checklist-heading">
+  <h3>工程別チェックリスト</h3>
+  <p>共有チェック <b class="rm-count" data-total-count>14 / 50</b>　工程を開き、項目の達成条件と根拠を確認できます。</p>
+</div>
+<div class="master-next">
+  <h3>先に確認する未チェック項目</h3>
+  <ol id="master-next-list"><li><a href="#roadmap-02">成功条件のチェックリストを開く</a></li></ol>
+</div>
+  <div class="rm-tools" hidden><button type="button" id="rm-expand">全工程を開く</button><label class="rm-filter"><input type="checkbox" id="rm-pending-only">未完了の項目だけ表示</label><button type="button" id="rm-export">進捗を書き出す</button><button type="button" id="rm-import-button" disabled>バックアップを読み込む</button><button type="button" id="rm-legacy" hidden disabled>この端末の旧チェックを引き継ぐ</button><input type="file" id="rm-import" accept="application/json,.json" hidden aria-label="保存した進捗ファイルを選択"></div>
+  <p class="rm-save-note">チェック後に「保存済み」と表示されれば、別端末にも反映されます。通信できない間は編集を止め、未保存を明示します。</p>
+  <p class="rm-feedback" role="status" aria-live="polite"></p>
+  <section id="rm-import-preview" class="rm-sync" hidden aria-labelledby="rm-import-title"><h3 id="rm-import-title">引き継ぐ進捗を確認</h3><p>以下の差分だけを保存先に反映します。内容を確認してから反映してください。</p><ul id="rm-import-diff"></ul><button id="rm-import-apply" type="button">この差分を反映する</button><button id="rm-import-cancel" type="button">取り消す</button></section>
+  <noscript><p>現在は記録確認時点のチェックを表示しています。更新・保存にはJavaScriptが必要です。各工程を開いてチェックリストを読むことはできます。</p></noscript>
+<h3 class="rm-group-heading" data-phase="design"><span>01–03</span>研究設計</h3>
+<details class="rm-stage" data-phase="design" id="roadmap-01">
+  <summary><span class="rm-num">01</span><span class="rm-title">研究課題と先行研究を整理する<span class="rm-subtitle">問いと、研究で扱う範囲を定める</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/4</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　本人と、用途ごとの必要品質と間引き設定を共用できる範囲を調べる方針を確認しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　ゼミで仮梗概の掲載範囲と提出指定を確認します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>何の困りごとに対し、既存研究の何を確かめるのかを説明できる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-scope-survey" title="完了を切り替える"><input aria-labelledby="rm-title-scope-survey" type="checkbox" id="rm-scope-survey" checked disabled aria-describedby="rm-detail-scope-survey"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-survey">点群の用途と、用途ごとに必要な情報を整理する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-survey">8系統の出口調査を基に、10月12日に計測／変化検出、構造／流体／音響を分けた11用途の基準案を整理した。10月19日に分類を先行用途とし、11用途の数値案と4群の仮説を追加した。現在は11用途・4群を検証対象とし、同じ設定を使える用途の範囲を確かめる。<a href="#ai-workbench">現在の作業計画</a></p><div class="rm-task-meta"><a href="evidence/record-12.html">根拠：用途別調査記録</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-question" title="完了を切り替える"><input aria-labelledby="rm-title-scope-question" type="checkbox" id="rm-scope-question" disabled aria-describedby="rm-detail-scope-question"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-question">最終的な研究課題を1文にまとめる</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-question">対象の困りごと、対象建築・PC、改善を検証したいことを明記する。現在の研究質問案から、今回答える問いを絞る。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-prior" title="完了を切り替える"><input aria-labelledby="rm-title-scope-prior" type="checkbox" id="rm-scope-prior" disabled aria-describedby="rm-detail-scope-prior"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-prior">先行研究・標準方式とCSCの違いを比較表にする</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-prior">既存研究の方法・評価・対象データを一次資料で確認し、重なる部分と未検証の差を記す。「5項目を使う」だけで新規性を確定しない。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-scope-boundary" title="完了を切り替える"><input aria-labelledby="rm-title-scope-boundary" type="checkbox" id="rm-scope-boundary" disabled aria-describedby="rm-detail-scope-boundary"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-scope-boundary">研究範囲と提出・発表日程を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-scope-boundary">必須の実験、追加できる実験、今回扱わない用途を分け、指導教員と必要水準・期限を確認して記録する。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+</div></details>
+<details class="rm-stage" data-phase="design" id="roadmap-02" open>
+  <summary><span class="rm-num">02</span><span class="rm-title">何を残せれば成功かを決める<span class="rm-subtitle">残したい品質と、成功を判定する基準を定める</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　11用途の評価案を整理し、寸法・位置、面・接続、分類の評価器を人工データで確認しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　表示・共有の実機と実回答を確認し、正式比較の基準を固定します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>用途ごとの独立した評価方法と合格基準を、最終比較の前に固定する。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-quality-problem" title="完了を切り替える"><input aria-labelledby="rm-title-quality-problem" type="checkbox" id="rm-quality-problem" checked disabled aria-describedby="rm-detail-quality-problem"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-problem">保持率だけでは不十分な理由と、用途別の評価軸を整理する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-problem">長尺の点が多く残ることと、寸法・面・分類などの品質が良いことを区別した。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：評価軸と未解決点の記録</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-metrics" title="完了を切り替える"><input aria-labelledby="rm-title-quality-metrics" type="checkbox" id="rm-quality-metrics" disabled aria-describedby="rm-detail-quality-metrics"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-metrics">主評価と補助評価の定義・測り方を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-metrics">11用途の指標と数値案を整理した。寸法・位置、面・接続、分類の評価器は人工データで動作を確認した。表示・共有は実機計測と探索課題の実回答を待っている。群内で同じ設定を使えるかは未判定。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-threshold" title="完了を切り替える"><input aria-labelledby="rm-title-quality-threshold" type="checkbox" id="rm-quality-threshold" disabled aria-describedby="rm-detail-quality-threshold"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-threshold">合格条件と許容誤差を数値で定める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-threshold">11用途の合格ラインと時間・メモリ・一時容量・最終容量の上限案を根拠付きで作成済み。分類は平均IoU70%以上・重要候補の再現率90%以上・無削減からの低下2ポイント以内を主案とする。予備測定で妥当性を確かめ、最終評価前に固定する。正式基準の欄は未固定のまま保持。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-reference" title="完了を切り替える"><input aria-labelledby="rm-title-quality-reference" type="checkbox" id="rm-quality-reference" disabled aria-describedby="rm-detail-quality-reference"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-reference">評価の基準データと測定手順を用意する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-reference">寸法既知の人工形状を使って、寸法と位置合わせを別々に照合した。正式比較に向け、実建物の独立した基準データと測定の不確かさを確認する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-quality-use" title="完了を切り替える"><input aria-labelledby="rm-title-quality-use" type="checkbox" id="rm-quality-use" disabled aria-describedby="rm-detail-quality-use"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-quality-use">11用途を検証し、卒論で詳しく扱う結果の範囲を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-quality-use">11用途・4群について、確認した結果と残る検証項目を整理する。仮梗概では人工開口8組の寸法と位置合わせを中心とし、掲載範囲は11月30日のゼミで相談する。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat">点の選び方を決める形状特徴と、間引き後の品質を測る用途別の指標は役割が異なります。成功は用途ごとの基準で判定します。</p>
+</div></details>
+<details class="rm-stage" data-phase="design" id="roadmap-03">
+  <summary><span class="rm-num">03</span><span class="rm-title">比較を再実行できる状態にする<span class="rm-subtitle">実験の土台をそろえる</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　固定した人工の窓1組を3方式で再実行し、入力・保持点の一致と寸法集計が許容差内で再現することを照合しました。 <a href="#rm-title-data-rerun">根拠を見る</a></p><p><strong>次の作業</strong>　正式比較用データの台帳と、開発用・未使用評価用の分割を固定します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>入力・条件・コード・結果が対応し、同じ手順で再実行できる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-data-code" title="完了を切り替える"><input aria-labelledby="rm-title-data-code" type="checkbox" id="rm-data-code" checked disabled aria-describedby="rm-detail-data-code"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-code">形状特徴・CSC・間引き・保持率評価を実装する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-code">descriptors.py、csc.py、reductions.py、metrics.py の実装を確認した。用途別の合格判定や巨大データへの対応完了を意味しない。</p><div class="rm-task-meta"><a href="evidence/record-10.html">根拠：CSCと関連ソース</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-manifest" title="完了を切り替える"><input aria-labelledby="rm-title-data-manifest" type="checkbox" id="rm-data-manifest" disabled aria-describedby="rm-detail-data-manifest"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-manifest">最終実験用データの台帳を作る</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-manifest">出所、利用条件、建物名、点数、形式、単位・座標系、属性、前処理、保存先を記録する。元データと実験用コピーを追跡できるようにする。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-split" title="完了を切り替える"><input aria-labelledby="rm-title-data-split" type="checkbox" id="rm-data-split" disabled aria-describedby="rm-detail-data-split"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-split">調整用と最終評価用を建物単位で分ける</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-split">既存の建築分割を参考に、今回の最終評価データを固定する。同じ建物の別タイルが、調整と最終評価にまたがらないようにする。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-reproduce" title="完了を切り替える"><input aria-labelledby="rm-title-data-reproduce" type="checkbox" id="rm-data-reproduce" disabled aria-describedby="rm-detail-data-reproduce"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-reproduce">実験コード・版・設定・元CSVを一式に整理する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-reproduce">乱数、近傍設定、削減率、依存環境、実行コマンド、入力から図表までの対応を保存する。10月の記録から参照される未特定の元CSV・コードの所在も確認する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-data-rerun" title="完了を切り替える"><input aria-labelledby="rm-title-data-rerun" type="checkbox" id="rm-data-rerun" disabled aria-describedby="rm-detail-data-rerun"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-data-rerun">代表例を入力から集計まで再実行する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-data-rerun">2026年11月25日、人工開口の窓1組を事前指定どおり3方式で再実行。入力、格子、保持した点、対応数が一致し、保存した変換・寸法は固定許容差内だった。<a href="#seminar-opening-comparison">この再実行と同じ試験計画の開発結果</a></p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat">旧実験のCSVとコード、10月の研究記録・分類結果の一部は確認済みです。すべての新しい記録について、元CSVと実験コードまでそろった状態は未確認です。</p>
+</div></details>
+<h3 class="rm-group-heading" data-phase="experiment"><span>04–07</span>比較・検証</h3>
+<details class="rm-stage" data-phase="experiment" id="roadmap-04">
+  <summary><span class="rm-num">04</span><span class="rm-title">標準方式・単純な方式と同条件で比べる<span class="rm-subtitle">同じ入力・同じ残存点数で、方法の違いを比べる</span></span><span class="rm-badge" data-state="partial">一部完了 · 3/6</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口8組で、幅・高さとも誤差10 mm以内は無削減・均一間引き・形状特徴を考慮した間引きの順に8/8・8/8・7/8組。位置合わせの3基準を満たしたのは全方式0/8組でした。 <a href="#seminar-opening-comparison">根拠を見る</a></p><p><strong>次の作業</strong>　通常の位置合わせで無削減が基準を満たす条件を確認してから、正式比較に進みます。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>同じ入力・実際の残存点数・評価条件で、各方式の品質と負荷を比較できる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-voxel" title="完了を切り替える"><input aria-labelledby="rm-title-compare-voxel" type="checkbox" id="rm-compare-voxel" checked disabled aria-describedby="rm-detail-compare-voxel"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-voxel">ボクセル系5方式を同じ残存点数で比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-voxel">旧CSVの43範囲で、ボクセル系5方式の残存点数一致を確認した。比較結果は既存の保持率などに基づく予備成果。</p><div class="rm-task-meta"><a href="evidence/record-08.html">根拠：5方式の比較CSV</a></div></div></details></li>
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-rates" title="完了を切り替える"><input aria-labelledby="rm-title-compare-rates" type="checkbox" id="rm-compare-rates" checked disabled aria-describedby="rm-detail-compare-rates"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-rates">複数の削減率で予備比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-rates">50・70・90%削減の結果が保存されている。新しい用途別の合格基準による評価は別途行う。</p><div class="rm-task-meta"><a href="evidence/record-09.html">根拠：削減率別の実験記録</a></div></div></details></li>
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-compare-figure" title="完了を切り替える"><input aria-labelledby="rm-title-compare-figure" type="checkbox" id="rm-compare-figure" checked disabled aria-describedby="rm-detail-compare-figure"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-figure">実際の建築点群で残る点の違いを可視化する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-figure">共通入力80,000点から両方式25,136点。同じ格子・視点で比較図を作成した。実測建築の一部分での比較。</p><div class="rm-task-meta"><a href="evidence/record-01.html">根拠：同点数比較図と検証記録</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-simple" title="完了を切り替える"><input aria-labelledby="rm-title-compare-simple" type="checkbox" id="rm-compare-simple" disabled aria-describedby="rm-detail-compare-simple"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-simple">比較方式と点数合わせの手順を固定する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-simple">標準ボクセル、直線性だけで選ぶ方式、CSCを含める。FPS（点同士の距離を離して選ぶ方式）も採用する場合は残存点数をそろえ、条件がそろわない結果は分けて示す。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-quality" title="完了を切り替える"><input aria-labelledby="rm-title-compare-quality" type="checkbox" id="rm-compare-quality" disabled aria-describedby="rm-detail-compare-quality"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-quality">決めた成功条件で各方式を評価する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-quality">人工開口8組では、両間引きの格子と残存点数を揃え、無削減も含めて寸法と位置合わせを照合した。11用途の正式比較では、入力・後工程・基準データ・各方式の条件を事前に固定する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-compare-cost" title="完了を切り替える"><input aria-labelledby="rm-title-compare-cost" type="checkbox" id="rm-compare-cost" disabled aria-describedby="rm-detail-compare-cost"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-compare-cost">点数を変えた品質と処理負荷の関係を記録する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-compare-cost">各方式に同じ探索範囲を与え、品質・点数・時間・メモリを表にする。特徴計算や設定探索にかかった費用も含める。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat">旧6方式比較では、FPSだけ残存点数がほかの方式と一致していません。「6方式すべて同点数で比較済み」とは扱いません。</p>
+</div></details>
+<details class="rm-stage" data-phase="experiment" id="roadmap-05">
+  <summary><span class="rm-num">05</span><span class="rm-title">5項目それぞれが必要かを確かめる<span class="rm-subtitle">1項目ずつ外し、それぞれの効果を確かめる</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　既存の重み変更と並べ替えの対照は完了しました。</p><p><strong>次の作業</strong>　個々の特徴を外す比較の要否を、正式比較で示す主張に合わせて決めます。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>どの項目が保存品質に効き、どの項目を省けるかを実験で説明できる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-features-alpha" title="完了を切り替える"><input aria-labelledby="rm-title-features-alpha" type="checkbox" id="rm-features-alpha" checked disabled aria-describedby="rm-detail-features-alpha"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-alpha">CSCと幾何スコアの混合割合を比較する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-alpha">混合割合を5条件で比較した結果がある。5項目を1つずつ除く比較とは異なる。</p><div class="rm-task-meta"><a href="evidence/record-06.html">根拠：混合割合5条件の結果</a></div></div></details></li>
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-features-shuffle" title="完了を切り替える"><input aria-labelledby="rm-title-features-shuffle" type="checkbox" id="rm-features-shuffle" checked disabled aria-describedby="rm-detail-features-shuffle"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-shuffle">構造別の重みを並べ替えた対照実験を行う</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-shuffle">重みを20回並べ替えた結果がある。各項目の必要性を個別に確定する実験ではない。</p><div class="rm-task-meta"><a href="evidence/record-07.html">根拠：重み並べ替え20回の結果</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-leave-one" title="完了を切り替える"><input aria-labelledby="rm-title-features-leave-one" type="checkbox" id="rm-features-leave-one" disabled aria-describedby="rm-detail-features-leave-one"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-leave-one">全5項目と、1項目ずつ外した5構成を比較する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-leave-one">項目を外す定義、残存点数、正規化、他の条件を固定する。6構成の結果表を作り、どの品質がどう変わるかを確認する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-small" title="完了を切り替える"><input aria-labelledby="rm-title-features-small" type="checkbox" id="rm-features-small" disabled aria-describedby="rm-detail-features-small"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-small">有効そうな少数項目の構成も比較する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-small">1項目・少数項目・全5項目を比べる。項目数を減らしても十分かを、用途の合格基準と結果のばらつきから判断する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-features-select" title="完了を切り替える"><input aria-labelledby="rm-title-features-select" type="checkbox" id="rm-features-select" disabled aria-describedby="rm-detail-features-select"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-features-select">残す項目と、その理由を決める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-features-select">平均だけでなく建物・部材ごとの悪化や計算費用を確認し、組み合わせを選ぶ。最終評価用の建物を見て選び直さない。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat">5項目すべてを使うことは前提にしません。「少ない項目で十分だった」という結果も、根拠と適用条件があれば研究成果になります。</p>
+</div></details>
+<details class="rm-stage" data-phase="experiment" id="roadmap-06">
+  <summary><span class="rm-num">06</span><span class="rm-title">重みを調整し、別の建築で確かめる<span class="rm-subtitle">重みを調整し、未使用の建築でも効果を確かめる</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口1対で格子の原点・幅を変え、欠ける隅が変わることを確認しました。 <a href="#seminar-g1-grid-result">根拠を見る</a></p><p><strong>次の作業</strong>　別の形状や実建物での再現と、設定の採用判断が残っています。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>調整用で選んだ設定を固定し、調整に使わない建築で有効性と限界を示す。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-tuning-previous" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-previous" type="checkbox" id="rm-tuning-previous" checked disabled aria-describedby="rm-detail-tuning-previous"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-previous">既存の保持率を目的に構造別重みを探索する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-previous">訓練建築の少数クラス保持率（MCR）を目的に、重みを探索した。探索範囲内の候補であり、あらゆる用途に最適な重みではない。</p><div class="rm-task-meta"><a href="evidence/record-02.html">根拠：既存の重み探索コード</a></div></div></details></li>
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-tuning-holdout" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-holdout" type="checkbox" id="rm-tuning-holdout" checked disabled aria-describedby="rm-detail-tuning-holdout"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-holdout">調整に使わない建築で既存指標を評価する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-holdout">訓練：1_SC・2_OSA・4_CG、検証：3_SS、テスト：5_CB。既存指標の評価CSVを確認した。</p><div class="rm-task-meta"><a href="evidence/record-05.html">根拠：建築を分けた既存の評価結果</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-design" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-design" type="checkbox" id="rm-tuning-design" disabled aria-describedby="rm-detail-tuning-design"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-design">新しい目的に対する探索ルールを先に定める</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-design">用途別の主評価、合格条件、重み・近傍・削減率の探索範囲、探索回数と打切り条件を記録する。最終評価データは探索に使わない。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-fit" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-fit" type="checkbox" id="rm-tuning-fit" disabled aria-describedby="rm-detail-tuning-fit"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-fit">選んだ項目の重みを調整用建築で選ぶ</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-fit">工程05で選んだ構成を用い、必要品質を満たす候補から設定を選ぶ。得られた値、採用理由、探索時間を保存する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-tuning-final" title="完了を切り替える"><input aria-labelledby="rm-title-tuning-final" type="checkbox" id="rm-tuning-final" disabled aria-describedby="rm-detail-tuning-final"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-tuning-final">設定を固定して未使用建築で最終検証する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-tuning-final">新しく定めた主評価・合格基準で、改善、悪化、失敗を記録する。再調整した場合は、それまでの結果を最終評価と混ぜない。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat" id="ao-roadmap-link"><a href="#ai-optimization">AIを使うパラメータ最適化の方針を見る →</a> 探索する値・従来方式との比較・成功条件を整理。実験の実装・実行と、合格線の確定はこれからです。</p>
+<p class="rm-caveat">「別の建築での評価」は既に一部実施済みです。これから必要なのは、新しく決める用途別品質に対して、構成と重みを選び直し、最終検証することです。</p>
+</div></details>
+<details class="rm-stage" data-phase="experiment" id="roadmap-07">
+  <summary><span class="rm-num">07</span><span class="rm-title">実際の後工程とPC上の負荷を確かめる<span class="rm-subtitle">軽量化した点群が使えるかを検証する</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　共通基盤で小標本の時間・メモリ・容量を測定し、表示の測定手順を準備しました。 <a href="#ai-workbench">根拠を見る</a></p><p><strong>次の作業</strong>　G4担当と本人が実機で初回表示・取得負荷を測り、探索課題の実回答を集めます。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>主出口までの品質・処理完了・負荷を、実際の入力と対象PCで示せる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-practical-classification" title="完了を切り替える"><input aria-labelledby="rm-title-practical-classification" type="checkbox" id="rm-practical-classification" checked disabled aria-describedby="rm-detail-practical-classification"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-classification">簡易分類で建築を分けた比較と乱数の影響を調べる</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-classification">CPU分類器での比較と乱数0・1・2の感度確認の記録・成果がある。一貫した改善は確認されていない。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：簡易分類の比較記録</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-output" title="完了を切り替える"><input aria-labelledby="rm-title-practical-output" type="checkbox" id="rm-practical-output" disabled aria-describedby="rm-detail-practical-output"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-output">選んだ主出口の作業を同じ手順で実施する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-output">分類・復元・計測など、主出口の処理条件を固定する。独立した基準で最終出力の品質を測り、単に出力できたことと区別する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-full" title="完了を切り替える"><input aria-labelledby="rm-title-practical-full" type="checkbox" id="rm-practical-full" disabled aria-describedby="rm-detail-practical-full"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-full">代表的な実ファイルを読込から後工程まで処理する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-full">対象PCと入力規模を記録し、既存手段と比較する。原本を保存したまま実行し、完了した規模・止まった工程を記録する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-resource" title="完了を切り替える"><input aria-labelledby="rm-title-practical-resource" type="checkbox" id="rm-practical-resource" disabled aria-describedby="rm-detail-practical-resource"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-resource">全工程の時間・最大メモリ・一時容量を測る</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-resource">読み込み、特徴計算、間引き、書き出し、後工程を含める。失敗した試行も残し、部分点群の結果だけで巨大データへの対応を主張しない。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-practical-boundary" title="完了を切り替える"><input aria-labelledby="rm-title-practical-boundary" type="checkbox" id="rm-practical-boundary" disabled aria-describedby="rm-detail-practical-boundary"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-practical-boundary">分割処理などを使う場合の副作用を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-practical-boundary">使う場合は境界での欠落・重複・特徴の変化を調べる。不要だった場合は採用しない理由を記録する。追加実装は、既存手段で解消しない問題に絞る。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+</div></details>
+<h3 class="rm-group-heading" data-phase="writing"><span>08–10</span>考察・論文</h3>
+<details class="rm-stage" data-phase="writing" id="roadmap-08">
+  <summary><span class="rm-num">08</span><span class="rm-title">結果から使える条件と限界をまとめる<span class="rm-subtitle">成功例・失敗例の両方から結論を作る</span></span><span class="rm-badge" data-state="partial">一部完了 · 2/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　同じ格子・残存点数の人工比較で、寸法が基準内でも位置合わせが基準外になることを図表にまとめました。 <a href="#seminar-opening-comparison">根拠を見る</a></p><p><strong>次の作業</strong>　独立形状や実建物でも確認し、言える範囲を確定します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>研究の問いに、比較結果と限定条件を伴って答えられる。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-analysis-tradeoff" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-tradeoff" type="checkbox" id="rm-analysis-tradeoff" checked disabled aria-describedby="rm-detail-analysis-tradeoff"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-tradeoff">保持率と幾何誤差の食い違いを分析する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-tradeoff">ArCHの43範囲で、線状点の保持と全体の被覆が両立しない傾向を整理した。用途の品質を別に測る必要性が分かった。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：幾何評価と限界の記録</a></div></div></details></li>
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-analysis-external" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-external" type="checkbox" id="rm-analysis-external" checked disabled aria-describedby="rm-detail-analysis-external"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-external">異なる建築群で再調整なしの確認を記録する</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-external">3DITAの8寺院・32範囲に対する外部確認の記録がある。あらゆる建築・用途への有効性を保証する結果ではない。</p><div class="rm-task-meta"><a href="evidence/record-13.html">根拠：3DITA外部確認の記録</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-buildings" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-buildings" type="checkbox" id="rm-analysis-buildings" disabled aria-describedby="rm-detail-analysis-buildings"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-buildings">最終結果を建物単位で集計する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-buildings">範囲・乱数を独立した建物の数に数えず、建物ごとの結果とばらつきを示す。平均値だけで結論を決めない。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-conditions" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-conditions" type="checkbox" id="rm-analysis-conditions" disabled aria-describedby="rm-detail-analysis-conditions"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-conditions">品質・負荷の図と、成功／失敗の事例をそろえる</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-conditions">同点数での差、合格品質での負荷、部材の欠落、向かない条件を同じ物差しで示す。図表から元結果と設定へ戻れるようにする。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-analysis-claim" title="完了を切り替える"><input aria-labelledby="rm-title-analysis-claim" type="checkbox" id="rm-analysis-claim" disabled aria-describedby="rm-detail-analysis-claim"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-analysis-claim">研究の問いへの答えと限界を文章にする</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-analysis-claim">どの特徴をどの程度優先すべきか、既存方式で十分な条件は何かを述べる。新規性・実用性・一般化の主張を証拠の範囲に合わせる。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+</div></details>
+<details class="rm-stage" data-phase="writing" id="roadmap-09">
+  <summary><span class="rm-num">09</span><span class="rm-title">背景から結論まで論文にまとめる<span class="rm-subtitle">背景・関連研究・方法は実験と並行できる</span></span><span class="rm-badge" data-state="partial">一部完了 · 1/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　人工開口8組を中心に、ゼミ用の説明1枚と仮梗概の暫定稿を作成し、掲載数値と保存結果を照合しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　11月30日のゼミで掲載範囲を確認し、暫定稿を修正します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>すべての主張が根拠・図表・引用に対応した通読可能な原稿を作る。</p><ul class="rm-list">
+<li class="rm-task" data-done="true"><label class="rm-check" for="rm-writing-outline" title="完了を切り替える"><input aria-labelledby="rm-title-writing-outline" type="checkbox" id="rm-writing-outline" checked disabled aria-describedby="rm-detail-writing-outline"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-outline">仮題と章立て案を作る</span><span class="rm-origin" data-kind="verified">記録を確認済み</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-outline">背景、関連研究、目的と方法、比較実験、結果、考察と結論の案が既存HTMLにある。本文の完成とは区別する。</p><div class="rm-task-meta"><a href="#next-experiment">根拠：既存の仮題・章立て案</a></div></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-source" title="完了を切り替える"><input aria-labelledby="rm-title-writing-source" type="checkbox" id="rm-writing-source" disabled aria-describedby="rm-detail-writing-source"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-source">論文本文の正本と版管理を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-source">本文ファイルの場所、執筆形式、保存・バックアップ方法を特定する。見つからなければ章立てから原稿を用意する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-first" title="完了を切り替える"><input aria-labelledby="rm-title-writing-first" type="checkbox" id="rm-writing-first" disabled aria-describedby="rm-detail-writing-first"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-first">背景・関連研究・研究目的・方法を執筆する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-first">用語と記号、比較対象、5項目の定義、点の選び方、実験条件を説明する。結果待ちの箇所を区別して、今書ける章から進める。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-results" title="完了を切り替える"><input aria-labelledby="rm-title-writing-results" type="checkbox" id="rm-writing-results" disabled aria-describedby="rm-detail-writing-results"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-results">結果・考察・結論・要旨まで書き通す</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-results">最終図表を組み込み、結果と解釈を分ける。研究の問いに答え、適用範囲・限界・今後の課題を示す。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-writing-evidence" title="完了を切り替える"><input aria-labelledby="rm-title-writing-evidence" type="checkbox" id="rm-writing-evidence" disabled aria-describedby="rm-detail-writing-evidence"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-writing-evidence">図表・引用・数値・再現手順を照合する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-writing-evidence">図の単位・凡例・条件・出典、参考文献、章間の数値一致を点検する。必要な実行手順と補足結果を付録または関連資料にまとめる。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+<p class="rm-caveat">人工開口8組を主結果とした仮梗概の暫定稿を作成済みです。掲載範囲と提出指定は11月30日のゼミで確認します。卒論本文は引き続き執筆工程で管理します。</p>
+</div></details>
+<details class="rm-stage" data-phase="writing" id="roadmap-10">
+  <summary><span class="rm-num">10</span><span class="rm-title">レビューを反映し、提出・発表を終える<span class="rm-subtitle">提出物と、その後も使える研究記録をそろえる</span></span><span class="rm-badge" data-state="pending">未達成 · 0/5</span><span class="rm-toggle" aria-hidden="true"></span></summary>
+  <div class="rm-body">
+  <div class="rm-stage-update"><p><strong>確認済み</strong>　仮梗概の暫定稿は、配布様式で組版を確認しました。 <a href="#seminar-decisions">根拠を見る</a></p><p><strong>次の作業</strong>　本人が正式な提出指定を確認し、統括が修正後の数値・体裁を照合します。</p></div>
+  <p class="rm-goal"><strong>この工程の達成条件：</strong>規定どおりの論文を提出し、研究の問い・方法・結果・限界を発表できる。</p><ul class="rm-list">
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-review" title="完了を切り替える"><input aria-labelledby="rm-title-finish-review" type="checkbox" id="rm-finish-review" disabled aria-describedby="rm-detail-finish-review"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-review">指導教員の確認を受け、指摘に対応する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-review">通読できる原稿を渡し、指摘・修正内容・対応理由を記録する。重要な論理や実験の不足を解消する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-format" title="完了を切り替える"><input aria-labelledby="rm-title-finish-format" type="checkbox" id="rm-finish-format" disabled aria-describedby="rm-detail-finish-format"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-format">提出規定と最終PDFを確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-format">書式、ページ数、要旨、引用・図版の利用条件を点検する。PDF全ページを開き、図表の可読性・改ページ・欠落を確認する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-submit" title="完了を切り替える"><input aria-labelledby="rm-title-finish-submit" type="checkbox" id="rm-finish-submit" disabled aria-describedby="rm-detail-finish-submit"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-submit">期限内に提出し、受付を確認する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-submit">提出ファイルと版を固定し、提出先の受付確認を保存する。提出操作だけで完了とせず、受理されたことを確認する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-talk" title="完了を切り替える"><input aria-labelledby="rm-title-finish-talk" type="checkbox" id="rm-finish-talk" disabled aria-describedby="rm-detail-finish-talk"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-talk">発表資料を準備・練習し、発表と質疑を終える</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-talk">問い・比較条件・主結果・限界・結論をまとめ、時間内で話す練習を行う。本番の発表と質疑を実施し、指摘された点を記録する。</p></div></details></li>
+<li class="rm-task" data-done="false"><label class="rm-check" for="rm-finish-archive" title="完了を切り替える"><input aria-labelledby="rm-title-finish-archive" type="checkbox" id="rm-finish-archive" disabled aria-describedby="rm-detail-finish-archive"></label><details class="rm-task-disclosure"><summary><span class="rm-task-title" id="rm-title-finish-archive">最終原稿・コード・結果・発表資料を保存する</span><span class="rm-origin" data-kind="pending">未達成・未確認</span><span class="rm-task-toggle" aria-hidden="true"></span></summary><div class="rm-task-content"><p class="rm-detail" id="rm-detail-finish-archive">再利用できる版と保存場所を記録し、入力の出所・実行環境・元結果・図表の対応を残す。未解決点を引継ぎメモにまとめる。</p></div></details></li>
+</ul><p class="rm-empty" hidden>この工程の項目はすべてチェック済みです。</p>
+</div></details>
+  <details class="rm-method-note"><summary>完了チェックの判断基準と、今回確認した範囲</summary><ul><li>初期チェックは2026年10月12日の照合を基にしています。2026年11月28日は、人工開口の比較・診断と各用途の準備記録を照合し、ロードマップの説明を更新しました。</li><li>完了チェックは各項目に記載した達成条件を満たした範囲を示します。実装の動作確認、人工データによる予備比較、用途の品質判定はそれぞれの根拠を確認します。</li><li>ArCHの43範囲は5データ内の部分点群です。43の独立した建物とは数えません。3DITAは8寺院・32範囲の記録です。</li><li>手動変更には「手動で完了」などのラベルが付きます。初期の記録確認済み状態と混同せず、次のゼミまでに新しい根拠を記録してください。</li><li>大学・研究室の提出期限や提出規定は未確認です。日程は架空に設定せず、工程01で確認して具体化します。</li></ul></details>
+</section>
+<!-- RESEARCH ROADMAP END -->
     </main>
     <footer><div class="wrap">点群リダクション研究・管理マスタ<br>模式図と実測比較図は、それぞれの説明に区別して示しています。研究の判断材料と出典は「詳しい資料」にまとめています。</div></footer>
     <script>
