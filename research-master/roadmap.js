@@ -48,7 +48,6 @@
       const label = state === 'done' ? '完了' : state === 'partial' ? '一部完了' : '未達成';
       const badge = stage.querySelector('.rm-badge'); badge.dataset.state = state;
       badge.textContent = `${label} · ${count}/${list.length}`;
-      root.querySelector(`[data-map-for="${stage.id}"]`).textContent = badge.textContent;
       stage.querySelector('.rm-empty').hidden = !filter.checked || count !== list.length;
     }
     $('rm-expand').textContent = stages.every(s => s.open) ? '全工程を閉じる' : '全工程を開く';
