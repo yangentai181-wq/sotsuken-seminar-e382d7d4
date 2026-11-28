@@ -986,6 +986,7 @@
 .goal-roadmap-metrics dt { font-size:12px; font-weight:750; color:#334155; }
 .goal-roadmap-metrics dd { font-size:14px; font-weight:700; margin:0; }
 .goal-roadmap-metrics small { display:block; color:#475569; font-size:11px; font-weight:400; }
+.goal-roadmap-current-summary { color:#334155; font-size:13px; line-height:1.65; margin:10px 0 0; }
 #goal-roadmap-blocker { background:#fff5e6; }
 #goal-roadmap-checklist { padding-block:24px 30px; scroll-margin-top:18px; }
 .goal-roadmap-phase { margin-block:8px; border:1px solid #cad8e0; border-radius:8px; background:#fff; }
@@ -1307,10 +1308,11 @@
     <p>割合は完了項目数に基づきます。作業量の割合とは異なります。</p>
   </div>
   <dl class="goal-roadmap-metrics">
-    <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-seminar-scope">ゼミで掲載範囲を確認</a></dd></div>
+    <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-pilot-g1-g3">G1〜G3の予備比較</a></dd></div>
     <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2026-11-30">11月30日</time> <strong>あと2日</strong> <span>ゼミで掲載範囲を確認</span> <small>ビルド日 2026-11-28 基準</small></dd></div>
     <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>G4の実機と探索課題の回答待ち。</dd></div>
   </dl>
+  <p class="goal-roadmap-current-summary">G1の4用途を観測乱数3回で予備比較。無削減・均一間引き・形状特徴を考慮した間引きの順に、寸法 3/3・0/3・2/3。位置合わせは各0/3（無削減も未達で評価不能）。図面 3/3・1/3・1/3。変化検出は各3/3（この条件では方式差なし）。 自動判定は統括の照合スクリプトの前提誤りで fail、修正後の補足照合は pass でした。</p>
 </section>
 <!-- GOAL ROADMAP SUMMARY END -->
       <nav class="v-nav" aria-label="研究管理の案内"><a href="#goal-roadmap-checklist">ロードマップの項目</a><a href="#seminar-brief">ゼミ報告・相談</a><a href="#ai-workbench">AI作業台帳</a><a href="#weekly-progress">これまでの進捗</a><a href="#research-log">研究ログ</a><a href="#seminar-summary">10月19日の研究概要</a><a href="#research-four-steps">10月19日の4段階</a><a href="#criteria-proposal">数値基準と仮グループ</a><a href="#research-roadmap">10月の旧チェックリスト</a><details class="reading-menu"><summary>研究内容・資料</summary><div><a href="#classification-pilot">分類の予備実験</a><a href="#photo-rgb-alignment">6写真の位置補正・RGB比較</a><a href="#photo-rgb-gate">写真RGBの採用条件・注釈範囲</a><a href="#photo-rgb-audit">元写真・RGBと注釈の監査</a><a href="#rgb-error-diagnosis">RGBの問題・3建物の診断</a><a href="#rgb-comparison">RGB比較（判断を訂正）</a><a href="#window-diagnosis">窓扉の誤分類診断</a><a href="#seminar-comparison">従来の形状比較</a><a href="#visual-flow">全体の流れ</a><a href="#visual-question">研究の焦点</a><a href="#visual-tests">比べ方</a><a href="#ai-optimization">AIで重みを調整</a><a href="#visual-exits">8系統・11用途</a><a href="#visual-reference">詳しい資料</a></div></details></nav>
@@ -1404,8 +1406,8 @@
     <summary><span>P3　予備比較と条件固定</span><span class="goal-roadmap-phase-count">完了 0 / 3</span></summary>
     <ul><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g1-g3">
-    <summary><span class="goal-roadmap-label">G1〜G3の予備比較</span><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li></ul></div>
+    <summary><span class="goal-roadmap-label">G1〜G3の予備比較</span><span class="goal-roadmap-status" data-status="in_progress">進行中</span></summary>
+    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><p>G1の4用途で観測乱数3回。G2・G3は観測乱数モデルが必要。正式比較の条件固定・承認は確認待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#seminar-p3-pilot">G1の4用途・観測乱数3回の結果</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g4">
@@ -1505,7 +1507,17 @@
             <p><strong>隅の欠測の調査はここで区切ります。</strong>卒論では欠測の原因を説明し、実建物や別形状での確認と、隅を残す仕組みを限界・今後の課題として記載します。</p>
           </li>
           <li><strong>G4 表示・共有。</strong>実機と人の回答待ちです。初回の点群表示の測定、画面取得の負荷を調べる実機比較、探索課題の実回答はいずれも0件です。</li>
-          <li><strong>P3 11用途の正式比較。</strong>未着手です。方式の採用や、複数用途で同じ設定を使えるかは未判定です。</li>
+          <li id="seminar-p3-pilot">
+            <strong>P3の予備比較に着手。</strong>G1の4用途を人工データで、観測の乱数だけを変えて3回ずつ比較しました。以下は暫定基準を満たした回数です。方式の順は無削減・均一間引き・形状特徴を考慮した間引きです。
+            <ul>
+              <li>寸法は<strong>3/3・0/3・2/3</strong>。</li>
+              <li>位置合わせは<strong>全方式0/3</strong>。無削減も基準を満たさず、間引きの影響は評価できません。</li>
+              <li>図面は<strong>3/3・1/3・1/3</strong>。</li>
+              <li>変化検出は<strong>全方式3/3</strong>。この人工条件では方式差が出ませんでした。</li>
+            </ul>
+            <p>自動判定は統括の照合スクリプトが出力種別を誤って想定したため fail と記録され、前提を直した補足照合は pass でした。図面・変化検出の補足照合は受領・SHA・行数の確認までです。</p>
+            <p>G2・G3の反復には観測乱数モデルが必要で、G4は実機待ちです。全用途の正式比較に向けた条件固定と本人承認は未実施です。</p>
+          </li>
         </ul>
         <div class="brief-criteria" id="seminar-evidence-limits">
           <p><strong>実測への適用は未検証。</strong>人工の窓・ドア各1形状、および人工の梁・管・室各1形状の結果は、実測や実建物へ一般化できません。<a href="#criteria-proposal">暫定基準</a>の数値は研究用で、実務上の妥当性は未検証です。この比較に向けた現地での採寸や点群取得は未実施です。</p>
@@ -1514,7 +1526,7 @@
         <div class="seminar-next brief-questions" id="seminar-decisions">
           <h3>本人との確認事項</h3>
           <ol>
-            <li><strong>G1は欠測の原因説明までを卒論に記します。</strong>提出と仮梗概の準備があり、11用途の正式比較（P3）も未着手です。隅を残す新しい仕組みは、本人または指導教員の要望があれば再検討します。</li>
+            <li><strong>G1は欠測の原因説明までを卒論に記します。</strong>提出と仮梗概の準備があり、11用途の正式比較の条件固定もこれからです。隅を残す新しい仕組みは、本人または指導教員の要望があれば再検討します。</li>
             <li><strong>G4の実機をいつ使えるか。</strong>サブ画面と作業時間が必要です。画面取得の負荷を全9対で確かめる場合は、観測だけで18分かかります。実機の記録と探索課題の実回答が揃った段階で、統括が照合します。</li>
             <li><strong>11月30日のゼミで何を確認するか。</strong>人工データの結果を仮梗概にどこまで載せるか、追加するなら最低限何を示すか、提出指定は何かを先生に確認します。</li>
           </ol>
@@ -1576,9 +1588,10 @@
 <p><strong>11用途・4群を実証対象とし、共通設定の成立範囲と限界を明らかにする</strong></p>
 <p>提出：1月18日（提出年は確認待ち） ／ 本人の時間：週2時間 ／ 更新：2026-11-28</p>
 <p>現在の方針は4群すべての実証です。下段の過去資料にある「1用途を選ぶ」は当時の案です。代表用途の検証だけで群全体の合格とはしません。保存・アーカイブは全群共通で確認します。</p>
-<p><strong>現在の作業：着手可能・実行中の作業はありません</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
+<p><strong>現在の作業：P3 11用途の予備比較と条件固定（予備比較着手）</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
+<p>G1の4用途で観測乱数3回の予備比較を実施。位置合わせは無削減未成立、G2・G3は観測乱数モデルが必要、G4は実機待ち。条件固定・承認は未</p>
 <p><strong>P2-G4の保留理由</strong> 実機と人の回答待ち。初回の点群表示の測定、画面取得負荷の実機比較、探索課題の実回答はいずれも0件。</p>
-<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>Sol・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>Sol・統括</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>未着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
+<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>Sol・統括</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>Sol・統括</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>11用途の予備比較と条件固定</td><td>予備比較着手</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3, P2-G4</td><td>全用途の評価可否と基準成績を整理し、最終条件の承認記録がある</td></tr><tr><td>P4</td><td>固定条件で本比較</td><td>未着手</td><td>AI・実験</td><td>P3</td><td>事前固定した試行一覧に成功・失敗・保留の記録がそろう</td></tr><tr><td>P5</td><td>独立照合・図表・卒論</td><td>未着手</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、11用途と4群の成立範囲を説明できる</td></tr></tbody></table></div>
 <details><summary>本人との確認・週2時間の使い方</summary><ul><li>G1の隅の欠測調査は原因説明で区切り、卒論の限界・今後の課題に記す。新しい仕組みは本人または指導教員の要望があれば再検討</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li></ul>
 <p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
 <p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
@@ -1686,9 +1699,11 @@
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <div class="v-heading"><h2 id="research-log-title">研究ログ</h2><p>いつ、何を進めたか</p></div>
 <p class="log-intro">成果と、その時点で残った課題を日付ごとに記録します。各日付を開くと、作業内容と資料を確認できます。</p>
-<p class="log-meta">34件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">35件の記録 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>9件<span class="log-day-categories">マスタ整備・予備実験・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-11-28"><summary><time datetime="2026-11-28">2026.11.28</time><span>10件<span class="log-day-categories">予備実験・マスタ整備・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-p3-g1-night-pilot"><span class="log-category">予備実験</span><h3>P3の予備比較としてG1の4用途を観測乱数3回で比較</h3><p>暫定基準を満たした回数は、無削減・均一間引き・形状特徴を考慮した間引きの順に、寸法3/3・0/3・2/3、位置合わせは全方式0/3、図面3/3・1/3・1/3、変化検出は全方式3/3でした。位置合わせは無削減も未達で間引きの影響を評価できず、変化検出はこの人工条件で方式差が出ませんでした。自動判定は統括の照合スクリプトの前提誤りで fail と記録され、前提を修正した補足照合は pass でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 図面・変化検出の補足照合は受領・SHA・行数の確認までです。G2・G3は反復用の観測乱数モデル、G4は実機と探索課題の回答が必要です。正式比較の条件固定と本人承認は未実施です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#seminar-p3-pilot">G1の予備比較結果 →</a><a href="#goal-roadmap">現在のロードマップ →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-goal-roadmap"><span class="log-category">マスタ整備</span><h3>卒論のゴールまでの22項目をロードマップに整理</h3><p>ページ上部に完了7／22項目、今ここ、次の締切、G4の阻害を表示し、各項目を開くと完了条件と根拠を確認できるようにしました。作業台帳との状態の整合を公開ビルドで検査します。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 11月30日のゼミで仮梗概の掲載範囲と提出指定を確認します。G4は実機と探索回答待ちで、11用途の正式比較は未着手です。卒論の提出年は確認待ちです。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#goal-roadmap">ゴールまでのロードマップ →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g1-corner-grid-wrapup"><span class="log-category">予備実験</span><h3>G1の格子比較を照合し、隅の欠測調査を原因説明で区切る</h3><p>人工開口1対で現行格子と原点または幅を変えた7条件を比較しました。7条件すべてで左上は測れましたが、1/4セルずらしでは両方式で右下、幅0.9倍の均一間引きで右下、幅1.1倍の均一間引きで左下が欠けました。均一の期待測定隅数は現行格子と原点ずらしで3.17〜3.74、幅0.8倍で3.99、幅1.1・1.2倍で2.79〜2.91でした。幅・高さの誤差は全16行で±0.61 mm以内で、照合は全16行一致しました。欠測の原因説明までを卒論に記すこととしました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工開口1対の結果で、幅変更の点数差と格子の影響は分離できていません。均一の確率は候補固定・セル間独立の仮定に基づき、U95は未評価です。格子設定や方式の採用は保留し、隅を残す新しい仕組みは本人または指導教員の要望があれば再検討します。</p>
