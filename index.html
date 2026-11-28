@@ -1491,7 +1491,7 @@ html { scroll-padding-top:56px; }
     <ul><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g1-g3">
     <summary><span class="goal-roadmap-label">G1〜G3の予備比較</span><span class="goal-roadmap-status" data-status="in_progress">進行中</span></summary>
-    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><p>G1の規模拡大とG2・G3の人工予備比較を照合。位置合わせと一部用途の難易度条件は検討を継続。正式条件の固定・承認はこれから。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#seminar-p3-pilot">G1の4用途・観測乱数3回の結果</a></li><li><a href="#latest-source-w1">W1の予備比較結果</a></li><li><a href="#latest-source-w2">W2の予備比較結果</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　用途ごとの評価可否、無削減の成績、結果のばらつきと実行費用を測る。</p><p>W1・W2・W8〜W12の結果を照合。W9はメッシュ1件の欠測があり、W12では対象の採点値が別実装と一致した。比較条件をまとめたP3条件固定案は草案で、本人の承認待ち。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#ai-workbench">工程の条件と担当</a></li><li><a href="#seminar-p3-pilot">G1の4用途・観測乱数3回の結果</a></li><li><a href="#latest-source-w1">W1の予備比較結果</a></li><li><a href="#latest-source-w2">W2の予備比較結果</a></li><li><a href="#latest-source-w8">W8の位置合わせの原因診断</a></li><li><a href="#latest-source-w9">W9のG2・G3の難しさ条件</a></li><li><a href="#latest-source-w10">W10の共通範囲での位置合わせ試行</a></li><li><a href="#latest-source-w11">W11のG2・G3の3親形状での結果</a></li><li><a href="#latest-source-w12">W12の別実装による採点照合</a></li><li><a href="#p3-conditions-draft">P3条件固定案（草案・本人承認待ち）</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-pilot-g4">
@@ -1563,7 +1563,7 @@ html { scroll-padding-top:56px; }
   <th scope="row" role="rowheader"><small>G1</small><span>図面・建物モデル</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
   <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">24/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">10/24</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">16/24</span></td>
-  <td class="matrix-check" role="cell">統括は整合性のみ確認（採点値の再計算なし）</td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
   <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>新規図面8形状×3反復</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G1</small><span>位置合わせ</span></th>
@@ -1575,7 +1575,7 @@ html { scroll-padding-top:56px; }
   <th scope="row" role="rowheader"><small>G1</small><span>変化検出</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
   <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">4/9</span></td>
-  <td class="matrix-check" role="cell">統括は整合性のみ確認（採点値の再計算なし）</td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
   <td class="matrix-evidence" role="cell"><a href="#latest-source-w2">根拠 W2</a><p>難しさ3水準（小変位 3/1/0、局所 3/3/3、勾配 3/2/1）</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>メッシュ・面復元</span></th>
@@ -1586,27 +1586,27 @@ html { scroll-padding-top:56px; }
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>構造・振動</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">6/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">3/6</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a><p>難しさ2水準（細い部材・上端支持1点 3/0/0、2点 3/0/3）。易しい条件（W1）では差なし</p></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">2/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">6/18</span></td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
+  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×難しさ2水準（上端支持1点 9/0/0、2点 9/2/6）。易しい条件（W1）では差なし</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>流体</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">6/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">4/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">6/6</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a><p>難しさ2水準（小径・端部1区画 3/1/3、3区画 3/3/3）。易しい条件（W1）では差なし</p></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">9/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">6/9</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">8/9</span></td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
+  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×小径・端部1区画（9/6/8）。3区画はW9の1形状で差なし</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G2</small><span>音響</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">6/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/6</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a><p>難しさ2水準（疎な天井4点 3/0/0、6点 3/0/0）。易しい条件（W1）では差なし</p></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span></td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
+  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×疎な天井4点・6点（各9/0/0）</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G3</small><span>部材分類</span></th>
   <td class="matrix-state" role="cell">比較に使える</td>
-  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">6/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/6</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/6</span></td>
-  <td class="matrix-check" role="cell">統括は整合性を確認し、Solの照合合格を確認（採点値の再計算なし）</td>
-  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a><p>難しさ2水準（近接面4 3/0/0、近接面6 3/0/0）。易しい条件（W1）では差なし</p></td>
+  <td class="matrix-method" role="cell"><span class="matrix-mobile-label">無削減</span><span class="matrix-pass">18/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">均一間引き</span><span class="matrix-pass">0/18</span></td><td class="matrix-method" role="cell"><span class="matrix-mobile-label">形状特徴を考慮した間引き</span><span class="matrix-pass">0/18</span></td>
+  <td class="matrix-check" role="cell">統括が別実装（既存の評価器を使わない）で採点値を再計算して一致</td>
+  <td class="matrix-evidence" role="cell"><a href="#latest-source-w9">根拠 W9</a> · <a href="#latest-source-w11">根拠 W11</a><p>3親形状×近接面4・6（各9/0/0）</p></td>
 </tr><tr role="row">
   <th scope="row" role="rowheader"><small>G4</small><span>表示・共有</span></th>
   <td class="matrix-state" role="cell">未測定</td>
@@ -1621,22 +1621,26 @@ html { scroll-padding-top:56px; }
   <td class="matrix-evidence" role="cell"><a href="#latest-source-w1">根拠 W1</a><p>4点のターゲットで点が減らず、容量評価には使えない</p></td>
 </tr></tbody>
   </table>
-  <div class="matrix-sources"><details class="matrix-source" id="latest-source-w2"><summary>W2 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>5676490dfd2d645faa49769547bde40861a7e58f304881f7763affe937ca1ff1</code></li><li><strong>結果報告</strong> 結果_W2.md <code>352bc8458789393d708556068ae1040a96e9dd41e0b1ec52d2dae5393ef0ba75</code></li><li><strong>統括判断</strong> decision.json <code>240e928f46066da2cd60f2636eec95404c4a9f7d202f77cd7e160df07af0acd8</code></li></ul></details><details class="matrix-source" id="latest-source-w1"><summary>W1 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>faa9ae36620ecd352025c9c78895d4f81402e5b6bee1d299639a5007b7998ed3</code></li><li><strong>結果報告</strong> 結果_W1.md <code>7124c4ddeb23d8e9a386f76de0480c4420cfa8c62aecfa7d51bb92908d90150a</code></li><li><strong>統括判断</strong> decision.json <code>a6a180258608b2a295aa874f187b5bebe5f010f3fe37699c35364dfeaa9d62fb</code></li></ul></details><details class="matrix-source" id="latest-source-night"><summary>night の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>721e37d5d803128cf3065361c7a4610d8d28d8773c5a73d081650a880f744f96</code></li><li><strong>結果報告</strong> 結果_夜間P3予備.md <code>0bc0ba10f23c543607a1d8acf15f5cbfbf361543b39fc4d4ba2ffa7815eb83ee</code></li></ul></details><details class="matrix-source" id="latest-source-w9"><summary>W9 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1d9d8e40d6f589ef05d62591ec1555d177b97855532e6b05411dbf6db6df9f46</code></li><li><strong>結果報告</strong> 結果_W9.md <code>6927d735f301542c0246110fd56f402cb16140b040467f4a358493e4f93db4f1</code></li><li><strong>統括判断</strong> decision.json <code>ee1a3a88312c7c5ef6944b895f220f20e7babefe6f06fe632e59dcf1730b248c</code></li></ul></details><details class="matrix-source" id="latest-source-w10"><summary>W10 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>e22a7ab640e78e8dbb9973682a43cbe4041618e762306b13b5a8b787565b752f</code></li><li><strong>結果報告</strong> 結果_W10.md <code>c7bc295e00a286beaae11836c5984d613936127955bc0825367ddaf9ec514396</code></li><li><strong>統括判断</strong> decision.json <code>82d655ac9ce555eb2753ef08674bc8ec80d8903b48a593b020ba3f4adabdaa49</code></li></ul></details><details class="matrix-source" id="latest-source-w8"><summary>W8 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1faa2ea95bc60e8890a8c9a1a98f02354c1aed0d696768dd45ef420d532e19cf</code></li><li><strong>結果報告</strong> 結果_W8.md <code>cac7c76d1cd776d7ef6ccbf3a39cec84962eb5867fa98aa97b04d573e4c027b2</code></li><li><strong>統括判断</strong> decision.json <code>13b0c8f743ff9622741e051a75e00208367f3ce832f762e99125abe4364092ed</code></li></ul></details></div>
+  <div class="matrix-sources"><details class="matrix-source" id="latest-source-w2"><summary>W2 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>5676490dfd2d645faa49769547bde40861a7e58f304881f7763affe937ca1ff1</code></li><li><strong>結果報告</strong> 結果_W2.md <code>352bc8458789393d708556068ae1040a96e9dd41e0b1ec52d2dae5393ef0ba75</code></li><li><strong>統括判断</strong> decision.json <code>240e928f46066da2cd60f2636eec95404c4a9f7d202f77cd7e160df07af0acd8</code></li></ul></details><details class="matrix-source" id="latest-source-w1"><summary>W1 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>faa9ae36620ecd352025c9c78895d4f81402e5b6bee1d299639a5007b7998ed3</code></li><li><strong>結果報告</strong> 結果_W1.md <code>7124c4ddeb23d8e9a386f76de0480c4420cfa8c62aecfa7d51bb92908d90150a</code></li><li><strong>統括判断</strong> decision.json <code>a6a180258608b2a295aa874f187b5bebe5f010f3fe37699c35364dfeaa9d62fb</code></li></ul></details><details class="matrix-source" id="latest-source-night"><summary>night の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>721e37d5d803128cf3065361c7a4610d8d28d8773c5a73d081650a880f744f96</code></li><li><strong>結果報告</strong> 結果_夜間P3予備.md <code>0bc0ba10f23c543607a1d8acf15f5cbfbf361543b39fc4d4ba2ffa7815eb83ee</code></li></ul></details><details class="matrix-source" id="latest-source-w9"><summary>W9 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1d9d8e40d6f589ef05d62591ec1555d177b97855532e6b05411dbf6db6df9f46</code></li><li><strong>結果報告</strong> 結果_W9.md <code>6927d735f301542c0246110fd56f402cb16140b040467f4a358493e4f93db4f1</code></li><li><strong>統括判断</strong> decision.json <code>ee1a3a88312c7c5ef6944b895f220f20e7babefe6f06fe632e59dcf1730b248c</code></li></ul></details><details class="matrix-source" id="latest-source-w10"><summary>W10 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>e22a7ab640e78e8dbb9973682a43cbe4041618e762306b13b5a8b787565b752f</code></li><li><strong>結果報告</strong> 結果_W10.md <code>c7bc295e00a286beaae11836c5984d613936127955bc0825367ddaf9ec514396</code></li><li><strong>統括判断</strong> decision.json <code>82d655ac9ce555eb2753ef08674bc8ec80d8903b48a593b020ba3f4adabdaa49</code></li></ul></details><details class="matrix-source" id="latest-source-w8"><summary>W8 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>1faa2ea95bc60e8890a8c9a1a98f02354c1aed0d696768dd45ef420d532e19cf</code></li><li><strong>結果報告</strong> 結果_W8.md <code>cac7c76d1cd776d7ef6ccbf3a39cec84962eb5867fa98aa97b04d573e4c027b2</code></li><li><strong>統括判断</strong> decision.json <code>13b0c8f743ff9622741e051a75e00208367f3ce832f762e99125abe4364092ed</code></li></ul></details><details class="matrix-source" id="latest-source-w11"><summary>W11 の照合済み記録</summary><ul><li><strong>集計</strong> summary.json <code>00b62a7c213cacd3574b36ae74affa23c08afacf91ff7e6aec9308ebd4183f45</code></li><li><strong>結果報告</strong> 結果_W11.md <code>073f2eff90c37d4d7a1cfbf4fc02cd6c5dddceebf7cf036989d2827d9b7f7bdc</code></li><li><strong>統括判断</strong> decision.json <code>aa9e1827d2f45a0902b7fa7660b419b76b526556eecea128d7a437ec55ebf51b</code></li></ul></details><details class="matrix-source" id="latest-source-w12"><summary>W12 の照合済み記録</summary><ul><li><strong>w2</strong> w2.stdout.json <code>04cf00c31627479e66b0da27b7ffe61f3141d265c1186dbfb110e7d9dd46460c</code></li><li><strong>night</strong> night.stdout.json <code>3af30e17abaaa41e8e1729c4d3058c64aa0e81b0fb3fa25db2feef32387af3b6</code></li><li><strong>w1</strong> w1.stdout.json <code>73de83d981182b1320cde3a0e7887c5633a4ab08b5ff26071e6b1b392fc579a0</code></li><li><strong>w9</strong> w9.stdout.json <code>8cb2e535196b7abd3f327792be5bde3fd6ef50ffd2603fc64aaa01de3ccbbbb1</code></li><li><strong>w11b</strong> w11b.stdout.json <code>2a116c087479e9e92fcc6253876169f143689e2e10faa1d4608d96382b779f4b</code></li><li><strong>code</strong> rescore.py <code>f3f4f5a75ae48df9ab96981ae7bb16ef069181c4003506d888f04e48f255decd</code></li></ul></details></div>
 </section>
 <!-- RESEARCH RESULTS MATRIX END -->
 <!-- RESEARCH LOG START -->
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <h2 id="research-log-title">研究ログ</h2>
-<p class="log-meta">42件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">44件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-11-28" open><summary><time datetime="2026-11-28">2026.11.28</time><span>17件<span class="log-day-categories">予備実験・マスタ整備・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-11-28" open><summary><time datetime="2026-11-28">2026.11.28</time><span>19件<span class="log-day-categories">予備実験・マスタ整備・実験準備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261128-independent-scoring-w12"><span class="log-category">予備実験</span><h3>図面・変化検出・G2・G3の採点を統括が別実装で照合</h3><p>既存の評価器を使わず、図面、変化検出、梁・管・室、部材分類の保存済み人工データを統括が再採点しました。W2・夜間B・W1・W9・W11の対象351行すべてが一致し、最大絶対差は約1×10⁻⁹でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 採点の再現性を確認した範囲です。観測生成、間引き、位置合わせ、メッシュ、アーカイブは今回の照合対象外です。W9のメッシュ1件は欠測のままです。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w12">W12の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<article class="log-entry" id="log-20261128-g2g3-parents-w11"><span class="log-category">予備実験</span><h3>梁・管・室・部材分類を人工の親形状各3つで比較</h3><p>G2・G3の比較で、W9の各1親形状に2つずつ追加しました。梁の上端支持1点、室の疎な天井、分類の近接面では、どの親形状でも両間引きが未達でした。梁の上端支持2点と管の端部1区画では、形状特徴を考慮した間引きの優位はW9の1形状ほど強くありませんでした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工形状で各親形状3回の点診断です。実建物への適用と方式の採用は未判断で、U95は未評価です。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w11">W11の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-overlap-registration-w10"><span class="log-category">予備実験</span><h3>観測から決めた共通範囲で点対面ICPを試行</h3><p>観測から決めた共通範囲で点対面ICPを使うと、位置合わせの3基準を無削減23/24、均一間引き20/24、形状特徴を考慮した間引き20/24が満たしました。共通範囲に絞った点対点ICPは全方式0/24でした。統括が全144姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工8形状×3反復の試行です。法線推定の設定感度とU95は未評価。基準は維持し、試行設定のP3への採用は本人判断です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w10">W10の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
+<details class="log-archive"><summary>同日のほかの記録（16件）</summary><div class="log-entries">
 <article class="log-entry" id="log-20261128-difficulty-g2g3-w9"><span class="log-category">予備実験</span><h3>G2・G3の難しさ条件で梁・管・室・分類の比較が可能に</h3><p>難しさ条件を加えた梁・管・室・部材分類は無削減で全回通過し、間引きで通過数が変わりました。メッシュは視点と照射密度を変えても無削減で未達で、1ジョブ失敗による欠測で全体判定は incomplete でした。再試行はしていません。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状・各水準3回。統括の照合は整合性確認とSolの照合確認までです。メッシュの基準・設定の見直しは本人判断です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w9">W9の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-registration-diagnosis-w8"><span class="log-category">予備実験</span><h3>部分重複の観測で位置合わせが基準に届かない原因を診断</h3><p>無削減の位置合わせで、部分的にしか重ならない点群を点対点ICPで合わせることが主因でした。真の姿勢で決めた共通範囲に限ると17/24、真の対応に固定すると24/24が3基準を満たしました。統括が全121姿勢の誤差を再計算し一致しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工の開発用条件です。真の姿勢や対応を使う診断値は観測だけで得られる性能を示しません。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w8">W8の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
-<details class="log-archive"><summary>同日のほかの記録（14件）</summary><div class="log-entries">
 <article class="log-entry" id="log-20261128-g1-scale-w2"><span class="log-category">予備実験</span><h3>G1を新しい人工形状と変化検出の3水準で比較</h3><p>開口8形状と図面8形状をそれぞれ3回観測しました。寸法は両間引きで通過数が同じで、図面では形状特徴を考慮した間引きの通過数が多く、変化検出の小変位と勾配では均一間引きの通過数が多い結果でした。現行の位置合わせは無削減でも全回未達でした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 開口は選点から誤差まで再計算で一致し、図面・変化検出の照合は整合性確認までです。人工条件での点診断で、U95は未評価です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#latest-source-w2">W2の照合記録 →</a></div><span>記録追加：2026-11-28</span></div></article>
 <article class="log-entry" id="log-20261128-g2g3-sampling-w1"><span class="log-category">予備実験</span><h3>G2・G3と保存を観測乱数3回で比較</h3><p>梁・管・室・部材分類は3方式とも全回通過し、この人工条件では方式差が出ませんでした。メッシュは無削減でも基準に届きませんでした。保存は点が減らない4点の対照で、属性・メタデータ・ハッシュを確認しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 人工1形状の試行です。G2・G3の採点値は統括の別計算がなく、容量の評価には点が減る条件が必要です。</p>
@@ -1766,6 +1770,7 @@ html { scroll-padding-top:56px; }
       <div id="thesis-draft-prep"><dt>卒論の下書き</dt><dd>背景、関連研究、目的、方法、限界の下書きを作成し、参照先を照合。卒論正本への統合はこれから。</dd></div>
       <div id="thesis-figures-prep"><dt>仮梗概案Bの組版と図表の再生成</dt><dd>案Bの組版と保存済み結果の図表を照合。正式な提出と、正式比較の結果を使う図表は今後の作業。</dd></div>
       <div id="archive-p4-prep"><dt>保存構成とP4試行一覧</dt><dd>保存構成の草案と試行一覧の雛形を作成。保存先と権限、実際に使う対象・基準・実行条件は未確定。</dd></div>
+      <div id="p3-conditions-draft"><dt>P3条件固定案（草案）</dt><dd>比較対象・難しさの水準・反復数・判定手順の案を整理。位置合わせの設定、メッシュの扱い、G4の実機日程と合わせて本人の承認待ち。</dd></div>
     </dl>
   </section>
 
