@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>点群データ活用における、生成AIの介入余地について｜卒業研究 進捗ページ</title>
-  <link id="dashboard-style" rel="stylesheet" href="style.css?v=20261130-thesis">
+  <link id="dashboard-style" rel="stylesheet" href="style.css?v=20261130-disclosures">
 </head>
 <body>
   <div id="progress" aria-hidden="true"></div>
@@ -85,9 +85,8 @@
     <h2 id="ch3-title">3章　方法</h2>
     <p class="chapter-claim">生成AIを使う作業を6つの工程に分けます。比較対象と判定基準を実験前に決め、別の担当が保存結果を照合します。</p>
     <p class="chapter-evidence" data-evidence="ready">照合済み</p>
-    <section aria-labelledby="question-title" class="story-section" id="story-question">
-<div class="wrap">
-<h3 id="question-title">点群活用の6工程</h3>
+    <details class="supporting-details" id="story-question">
+<summary id="question-title">点群活用の6工程</summary>
 <ol aria-label="点群活用の6工程" class="stage-flow">
 <li class="stage-step"><span class="stage-num">工程 1</span><strong>要求の把握</strong><p>曖昧な依頼文から用途や単位を読み取り、迷えば聞き返す</p></li>
 <li class="stage-step"><span class="stage-num">工程 2</span><strong>データの準備</strong><p>仮想スキャンの作成、実測データの欠けや配置の再現</p></li>
@@ -96,8 +95,7 @@
 <li class="stage-step"><span class="stage-num">工程 5</span><strong>判断と報告</strong><p>間引き可否の判断、論文の主張と根拠の対応点検</p></li>
 <li class="stage-step"><span class="stage-num">工程 6</span><strong>研究の進め方</strong><p>事前封印と独立照合を守ったAIチームでの検証運用</p></li>
 </ol>
-</div>
-</section>
+</details>
 <figure class="fig-card">
 <div class="fig-frame">
 <img alt="窓とドアの人工点群（固定側・移動側の各5,000点）を立体表示した図" decoding="async" loading="lazy" src="assets/fig-synthetic-3d.webp"/>
@@ -126,9 +124,7 @@
     <h2 id="ch4-title">4章　結果① 介入余地の地図</h2>
     <p class="chapter-claim">試した介入点のうち、事前の基準を満たしたのは論文の主張と根拠の照合でした。誤りを作るAIと検出するAIを別系統に替えても、基準を満たしました。</p>
     <p class="chapter-evidence" data-evidence="ready">照合済み</p>
-    <section id="story-intervention-map" aria-labelledby="imap-title">
-  <h3 id="imap-title">介入余地の地図</h3>
-  <div aria-labelledby="hero-meter-title" class="hero-card">
+    <div aria-labelledby="hero-meter-title" class="hero-card">
 <div class="hero-card-head">
 <h3 class="hero-card-title" id="hero-meter-title">生成AIの検証結果（新規12件）</h3>
 <span class="hero-card-meta">開発段階</span>
@@ -145,8 +141,10 @@
 <div class="meter-tile tile-hold"><strong>2</strong><span>途中・保留</span></div>
 <div class="meter-tile tile-todo"><strong>3</strong><span>未着手</span></div>
 </div>
-<p class="meter-footnote">成立したのは論文の根拠点検です。一覧には既存の検証3件と、別系統のAIを使った再検証も掲載しています。</p>
+<p class="meter-footnote">成立したのは論文の根拠点検です。一覧には既存の検証3件と、<a href="#evidence-cross-model-retest">別系統のAIを使った再検証</a>も掲載しています。</p>
 </div>
+<details class="supporting-details" id="story-intervention-map">
+  <summary id="imap-title">介入点ごとの結果一覧（全16行）</summary>
   <div aria-label="判定で絞り込む" class="filter-bar" role="group">
 <button aria-pressed="true" class="filter-btn" data-filter="all" type="button">すべて</button>
 <button aria-pressed="false" class="filter-btn" data-filter="pass" type="button">成立</button>
@@ -290,7 +288,7 @@
 </tr></tbody>
   </table>
 </div>
-</section>
+</details>
     <div class="chapter-scope" id="ch4-scope">
       <h3 id="ch4-scope-title">この結果の範囲</h3>
       <p>誤りを仕込んだ文章に根拠資料を渡して点検しました。初回は誤りの作成と検出に同系統のAIを使いました。結果は執筆補助の範囲に限ります。</p>
@@ -315,6 +313,7 @@
 <p class="section-lead">室内の連続スキャンで位置合わせを、文化財2棟の点群で部材分類を試しました。</p>
 <h3>位置合わせ</h3>
 <p>初期姿勢が正解に近い条件では、土台30%で無削減と同程度以上の通過数でした。</p>
+<details class="supporting-details"><summary>位置合わせの通過数と図5-1</summary>
 <div class="table-scroll">
 <table class="data-table">
 <caption>ETH Apartmentの室内スキャン18対（初期ずれ1°、20 mm）</caption>
@@ -354,8 +353,10 @@
 </div>
 </figcaption>
 </figure>
+</details>
 <h3>部材分類</h3>
 <p>Pellisの開発用2棟では、土台1%にしても平均IoUの低下は最大7.0ポイントでした。柱、アーチ、窓扉、装飾の低下はいずれも10ポイント未満でした。</p>
+<details class="supporting-details"><summary>部材分類に用いた実測点群（図5-2・5-3）</summary>
 <div class="fig-grid-2">
 <figure class="fig-card">
 <div class="fig-frame">
@@ -388,6 +389,7 @@
 </figcaption>
 </figure>
 </div>
+</details>
 </div>
 </section>
 <article id="next-registration-test" class="card card-orange" style="margin-bottom:20px;">
@@ -564,6 +566,7 @@
 <div class="wrap">
 <h3 id="stage-figures-title">図面に必要な点を残す</h3>
 <p class="section-lead">人工建物の図面抽出では、壁や柱の近くに点を足すと、土台だけでは欠けていた線を回復できました。</p>
+<details class="supporting-details"><summary>図面の断面と開口の隅（図8-1・8-2）</summary>
 <figure class="fig-card">
 <div class="fig-frame">
 <img alt="人工の建物平面断面における間引く前（11,220点・合格）、共通の土台30%のみ（3,466点・壁が分断し柱が欠落して不合格）、土台30%に用途別の点114点を足した結果（3,580点・合格）の3段階比較と拡大図、およびノイズ3水準での4形状通過数の棒グラフ" decoding="async" loading="lazy" src="assets/fig-base-plus-add.webp"/>
@@ -586,6 +589,7 @@
 </figcaption>
 </figure>
 </div>
+</details>
 <!-- Canonical results-matrix.json rendered dynamically with SHA-256 verification -->
 <details class="matrix-history">
         <summary>11月28日から29日の比較表</summary>
@@ -693,6 +697,7 @@
 <div class="wrap">
 <h3 id="noise-title">ノイズを加えた図面抽出</h3>
 <p class="section-lead">ノイズを加えると、従来の方法では図面が取れませんでした。抽出方法を見直すと通過数が回復しました。</p>
+<details class="supporting-details"><summary>抽出方法の比較（図8-3）と通過数</summary>
 <figure class="fig-card">
 <div class="fig-frame">
 <img alt="壁の水平断面を超拡大した3パネル比較。左はノイズなしで点が1 mm帯に一直線に並び24/24合格。中央は実測相当ノイズσ=5.63 mmで点が1 mm帯から外れて無削減から0/24に崩壊。右は改良抽出v2の±20 mm帯で無削減24/24に回復し50%間引きでは均一22/24対形状特徴20/24となる" decoding="async" loading="lazy" src="assets/fig-noise-pitfall.webp"/>
@@ -734,6 +739,7 @@
 </tbody>
 </table>
 </div>
+</details>
 </details>
 </div>
 </section>
@@ -798,6 +804,8 @@
 <h3 id="next-title">次の検証と研究記録</h3>
 
 <!-- Canonical roadmap.json summary & checklist (preserves all #goal-* and #decision-* IDs) -->
+<details class="supporting-details">
+  <summary>ロードマップの概要</summary>
 <!-- GOAL ROADMAP SUMMARY START -->
 <section class="goal-roadmap-summary" id="goal-roadmap" aria-labelledby="goal-roadmap-title">
   <h2 id="goal-roadmap-title">今</h2>
@@ -807,18 +815,20 @@
     <progress value="11" max="24" aria-labelledby="goal-roadmap-count"></progress>
     <div class="goal-roadmap-score goal-roadmap-action-score" id="goal-roadmap-action-count"><strong>部分作業 62/74 完了</strong><strong title="2026年11月28日18時（日本時間）以降に完了">今夜 +54</strong></div>
     <progress class="goal-roadmap-action-progress" value="62" max="74" aria-labelledby="goal-roadmap-action-count"></progress>
-    <p>実データの検証と主張・証拠の対応表を加えて26項目とし、方向Aの設計・開発試行などを部分作業に追加しました。</p>
+    <p>実データの検証と主張・証拠の対応表を含む24項目を集計しています。共通の土台と用途別の追加点の設計・開発試行などを部分作業に追加しました。</p>
   </div>
   <dl class="goal-roadmap-metrics">
-    <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-pilot-g4">G4の予備比較</a></dd></div>
-    <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2026-11-30">11月30日</time> <strong>本日</strong> <span>ゼミで案1の研究方針と仮梗概の掲載範囲を相談</span> <small>ビルド日 2026-11-30 基準</small></dd></div>
-    <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>G4の実機試行2件は停止。計測値と探索回答は未取得。</dd></div>
+    <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-pilot-g4">表示・共有の予備比較</a></dd></div>
+    <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2026-11-30">11月30日</time> <strong>本日</strong> <span>研究の進め方と用途の地図を軸にした構成、および仮梗概の掲載範囲をゼミで相談</span> <small>ビルド日 2026-11-30 基準</small></dd></div>
+    <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>表示・共有の実機試行2件は停止。計測値と探索回答は未取得。</dd></div>
   </dl>
 
 
-  <details class="dashboard-decisions"><summary id="dashboard-decisions-title">決定前の項目</summary><ul><li id="decision-D-G4-DEVICE"><h4>G4の実機日</h4><p><b>推奨</b> 12月中旬までに1枠。 <b>既定</b> <time datetime="2026-12-15">12月15日</time>までに日程が決まらなければ、用途の地図でG4を未測定とする。</p></li><li id="decision-D-G4-SEARCH"><h4>部材探索と参加者</h4><p><b>推奨</b> まず筆者1名で手順確認。人数は先生と相談。 <b>既定</b> 探索は実施せず未評価とする。</p></li><li id="decision-D-NO-U95"><h4>U95・手修正時間が得られない用途</h4><p><b>推奨</b> 連続量と失敗条件を本論に載せ、用途としての合否を保留する。 <b>既定</b> 同じ方針とする。</p></li><li id="decision-D-ABSTRACT-SCOPE"><h4>仮梗概の掲載範囲と提出方法</h4><p><b>推奨</b> 案1の研究の進め方と用途の地図を踏まえ、掲載範囲と提出指定をゼミで確認する。 <b>既定</b> 案B拡張の掲載範囲を出発点に、案1と正式な書式・容量上限・提出先に合わせる。先生が案Aを求めた場合はその回答に従う。</p></li><li id="decision-D-AI-GOAL"><h4>案1に対するゼミの回答と公開側への反映</h4><p><b>推奨</b> 先生の回答を記録し、卒論・公開側での扱いを確認する。 <b>既定</b> 内部作業を進め、公開側への反映はゼミの回答と窓口の依頼を待つ。</p></li><li id="decision-D-REAL-SUCCESS-LINE"><h4>CRASLABで図面を記述的に確かめる範囲</h4><p><b>推奨</b> 条件の探し方を先に封印した後、既存の基準とIFCの参照精度を踏まえた案を筆者へ確認する。 <b>既定</b> 筆者確認まで条件固定と評価を保留する。</p></li></ul></details><details class="dashboard-decisions"><summary id="dashboard-decisions-resolved">決定事項</summary><ul><li id="decided-D-RESEARCH-DIRECTION"><h4>研究の方向</h4><p>11用途を見渡し、共通の土台に用途ごとに必要な点を足す方向Aを採用。</p></li><li id="decided-D-REG-SETTING"><h4>位置合わせの方法</h4><p>間引き前の点群が使える場面に限り、試行した位置合わせ手順を採用。観測から決めた重なる範囲で面に合わせ、並進5 mm・回転0.05°・参照四隅の最大変位10 mmを維持する。</p></li></ul></details>
+  <details class="dashboard-decisions"><summary id="dashboard-decisions-title">決定前の項目</summary><ul><li id="decision-D-G4-DEVICE"><h4>表示・共有の実機試行日</h4><p><b>推奨</b> 12月中旬までに1枠。 <b>既定</b> <time datetime="2026-12-15">12月15日</time>までに日程が決まらなければ、用途の地図で表示・共有を未測定とする。</p></li><li id="decision-D-G4-SEARCH"><h4>部材探索と参加者</h4><p><b>推奨</b> まず筆者1名で手順確認。人数は先生と相談。 <b>既定</b> 探索は実施せず未評価とする。</p></li><li id="decision-D-NO-U95"><h4>U95・手修正時間が得られない用途</h4><p><b>推奨</b> 連続量と失敗条件を本論に載せ、用途としての合否を保留する。 <b>既定</b> 同じ方針とする。</p></li><li id="decision-D-ABSTRACT-SCOPE"><h4>仮梗概の掲載範囲と提出方法</h4><p><b>推奨</b> 研究の進め方と用途の地図を軸にした構成を踏まえ、掲載範囲と提出指定をゼミで確認する。 <b>既定</b> 予備比較と今後の計画を含む掲載範囲を出発点に、研究の進め方と用途の地図を軸にした構成と正式な書式・容量上限・提出先に合わせる。指導教員が従来の予備比較を中心とする版を求めた場合はその回答に従う。</p></li><li id="decision-D-AI-GOAL"><h4>研究の進め方と用途の地図を軸にした構成に対するゼミの回答と公開側への反映</h4><p><b>推奨</b> 先生の回答を記録し、卒論・公開側での扱いを確認する。 <b>既定</b> 内部作業を進め、公開側への反映はゼミの回答と窓口の依頼を待つ。</p></li><li id="decision-D-REAL-SUCCESS-LINE"><h4>CRASLABで図面を記述的に確かめる範囲</h4><p><b>推奨</b> 条件の探し方を先に封印した後、既存の基準とIFCの参照精度を踏まえた案を筆者へ確認する。 <b>既定</b> 筆者確認まで条件固定と評価を保留する。</p></li></ul></details><details class="dashboard-decisions"><summary id="dashboard-decisions-resolved">決定事項</summary><ul><li id="decided-D-RESEARCH-DIRECTION"><h4>研究の方向</h4><p>11用途を見渡し、共通の土台に用途ごとに必要な点を足す方針を採用。</p></li><li id="decided-D-REG-SETTING"><h4>位置合わせの方法</h4><p>間引き前の点群が使える場面に限り、試行した位置合わせ手順を採用。観測から決めた重なる範囲で面に合わせ、並進5 mm・回転0.05°・参照四隅の最大変位10 mmを維持する。</p></li></ul></details>
 </section>
 <!-- GOAL ROADMAP SUMMARY END -->
+  <p><a href="#research-roadmap">10月の旧チェックリスト</a></p>
+</details>
       <details class="dashboard-decisions"><summary>旧計画（方向A）の判断記録（2026-11-30以前）</summary><ul><li id="decision-D-MESH"><h4>メッシュの扱い</h4><p>無削減でも基準未達のため、評価不能として限界に記載。</p></li><li id="decision-D-A-DESIGN"><h4>方向Aの設計範囲・縮小条件</h4><p>2026-11-30の新方針以降、開発経緯として保持。</p></li><li id="decision-D-P3-FREEZE"><h4>方向Aの条件固定</h4><p>2026-11-30の新方針以降、開発経緯として保持。</p></li><li id="decision-D-RETENTION"><h4>方向Aの土台保持率と追加点数</h4><p>開発試行の30%・50%の結果を用途の地図へ引き継ぎ、開発経緯として保持。</p></li></ul></details>
 <details class="dashboard-roadmap-items" id="goal-roadmap-items">
 <summary>フェーズ別チェックリスト</summary>
@@ -1984,8 +1994,10 @@
 <!-- RESEARCH ROADMAP END -->
 </details>
 <section class="v-wrap v-section dashboard-glossary" id="research-glossary" aria-labelledby="research-glossary-title">
-  <h2 id="research-glossary-title">用語集</h2>
+  <details class="supporting-details">
+  <summary id="research-glossary-title">用語集</summary>
   <dl><div class="glossary-item"><dt id="glossary-u95">U95（拡張不確かさ）</dt><dd>測定値の不確かさを、約95%の包含確率に対応する範囲で示す指標。本研究の人工データ実験では未評価。</dd></div><div class="glossary-item"><dt>予備実験の基準</dt><dd>比較実験で暫定的に使った通過基準。実務での最終合否基準ではない。</dd></div><div class="glossary-item"><dt>共通の土台（ベース点群）</dt><dd>複数用途で共有して配る1つの軽量点群（例：元の30%を均一間引きで残したもの）。必要に応じて用途ごとの追加点（2%以内）を足す。</dd></div><div class="glossary-item"><dt>事前封印（事前登録）</dt><dd>実験の結果を見る前に、データの分け方・評価指標・成否の線・コードの指紋（SHA-256）を固定すること。後出しの条件変更を防ぐ。</dd></div><div class="glossary-item"><dt>独立照合</dt><dd>実験を実行した担当とは別のAIや別の計算手順で、保存データから数値を再計算して一致を確かめること。</dd></div><div class="glossary-item"><dt>平均IoU</dt><dd>部材分類の精度指標。正解と予測の重なり（積集合）を合わせた範囲（和集合）で割った値をクラス平均したもの。</dd></div><div class="glossary-item"><dt>局所平面残差</dt><dd>近傍の点に平面を当てはめたときの各点のずれ。実測レーザースキャンの表面粗さやノイズの大きさの目安になる。</dd></div><div class="glossary-item"><dt>遮蔽（陰による欠け）</dt><dd>スキャナから見て手前の柱や壁に隠れ、奥の面の点が計測できずに空白の帯が生じる現象。</dd></div><div class="glossary-item"><dt>SHA-256</dt><dd>ファイル内容から計算する固定長の値（指紋）。1文字でも変わると値が変化するため、改変がないことの確認に使う。</dd></div></dl>
+  </details>
 </section>
     <div class="chapter-scope" id="appendix-scope">
       <h3 id="appendix-scope-title">この結果の範囲</h3>
@@ -2004,7 +2016,9 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>卒業研究「点群データ活用における、生成AIの介入余地について」（仮題）研究管理マスタ（2026-11-30更新）。</p>
-      <p>実データの出典：Pellis et al. (2025) <em>Images&amp;PointClouds Cultural Heritage Dataset</em> v1.0.0（CC BY 4.0, Zenodo 14626611）、Pomerleau et al. <em>Challenging data sets for point cloud registration algorithms — Apartment</em>（ETH Zurich配布版3、2025年）（CC BY 4.0, doi:10.3929/ethz-b-000721626）。</p>
+      <details><summary>実データの出典</summary>
+        <p>Pellis et al. (2025) <em>Images&amp;PointClouds Cultural Heritage Dataset</em> v1.0.0（CC BY 4.0, Zenodo 14626611）、Pomerleau et al. <em>Challenging data sets for point cloud registration algorithms — Apartment</em>（ETH Zurich配布版3、2025年）（CC BY 4.0, doi:10.3929/ethz-b-000721626）。</p>
+      </details>
     </div>
   </footer>
 
@@ -2074,12 +2088,15 @@
       });
 
       // Open collapsed details when navigating directly to an anchor inside it
-      const openAncestors = () => {
+      const revealFragment = () => {
         if (!location.hash) return;
         let id;
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
         const target = document.getElementById(id);
         if (!target) return;
+        if (target.matches('.intervention-row[hidden]')) {
+          filterBtns.find(button => button.dataset.filter === 'all').click();
+        }
         let el = target;
         while (el) {
           if (el.tagName === 'DETAILS') el.open = true;
@@ -2090,11 +2107,11 @@
       document.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#"]');
         if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-          openAncestors();
+          revealFragment();
         }
       });
-      window.addEventListener('hashchange', openAncestors);
-      openAncestors();
+      window.addEventListener('hashchange', revealFragment);
+      revealFragment();
     })();
   </script>
 </body>

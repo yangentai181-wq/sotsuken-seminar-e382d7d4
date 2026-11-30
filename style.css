@@ -1378,7 +1378,8 @@ code {
 
 .dashboard-decisions,
 .dashboard-roadmap-items,
-.goal-roadmap-alternatives {
+.goal-roadmap-alternatives,
+.supporting-details {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1388,7 +1389,8 @@ code {
 
 .dashboard-decisions summary,
 .dashboard-roadmap-items > summary,
-.goal-roadmap-alternatives summary {
+.goal-roadmap-alternatives summary,
+.supporting-details > summary {
   cursor: pointer;
   font-weight: 800;
   color: var(--ink);
@@ -1787,26 +1789,41 @@ code {
 
 /* Mobile 390px: 1st screen fits cleanly inside 844px, 3-bar-in-1-row cards for matrix */
 @media (max-width: 640px) {
+  html {
+    scroll-padding-top: 112px;
+  }
+
   .wrap, .v-wrap {
     padding-left: 14px;
     padding-right: 14px;
   }
 
   .site-nav-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     min-height: 44px;
-    gap: 8px;
+    gap: 2px 8px;
   }
 
   .nav-brand {
     font-size: 0.84rem;
   }
 
+  .nav-links {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    overflow: visible;
+  }
+
   .nav-links a {
-    font-size: 0.78rem;
-    padding: 4px 7px;
+    font-size: 0.75rem;
+    padding: 4px 3px;
   }
 
   .theme-toggle {
+    grid-row: 1;
+    grid-column: 2;
     font-size: 0.75rem;
     padding: 4px 9px;
   }
