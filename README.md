@@ -1,4 +1,4 @@
-# 点群データの効果的なリダクション手法についての研究 — 研究管理マスタ
+# 点群データ活用における、生成AIの介入余地について（仮題）
 
 研究管理ページの公開版です。公開用に選んだHTML・比較図・根拠資料と、進捗同期用のクライアントだけを収録しています。
 
@@ -7,6 +7,10 @@
 Supabase公式クライアント 2.117.3（MIT）を同梱しています。ライセンスは research-master/vendor/SUPABASE-LICENSE と THIRD-PARTY-LICENSES.txt を参照してください。
 
 ## 図の出典と利用条件
+
+図1〜4は本研究の人工データを使った図です。図5は Pomerleau et al., Challenging data sets for point cloud registration algorithms（ETH Zurich配布版3、2025年）、https://doi.org/10.3929/ethz-b-000721626 のApartmentを抽出・間引き・描画したCC BY 4.0の図です。図6・7は Pellis et al. (2025), https://doi.org/10.5281/zenodo.14626611 の1_SC・3_SSの写真と点群を縮小して重ねたCC BY 4.0の図です。
+
+過去資料のWebPは既存公開PNGを縮小・再圧縮したものです。各図の出典とライセンスは同名のPNGから引き継ぎます。
 
 比較図の元データ：ArCH dataset, Matrone et al. (2020), https://archdataset.polito.it/ 、https://doi.org/10.5194/isprs-archives-XLIII-B2-2020-1419-2020 。
 
