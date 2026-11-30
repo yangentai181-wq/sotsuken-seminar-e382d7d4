@@ -2289,6 +2289,7 @@ code {
   .imap-card,
   .card,
   .hero-card,
+  .stage-diagram,
   .stage-step,
   .stat-card {
     break-inside: avoid;
@@ -2314,6 +2315,10 @@ code {
     min-width: 0;
     width: 100%;
     overflow-wrap: anywhere;
+  }
+
+  .data-table thead th {
+    white-space: normal;
   }
 
   .data-table tr {
