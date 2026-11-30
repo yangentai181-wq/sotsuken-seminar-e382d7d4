@@ -51,6 +51,7 @@
     <div class="chapter-scope" id="ch1-scope">
       <h3 id="ch1-scope-title">この結果の範囲</h3>
       <p>点群の取得後を中心に、建物の点群を扱う作業を対象にします。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -69,6 +70,7 @@
     <div class="chapter-scope" id="ch2-scope">
       <h3 id="ch2-scope-title">この結果の範囲</h3>
       <p>先行研究で使われた入力、比較条件、評価指標をそろえて、本研究で参照できる範囲を整理します。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -109,6 +111,7 @@
     <div class="chapter-scope" id="ch3-scope">
       <h3 id="ch3-scope-title">この結果の範囲</h3>
       <p>結果は開発段階の小規模な試行です。一部の試行では、過去の会話記憶を明示的に無効化していません。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -160,98 +163,130 @@
   <th scope="row">点を大きく減らしたときの選点規則</th>
   <td>不成立</td>
   <td>位置合わせ（土台0.2%＋追加0.1%、検証9対）：AIの反復 9/9、普通の均一7/9（差2、線は3）、一発8/9、人の規則2/9、土台＋同数一様1/9、機械的探索0〜1/9。部材分類：全方式で平均IoU 1〜4%（分類器が機能しない水準）</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>同点数の普通の均一、土台＋同数一様、人の既存規則、機械的探索4種（格子・ランダム・ベイズ・進化、各36）、AIの一発提案</dd>
-    <dt>データ</dt><dd>実データ・開発用（ETH Apartment 18対を見せる9・見せない9、Pellis 1_SC・3_SS）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>3 軽量化の設計</dd><dt>AIの役割</dt><dd>言語モデルが失敗記録を読んで追加の規則を書き、4世代改良（各36候補）</dd>
+    <dt>比較対象</dt><dd>同点数の普通の均一、土台＋同数一様、人の既存規則、機械的探索4種（格子・ランダム・ベイズ・進化、各36）、AIの一発提案</dd><dt>データ</dt><dd>実データ・開発用（ETH Apartment 18対を見せる9・見せない9、Pellis 1_SC・3_SS）</dd>
+    <dt>照合</dt><dd>別の手順でも照合</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="fail">
   <th scope="row">図面で途切れた壁線を救う</th>
   <td>不成立</td>
   <td>全方式が検証2親で2/2通過。回復の余地（両対照が落ちる親）が0件</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>普通の均一、機械的探索、既存の規則</dd>
-    <dt>データ</dt><dd>人工（ノイズあり、検証2親）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>3</dd><dt>AIの役割</dt><dd>言語モデルの反復で図面用の追加規則</dd>
+    <dt>比較対象</dt><dd>普通の均一、機械的探索、既存の規則</dd><dt>データ</dt><dd>人工（ノイズあり、検証2親）</dd>
+    <dt>照合</dt><dd>実行担当</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="todo">
   <th scope="row">人工の欠け方を直して実測の方式差を予測</th>
   <td>未着手</td>
   <td>—</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>手作りの設定、ランダム探索</dd>
-    <dt>データ</dt><dd>実データ・開発用（予定）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>2 データの準備</dd><dt>AIの役割</dt><dd>仮想データの欠け方をAIが提案</dd>
+    <dt>比較対象</dt><dd>手作りの設定、ランダム探索</dd><dt>データ</dt><dd>実データ・開発用（予定）</dd>
+    <dt>照合</dt><dd>—</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="fail">
   <th scope="row">図面が壊れる最小の条件を見つける</th>
   <td>不成立</td>
   <td>成立した種類はAI・格子・ランダムとも0。無削減でも連続の欠けで壁が欠落し、間引き後に限った失敗にならなかった</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>格子探索、ランダム（同じ回数）</dd>
-    <dt>データ</dt><dd>仮想・抽出v2</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>4 評価と診断</dd><dt>AIの役割</dt><dd>AIが1つの変更を提案して失敗を再現</dd>
+    <dt>比較対象</dt><dd>格子探索、ランダム（同じ回数）</dd><dt>データ</dt><dd>仮想・抽出v2</dd>
+    <dt>照合</dt><dd>実行担当</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="fail">
   <th scope="row">曖昧な用途や単位を聞き返す（受付）</th>
   <td>不成立</td>
   <td>正しく自動・誤り・確認：API 3・2・39、規則 4・5・35。研究者が書いた文では48/48だった</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>固定の規則（キーワード）</dd>
-    <dt>データ</dt><dd>公開資料の実際の要求文44件</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>1 要求の把握</dd><dt>AIの役割</dt><dd>判断系AI（OpenAI Decisions API）が確信度つきで用途を選び、自信がなければ確認</dd>
+    <dt>比較対象</dt><dd>固定の規則（キーワード）</dd><dt>データ</dt><dd>公開資料の実際の要求文44件</dd>
+    <dt>照合</dt><dd>別の手順でも照合</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="hold">
   <th scope="row">未知の区画で間引きを控える判断</th>
   <td>途中（判定保留）</td>
   <td>検証区画（3_SS）を8等分すると5/8区画が1,000点未満で、事前の要件により保留</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>固定保持率、断面点数での保留、開発で選んだ閾値表</dd>
-    <dt>データ</dt><dd>実データ・開発用（Pellis の固定区画）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>5 判断と報告</dd><dt>AIの役割</dt><dd>区画の要約から土台のみ・追加・無削減をAIの規則が選ぶ</dd>
+    <dt>比較対象</dt><dd>固定保持率、断面点数での保留、開発で選んだ閾値表</dd><dt>データ</dt><dd>実データ・開発用（Pellis の固定区画）</dd>
+    <dt>照合</dt><dd>確認担当</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="todo">
   <th scope="row">複数用途に追加点を配分する</th>
   <td>未着手</td>
   <td>—</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>組合せ探索</dd>
-    <dt>データ</dt><dd>—</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>3</dd><dt>AIの役割</dt><dd>用途の優先順位から配分方針をAIが設計</dd>
+    <dt>比較対象</dt><dd>組合せ探索</dd><dt>データ</dt><dd>—</dd>
+    <dt>照合</dt><dd>—</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="fail">
   <th scope="row">失敗を分ける次の検査を選ぶ</th>
   <td>不成立</td>
   <td>初手で原因を区別できた数：AI 4/6、固定順2/6、ランダム2/6。ただしAIが証拠を越えた断定を1件しており、断定0件の条件を満たさない</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>決まった確認リストの順番、ランダム</dd>
-    <dt>データ</dt><dd>過去の記録6例</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>4</dd><dt>AIの役割</dt><dd>過去の失敗の症状から、原因を区別する検査をAIが選ぶ</dd>
+    <dt>比較対象</dt><dd>決まった確認リストの順番、ランダム</dd><dt>データ</dt><dd>過去の記録6例</dd>
+    <dt>照合</dt><dd>実行担当（確認担当が設定の隔離を確認）</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="todo">
   <th scope="row">実際の欠けの模様を学習して転写</th>
   <td>未着手</td>
   <td>—</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>—</dd>
-    <dt>データ</dt><dd>—</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>2</dd><dt>AIの役割</dt><dd>生成モデルで欠けの模様を学習</dd>
+    <dt>比較対象</dt><dd>—</dd><dt>データ</dt><dd>—</dd>
+    <dt>照合</dt><dd>—</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="hold">
   <th scope="row">未検査の配置を仕様から作る</th>
   <td>途中</td>
   <td>固定表と機械的対照の予備試験まで。人が独立に作る8候補の表を受け取っていない</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>人が作ったパラメータ表（独立）</dd>
-    <dt>データ</dt><dd>仮想</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>2</dd><dt>AIの役割</dt><dd>言語モデルが部屋の仕様を書き、シミュレータで生成</dd>
+    <dt>比較対象</dt><dd>人が作ったパラメータ表（独立）</dd><dt>データ</dt><dd>仮想</dd>
+    <dt>照合</dt><dd>実行担当</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="fail">
   <th scope="row">評価器を別手順で監査する</th>
   <td>不成立</td>
   <td>AI 7/8、対照3つの和集合7/8、誤警報はどれも0</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>既存の固定テスト、ランダム入力、不変条件の表</dd>
-    <dt>データ</dt><dd>人工（誤りを仕込んだ評価器8種）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>4</dd><dt>AIの役割</dt><dd>仕様だけからAIが検査と反証例を作る</dd>
+    <dt>比較対象</dt><dd>既存の固定テスト、ランダム入力、不変条件の表</dd><dt>データ</dt><dd>人工（誤りを仕込んだ評価器8種）</dd>
+    <dt>照合</dt><dd>確認担当（封印と照合値）</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="pass">
   <th scope="row">論文の主張と根拠の照合</th>
   <td>成立</td>
   <td>AI：検出10・見逃し0・誤検出1。キーワード2・8・5、合わせた規則4・6・6</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd>
-    <dt>データ</dt><dd>自作の卒論草稿20文（誤り10を仕込み）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>5 判断と報告</dd><dt>AIの役割</dt><dd>AIが主張ごとの根拠と言える範囲を挙げる</dd>
+    <dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd><dt>データ</dt><dd>自作の卒論草稿20文（誤り10を仕込み）</dd>
+    <dt>照合</dt><dd>別の手順でも照合（確認担当の数え直し＋Geminiの独立照合、判定の相違0件）</dd></dl></details></td>
 </tr><tr id="evidence-cross-model-retest" class="intervention-row" data-outcome="pass" data-retest="true">
   <th scope="row">論文の根拠点検を別系統のAIで再検証</th>
   <td>成立</td>
   <td>AI：検出10・見逃し0・誤検出0。キーワード2・8・1、数値ID 2・8・0、合わせた規則3・7・1</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd>
-    <dt>データ</dt><dd>自作の卒論草稿・結果文書20文（誤り10を仕込み、Kと重複なし）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>5 判断と報告</dd><dt>AIの役割</dt><dd>AIが主張ごとの根拠と言える範囲を挙げる。作問と検出には別系統のAIを使用</dd>
+    <dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd><dt>データ</dt><dd>自作の卒論草稿・結果文書20文（誤り10を仕込み、Kと重複なし）</dd>
+    <dt>照合</dt><dd>別の手順でも照合（確認担当の採点＋Geminiの独立照合、相違0件。隔離のイベント検査0件）</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="existing">
   <th scope="row">規則づくり：実データ</th>
   <td>差が出ない</td>
   <td>位置合わせ・部材分類とも点を大きく減らしても困らず、AIの規則の余地なし</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>—</dd>
-    <dt>データ</dt><dd>実データ・開発用（ETH・Pellis、封印した条件探し）</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>3</dd><dt>AIの役割</dt><dd>—</dd>
+    <dt>比較対象</dt><dd>—</dd><dt>データ</dt><dd>実データ・開発用（ETH・Pellis、封印した条件探し）</dd>
+    <dt>照合</dt><dd>確認担当</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="existing">
   <th scope="row">規則づくり：人工の図面</th>
   <td>参考（作成記録なし）</td>
   <td>土台30%で4・2・3／4 対 0／4</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>普通の均一、土台＋同数一様</dd>
-    <dt>データ</dt><dd>人工</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>3</dd><dt>AIの役割</dt><dd>AI支援で作った規則</dd>
+    <dt>比較対象</dt><dd>普通の均一、土台＋同数一様</dd><dt>データ</dt><dd>人工</dd>
+    <dt>照合</dt><dd>別の手順でも照合</dd></dl></details></td>
 </tr><tr class="intervention-row" data-outcome="existing">
   <th scope="row">研究の進め方</th>
   <td>記録（成否の線なし）</td>
   <td>約28時間、62作業群、事前固定28件、API253回（推定3.2〜4.1ドル）、人の推定96〜194人時</td>
-  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>人の推定（対照の実測なし）</dd>
-    <dt>データ</dt><dd>記録</dd></dl></details></td>
+  <td><details><summary>比較条件</summary><dl>
+    <dt>工程</dt><dd>6</dd><dt>AIの役割</dt><dd>複数のAIで計画、実行、調査、照合</dd>
+    <dt>比較対象</dt><dd>人の推定（対照の実測なし）</dd><dt>データ</dt><dd>記録</dd>
+    <dt>照合</dt><dd>実行担当（確認担当が照合）</dd></dl></details></td>
 </tr></tbody>
   </table>
 </div>
@@ -259,6 +294,7 @@
     <div class="chapter-scope" id="ch4-scope">
       <h3 id="ch4-scope-title">この結果の範囲</h3>
       <p>誤りを仕込んだ文章に根拠資料を渡して点検しました。初回は誤りの作成と検出に同系統のAIを使いました。結果は執筆補助の範囲に限ります。</p>
+      <details><summary>各試行の範囲</summary><ul><li><strong>点を大きく減らしたときの選点規則</strong>　検証は9対だけ。普通の均一（土台を持たない）との差が線に届かない。部材分類は比較の意味がない</li><li><strong>図面で途切れた壁線を救う</strong>　検証が2親だけで、差の出る条件にならなかった</li><li><strong>人工の欠け方を直して実測の方式差を予測</strong>　ETH Apartmentの保留6対の利用履歴と参照精度を確認できなかった</li><li><strong>曖昧な用途や単位を聞き返す（受付）</strong>　正解は研究側が付けた。実際の要求の半分は研究の用途の外か目的不明</li><li><strong>未知の区画で間引きを控える判断</strong>　以前に固定した区画が小さく偏っていた（部材分類の1回目と同じ原因）</li><li><strong>複数用途に追加点を配分する</strong>　2用途を同じ入力で採点できる仕組みの準備が必要（実行可否の判断まで）</li><li><strong>実際の欠けの模様を学習して転写</strong>　機械学習を使わない方針</li><li><strong>未検査の配置を仕様から作る</strong>　人の独立の表が必要。予備試験では、全群で無削減から図面が通らなかった</li><li><strong>評価器を別手順で監査する</strong>　AIの呼出しで記憶が明示的に無効でなかった</li><li><strong>論文の主張と根拠の照合</strong>　誤りを作ったのと見つけたのが同じ系統のモデル。記憶が明示的に無効でなかった。執筆補助の範囲</li><li><strong>論文の根拠点検を別系統のAIで再検証</strong>　検出側には根拠の記録を渡している（主張と記録の食い違いを見つける作業）。執筆補助の範囲</li><li><strong>規則づくり：実データ</strong>　開発用の範囲</li><li><strong>規則づくり：人工の図面</strong>　規則の作成時の記録がなく、AIの寄与は推定できない</li><li><strong>研究の進め方</strong>　人だけの対照がない。短縮率は言えない</li></ul></details>
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -364,6 +400,7 @@
     <div class="chapter-scope" id="ch5-scope">
       <h3 id="ch5-scope-title">この結果の範囲</h3>
       <p>実測の位置合わせは初期姿勢が正解に近い場合に限ります。部材分類は2棟の各1区画で、分類器自体の平均IoUは10〜45%でした。保持率0.2%では各方式とも1〜4%でした。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -390,6 +427,7 @@
     <div class="chapter-scope" id="ch6-scope">
       <h3 id="ch6-scope-title">この結果の範囲</h3>
       <p>正解ラベルは研究側で付けました。和訳した英語の発注・測量などの要求文が多く、今回の44件から全用途への一般化はできません。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -445,6 +483,7 @@
     <div class="chapter-scope" id="ch7-scope">
       <h3 id="ch7-scope-title">この結果の範囲</h3>
       <p>人だけで同じ作業を行う対照実験は未実施です。人時とAPI費用は推定値で、作業時間の短縮率は算出していません。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -701,6 +740,7 @@
     <div class="chapter-scope" id="ch8-scope">
       <h3 id="ch8-scope-title">この結果の範囲</h3>
       <p>人工図面の追加点は4形状で試しました。規則作成時の記録がなく、AIの寄与は確認できません。実測の欠測やばらつきへの適用は未確認です。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -719,6 +759,7 @@
     <div class="chapter-scope" id="result-scope">
       <h3 id="result-scope-title">この結果の範囲</h3>
       <p>試行は主に開発用データに限ります。評価用のETH StairsとHauptgebäude、Pellisの2_OSA・4_CG・5_CB、CRASLAB、FLAIRでの本評価は未実施です。Pellisの旧図は当時の資料です。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -737,6 +778,7 @@
     <div class="chapter-scope" id="ch10-scope">
       <h3 id="ch10-scope-title">この結果の範囲</h3>
       <p>結論は現在の開発試行と照合の範囲で整理しています。評価用データでの確認は結果待ちです。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
@@ -1948,6 +1990,7 @@
     <div class="chapter-scope" id="appendix-scope">
       <h3 id="appendix-scope-title">この結果の範囲</h3>
       <p>過去の資料は作成時点の記録です。共有チェックの件数は卒論の完成率を表しません。</p>
+
     </div>
     <div class="chapter-pending">
       <h3>残る作業</h3>
