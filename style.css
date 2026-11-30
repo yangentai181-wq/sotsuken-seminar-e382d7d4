@@ -2032,6 +2032,209 @@ code {
   height: auto;
 }
 
+/* Thesis structure */
+.thesis-hero h1 span {
+  color: var(--muted);
+  font-size: 0.62em;
+  font-weight: 500;
+}
+
+.thesis-toc,
+.thesis-milestones ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.thesis-toc {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.thesis-toc a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.thesis-toc a:hover,
+.thesis-toc a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.thesis-toc a[data-progress="ready"] {
+  background: var(--pass-bg);
+  border-color: var(--pass-bd);
+}
+
+.thesis-toc a[data-progress="waiting"] {
+  background: var(--warn-bg);
+  border-color: var(--warn-bd);
+}
+
+.thesis-toc a small {
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+.thesis-milestones {
+  margin-top: 14px;
+}
+
+.thesis-milestones h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.thesis-milestones ul {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  font-size: 0.85rem;
+}
+
+.thesis-milestones li {
+  padding: 5px 8px;
+  border-left: 2px solid var(--accent-border);
+  background: var(--surface);
+}
+
+.thesis-milestones time {
+  display: block;
+  font-weight: 700;
+}
+
+.thesis-plan-note {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.thesis-chapter {
+  border-top: 1px solid var(--border);
+  padding: clamp(24px, 4vw, 46px) 0;
+}
+
+.thesis-chapter:nth-of-type(even) {
+  background: var(--surface);
+}
+
+.thesis-chapter h2,
+.thesis-chapter h3 {
+  margin-block: 0 0.45em;
+}
+
+.thesis-chapter .story-section {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-block: 18px;
+}
+
+.thesis-chapter .story-section > .wrap {
+  max-width: none;
+  width: auto;
+}
+
+.chapter-claim {
+  color: var(--ink-2);
+  margin: 0 0 0.6em;
+}
+
+.chapter-evidence {
+  display: inline-block;
+  margin: 0 0 0.8em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--neutral-fg);
+  background: var(--neutral-bg);
+}
+
+.chapter-evidence[data-evidence="ready"] {
+  color: var(--pass-fg);
+  background: var(--pass-bg);
+}
+
+.chapter-evidence[data-evidence="waiting"] {
+  color: var(--warn-fg);
+  background: var(--warn-bg);
+}
+
+.chapter-scope,
+.chapter-pending,
+.chapter-sources {
+  margin-top: 1em;
+}
+
+.chapter-scope {
+  padding: 9px 12px;
+  background: var(--surface-2);
+  border-radius: 7px;
+}
+
+.chapter-scope h3,
+.chapter-pending h3 {
+  font-size: 1rem;
+}
+
+.chapter-scope p,
+.chapter-pending p,
+.chapter-pending ul {
+  margin: 0;
+}
+
+.chapter-pending time {
+  font-weight: 700;
+}
+
+.chapter-sources > summary,
+.intervention-table summary {
+  cursor: pointer;
+}
+
+.figure-pending {
+  color: var(--muted);
+}
+
+.intervention-table {
+  min-width: 620px;
+}
+
+.intervention-table td:nth-of-type(1) {
+  white-space: nowrap;
+}
+
+.intervention-table dd {
+  margin: 0 0 0.5em;
+}
+
+@media (max-width: 600px) {
+  .thesis-toc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .thesis-toc a {
+    padding: 5px 6px;
+    font-size: 0.75rem;
+  }
+
+  .thesis-milestones ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 0.78rem;
+  }
+}
+
 /* Print stylesheet */
 @media print {
   :root,
@@ -2072,6 +2275,10 @@ code {
 
   .imap-card[hidden] {
     display: flex !important;
+  }
+
+  .intervention-row[hidden] {
+    display: table-row !important;
   }
 
   .table-scroll,

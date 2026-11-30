@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>点群データ活用における、生成AIの介入余地について｜卒業研究 進捗ページ</title>
-  <link id="dashboard-style" rel="stylesheet" href="style.css?v=20261130-print">
+  <link id="dashboard-style" rel="stylesheet" href="style.css?v=20261130-thesis">
 </head>
 <body>
   <div id="progress" aria-hidden="true"></div>
@@ -14,30 +14,120 @@
     <div class="wrap site-nav-inner">
       <a class="nav-brand" href="#top-hero">卒研 進捗マスタ</a>
       <div class="nav-links">
-        <a href="#story-two-maps">2つの地図</a>
-        <a href="#story-stage-figures">軽量化と図</a>
-        <a href="#story-noise-pitfall">落とし穴</a>
-        <a href="#story-real-data">実データ</a>
-        <a href="#story-intervention-map">介入余地</a>
-        <a href="#story-ai-team">AIチーム</a>
+        <a href="#thesis-toc">目次</a>
+        <a href="#ch4">介入余地の地図</a>
+        <a href="#ch8">用途の地図</a>
+        <a href="#appendix">付録</a>
         <a href="#goal-roadmap">ロードマップ</a>
         <a href="#research-log">研究ログ</a>
-        <a href="#past-materials">過去資料・旧チェック</a>
       </div>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="ライト表示とダーク表示を切り替え">外観切替</button>
     </div>
   </nav>
 
 
-<header class="hero" id="top-hero">
+<header class="hero thesis-hero" id="top-hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">卒業研究 進捗ページ · 2026年11月30日 更新</p>
+    <h1>点群データ活用における、生成AIの介入余地について<span>（仮題）</span></h1>
+    <p class="hero-sub">建物の点群を扱う工程で、生成AIが役立つ条件を、事前に決めた比較と評価基準で調べます。</p>
+    <nav id="thesis-toc" aria-label="卒論の目次と進捗">
+  <ol class="thesis-toc"><li><a href="#ch1" data-progress="draft"><span>1章　序論</span><small>書き途中</small></a></li><li><a href="#ch2" data-progress="draft"><span>2章　関連研究</span><small>書き途中</small></a></li><li><a href="#ch3" data-progress="ready"><span>3章　方法</span><small>書ける</small></a></li><li><a href="#ch4" data-progress="ready"><span>4章　結果① 介入余地の地図</span><small>書ける</small></a></li><li><a href="#ch5" data-progress="waiting"><span>5章　結果② 規則づくり</span><small>結果待ち</small></a></li><li><a href="#ch6" data-progress="ready"><span>6章　結果③ 要求の把握</span><small>書ける</small></a></li><li><a href="#ch7" data-progress="ready"><span>7章　結果④ 研究の進め方</span><small>書ける</small></a></li><li><a href="#ch8" data-progress="waiting"><span>8章　結果⑤ 用途の地図</span><small>結果待ち</small></a></li><li><a href="#ch9" data-progress="draft"><span>9章　考察</span><small>書き途中</small></a></li><li><a href="#ch10" data-progress="draft"><span>10章　結論と今後</span><small>書き途中</small></a></li><li><a href="#appendix" data-progress="ready"><span>付録</span><small>書ける</small></a></li></ol>
+</nav>
+<div class="thesis-milestones">
+  <h2 id="hero-deadlines-title">締切と節目</h2>
+  <ul><li><time datetime="2026-11-30">11月30日</time><span>ゼミ相談</span></li><li><time datetime="2026-12-07">12月7日</time><span>仮梗概の提出</span></li><li><time datetime="2026-12-09">12月9日</time><span>評価条件を固定する目安</span></li><li><time datetime="2027-01-18">2027年1月18日</time><span>卒論提出</span></li></ul>
+</div>
+<p class="thesis-plan-note">章立ては案です。ゼミでの相談を踏まえて見直します。</p>
+  </div>
+</header>
+<main>
+<section class="thesis-chapter" id="ch1" aria-labelledby="ch1-title">
+  <div class="wrap">
+    <h2 id="ch1-title">1章　序論</h2>
+    <p class="chapter-claim">建物の点群を使う流れのどこに生成AIが入り、何が変わるかを調べます。</p>
+    <p class="chapter-evidence" data-evidence="draft">未着手</p>
+    <p class="figure-pending">図：未作成</p>
+    <div class="chapter-scope" id="ch1-scope">
+      <h3 id="ch1-scope-title">この結果の範囲</h3>
+      <p>点群の取得後を中心に、建物の点群を扱う作業を対象にします。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>研究の問いと背景をまとめ、ゼミで章立てを相談します。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-question">点群活用の6工程</a></li><li><a href="#ch3">方法</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch2" aria-labelledby="ch2-title">
+  <div class="wrap">
+    <h2 id="ch2-title">2章　関連研究</h2>
+    <p class="chapter-claim">点群の間引き、言語モデルによる規則の探索、判断系AI、研究の自動化に関する先行研究を整理します。</p>
+    <p class="chapter-evidence" data-evidence="draft">未着手</p>
+    <p class="figure-pending">図：未作成</p>
+    <div class="chapter-scope" id="ch2-scope">
+      <h3 id="ch2-scope-title">この結果の範囲</h3>
+      <p>先行研究で使われた入力、比較条件、評価指標をそろえて、本研究で参照できる範囲を整理します。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>先行研究の比較表を作り、本文に引用する箇所を確認します。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="https://docs.google.com/spreadsheets/d/1LwDvM2xyXUYeaDjIChaddwMYdInrK-cGqJq40TbzEYA/edit">研究文献台帳</a></li><li><a href="#criteria-proposal">既存の評価基準と根拠</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch3" aria-labelledby="ch3-title">
+  <div class="wrap">
+    <h2 id="ch3-title">3章　方法</h2>
+    <p class="chapter-claim">生成AIを使う作業を6つの工程に分けます。比較対象と判定基準を実験前に決め、別の担当が保存結果を照合します。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <section aria-labelledby="question-title" class="story-section" id="story-question">
 <div class="wrap">
-<p class="hero-eyebrow">卒業研究 進捗ページ · 2026年11月30日 更新</p>
-<h1>点群データ活用における、生成AIの介入余地について<span style="font-weight:500;font-size:0.62em;color:var(--muted);">（仮題）</span></h1>
-<p class="hero-sub">建物の点群を扱う工程で、生成AIが役立つ条件を調べています。用途ごとに点群の軽量化を試します。</p>
-<div class="hero-grid">
-<div aria-labelledby="hero-meter-title" class="hero-card">
+<h3 id="question-title">点群活用の6工程</h3>
+<ol aria-label="点群活用の6工程" class="stage-flow">
+<li class="stage-step"><span class="stage-num">工程 1</span><strong>要求の把握</strong><p>曖昧な依頼文から用途や単位を読み取り、迷えば聞き返す</p></li>
+<li class="stage-step"><span class="stage-num">工程 2</span><strong>データの準備</strong><p>仮想スキャンの作成、実測データの欠けや配置の再現</p></li>
+<li class="stage-step"><span class="stage-num">工程 3</span><strong>軽量化の設計</strong><p>用途ごとに必要な点を残す選点規則の設計と改良</p></li>
+<li class="stage-step"><span class="stage-num">工程 4</span><strong>評価と診断</strong><p>失敗原因の切り分け、壊れる条件の探索、評価器の監査</p></li>
+<li class="stage-step"><span class="stage-num">工程 5</span><strong>判断と報告</strong><p>間引き可否の判断、論文の主張と根拠の対応点検</p></li>
+<li class="stage-step"><span class="stage-num">工程 6</span><strong>研究の進め方</strong><p>事前封印と独立照合を守ったAIチームでの検証運用</p></li>
+</ol>
+</div>
+</section>
+<figure class="fig-card">
+<div class="fig-frame">
+<img alt="窓とドアの人工点群（固定側・移動側の各5,000点）を立体表示した図" decoding="async" loading="lazy" src="assets/fig-synthetic-3d.webp"/>
+</div>
+<figcaption>
+<p class="fig-title">図3-1　開口寸法と位置合わせの人工点群</p>
+<p class="fig-desc">寸法と位置の変化が既知の点群です。</p>
+<p class="fig-meta">本研究の人工データ</p>
+</figcaption>
+</figure>
+    <div class="chapter-scope" id="ch3-scope">
+      <h3 id="ch3-scope-title">この結果の範囲</h3>
+      <p>結果は開発段階の小規模な試行です。一部の試行では、過去の会話記憶を明示的に無効化していません。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>評価用データの条件と、各比較の事前設定を本文に記載します。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-question">6工程と人工点群</a></li><li><a href="#research-log">試行の記録</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch4" aria-labelledby="ch4-title">
+  <div class="wrap">
+    <h2 id="ch4-title">4章　結果① 介入余地の地図</h2>
+    <p class="chapter-claim">試した介入点のうち、事前の基準を満たしたのは論文の主張と根拠の照合でした。誤りを作るAIと検出するAIを別系統に替えても、基準を満たしました。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <section id="story-intervention-map" aria-labelledby="imap-title">
+  <h3 id="imap-title">介入余地の地図</h3>
+  <div aria-labelledby="hero-meter-title" class="hero-card">
 <div class="hero-card-head">
-<h2 class="hero-card-title" id="hero-meter-title">生成AIの検証結果（新規12件）</h2>
+<h3 class="hero-card-title" id="hero-meter-title">生成AIの検証結果（新規12件）</h3>
 <span class="hero-card-meta">開発段階</span>
 </div>
 <div aria-label="新規検証12件の内訳：成立1件、不成立6件、途中・保留2件、未着手3件" class="meter-bar" role="img">
@@ -52,57 +142,326 @@
 <div class="meter-tile tile-hold"><strong>2</strong><span>途中・保留</span></div>
 <div class="meter-tile tile-todo"><strong>3</strong><span>未着手</span></div>
 </div>
-<p class="meter-footnote">成立したのは論文の根拠点検です。既存の検証は別に3件あります。</p>
+<p class="meter-footnote">成立したのは論文の根拠点検です。一覧には既存の検証3件と、別系統のAIを使った再検証も掲載しています。</p>
 </div>
-<div aria-labelledby="hero-deadlines-title" class="hero-card">
-<div class="hero-card-head">
-<h2 class="hero-card-title" id="hero-deadlines-title">次の締切と節目</h2>
-<span class="hero-card-meta">2026-11-30 基準</span>
+  <div aria-label="判定で絞り込む" class="filter-bar" role="group">
+<button aria-pressed="true" class="filter-btn" data-filter="all" type="button">すべて</button>
+<button aria-pressed="false" class="filter-btn" data-filter="pass" type="button">成立</button>
+<button aria-pressed="false" class="filter-btn" data-filter="fail" type="button">不成立</button>
+<button aria-pressed="false" class="filter-btn" data-filter="hold" type="button">途中・保留</button>
+<button aria-pressed="false" class="filter-btn" data-filter="todo" type="button">未着手</button>
+<button aria-pressed="false" class="filter-btn" data-filter="existing" type="button">既存記録</button>
 </div>
-<ul class="deadline-list">
-<li class="deadline-item is-today">
-<div class="deadline-top"><span class="deadline-date">11/30</span><span class="deadline-tag">本日</span></div>
-<span class="deadline-label">ゼミ相談（方針・仮梗概範囲）</span>
-</li>
-<li class="deadline-item">
-<div class="deadline-top"><span class="deadline-date">12/7</span><span class="deadline-tag">あと7日</span></div>
-<span class="deadline-label">仮梗概の提出</span>
-</li>
-<li class="deadline-item">
-<div class="deadline-top"><span class="deadline-date">12/9</span><span class="deadline-tag">目安・あと9日</span></div>
-<span class="deadline-label">評価条件の固定・判断</span>
-</li>
-<li class="deadline-item">
-<div class="deadline-top"><span class="deadline-date">2027/1/18</span><span class="deadline-tag">あと49日</span></div>
-<span class="deadline-label">卒業論文の提出</span>
-</li>
-</ul>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="介入余地の地図">
+  <table class="data-table intervention-table">
+    <thead><tr><th scope="col">調べたこと</th><th scope="col">結果</th>
+    <th scope="col">確認した数値</th><th scope="col">条件</th></tr></thead>
+    <tbody id="imap-grid"><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">点を大きく減らしたときの選点規則</th>
+  <td>不成立</td>
+  <td>位置合わせ（土台0.2%＋追加0.1%、検証9対）：AIの反復 9/9、普通の均一7/9（差2、線は3）、一発8/9、人の規則2/9、土台＋同数一様1/9、機械的探索0〜1/9。部材分類：全方式で平均IoU 1〜4%（分類器が機能しない水準）</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>同点数の普通の均一、土台＋同数一様、人の既存規則、機械的探索4種（格子・ランダム・ベイズ・進化、各36）、AIの一発提案</dd>
+    <dt>データ</dt><dd>実データ・開発用（ETH Apartment 18対を見せる9・見せない9、Pellis 1_SC・3_SS）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">図面で途切れた壁線を救う</th>
+  <td>不成立</td>
+  <td>全方式が検証2親で2/2通過。回復の余地（両対照が落ちる親）が0件</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>普通の均一、機械的探索、既存の規則</dd>
+    <dt>データ</dt><dd>人工（ノイズあり、検証2親）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="todo">
+  <th scope="row">人工の欠け方を直して実測の方式差を予測</th>
+  <td>未着手</td>
+  <td>—</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>手作りの設定、ランダム探索</dd>
+    <dt>データ</dt><dd>実データ・開発用（予定）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">図面が壊れる最小の条件を見つける</th>
+  <td>不成立</td>
+  <td>成立した種類はAI・格子・ランダムとも0。無削減でも連続の欠けで壁が欠落し、間引き後に限った失敗にならなかった</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>格子探索、ランダム（同じ回数）</dd>
+    <dt>データ</dt><dd>仮想・抽出v2</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">曖昧な用途や単位を聞き返す（受付）</th>
+  <td>不成立</td>
+  <td>正しく自動・誤り・確認：API 3・2・39、規則 4・5・35。研究者が書いた文では48/48だった</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>固定の規則（キーワード）</dd>
+    <dt>データ</dt><dd>公開資料の実際の要求文44件</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="hold">
+  <th scope="row">未知の区画で間引きを控える判断</th>
+  <td>途中（判定保留）</td>
+  <td>検証区画（3_SS）を8等分すると5/8区画が1,000点未満で、事前の要件により保留</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>固定保持率、断面点数での保留、開発で選んだ閾値表</dd>
+    <dt>データ</dt><dd>実データ・開発用（Pellis の固定区画）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="todo">
+  <th scope="row">複数用途に追加点を配分する</th>
+  <td>未着手</td>
+  <td>—</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>組合せ探索</dd>
+    <dt>データ</dt><dd>—</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">失敗を分ける次の検査を選ぶ</th>
+  <td>不成立</td>
+  <td>初手で原因を区別できた数：AI 4/6、固定順2/6、ランダム2/6。ただしAIが証拠を越えた断定を1件しており、断定0件の条件を満たさない</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>決まった確認リストの順番、ランダム</dd>
+    <dt>データ</dt><dd>過去の記録6例</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="todo">
+  <th scope="row">実際の欠けの模様を学習して転写</th>
+  <td>未着手</td>
+  <td>—</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>—</dd>
+    <dt>データ</dt><dd>—</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="hold">
+  <th scope="row">未検査の配置を仕様から作る</th>
+  <td>途中</td>
+  <td>固定表と機械的対照の予備試験まで。人が独立に作る8候補の表を受け取っていない</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>人が作ったパラメータ表（独立）</dd>
+    <dt>データ</dt><dd>仮想</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="fail">
+  <th scope="row">評価器を別手順で監査する</th>
+  <td>不成立</td>
+  <td>AI 7/8、対照3つの和集合7/8、誤警報はどれも0</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>既存の固定テスト、ランダム入力、不変条件の表</dd>
+    <dt>データ</dt><dd>人工（誤りを仕込んだ評価器8種）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="pass">
+  <th scope="row">論文の主張と根拠の照合</th>
+  <td>成立</td>
+  <td>AI：検出10・見逃し0・誤検出1。キーワード2・8・5、合わせた規則4・6・6</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd>
+    <dt>データ</dt><dd>自作の卒論草稿20文（誤り10を仕込み）</dd></dl></details></td>
+</tr><tr id="evidence-cross-model-retest" class="intervention-row" data-outcome="pass" data-retest="true">
+  <th scope="row">論文の根拠点検を別系統のAIで再検証</th>
+  <td>成立</td>
+  <td>AI：検出10・見逃し0・誤検出0。キーワード2・8・1、数値ID 2・8・0、合わせた規則3・7・1</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>キーワード規則、数値・IDの突合</dd>
+    <dt>データ</dt><dd>自作の卒論草稿・結果文書20文（誤り10を仕込み、Kと重複なし）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="existing">
+  <th scope="row">規則づくり：実データ</th>
+  <td>差が出ない</td>
+  <td>位置合わせ・部材分類とも点を大きく減らしても困らず、AIの規則の余地なし</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>—</dd>
+    <dt>データ</dt><dd>実データ・開発用（ETH・Pellis、封印した条件探し）</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="existing">
+  <th scope="row">規則づくり：人工の図面</th>
+  <td>参考（作成記録なし）</td>
+  <td>土台30%で4・2・3／4 対 0／4</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>普通の均一、土台＋同数一様</dd>
+    <dt>データ</dt><dd>人工</dd></dl></details></td>
+</tr><tr class="intervention-row" data-outcome="existing">
+  <th scope="row">研究の進め方</th>
+  <td>記録（成否の線なし）</td>
+  <td>約28時間、62作業群、事前固定28件、API253回（推定3.2〜4.1ドル）、人の推定96〜194人時</td>
+  <td><details><summary>比較条件</summary><dl><dt>比較対象</dt><dd>人の推定（対照の実測なし）</dd>
+    <dt>データ</dt><dd>記録</dd></dl></details></td>
+</tr></tbody>
+  </table>
 </div>
-</div>
-</div>
-</header>
-<main>
-<!-- 01: 題と問い -->
-<section aria-labelledby="question-title" class="story-section" id="story-question">
+</section>
+    <div class="chapter-scope" id="ch4-scope">
+      <h3 id="ch4-scope-title">この結果の範囲</h3>
+      <p>誤りを仕込んだ文章に根拠資料を渡して点検しました。初回は誤りの作成と検出に同系統のAIを使いました。結果は執筆補助の範囲に限ります。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>各候補の比較条件と、未着手または保留となった理由を結果章に整理します。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-intervention-map">介入余地の地図</a></li><li><a href="#evidence-cross-model-retest">別系統のAIを使った再検証</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch5" aria-labelledby="ch5-title">
+  <div class="wrap">
+    <h2 id="ch5-title">5章　結果② 規則づくり</h2>
+    <p class="chapter-claim">実測の開発用データでは、点を減らしても基準を満たす条件があり、AIが作った規則の効果は確認できませんでした。点をさらに減らした条件での評価は結果待ちです。</p>
+    <p class="chapter-evidence" data-evidence="waiting">評価用で未確認</p>
+    <section aria-labelledby="real-data-title" class="story-section" id="story-real-data">
 <div class="wrap">
-<h2 id="question-title">研究の問い</h2>
-<p class="section-lead">建物の点群を活用する工程のうち、どこで生成AIが役立つかを調べています。比較対象と判定基準は実験前に決めます。</p>
-<details><summary>点群活用の6工程</summary>
-<ol aria-label="点群活用の6工程" class="stage-flow">
-<li class="stage-step"><span class="stage-num">工程 1</span><strong>要求の把握</strong><p>曖昧な依頼文から用途や単位を読み取り、迷えば聞き返す</p></li>
-<li class="stage-step"><span class="stage-num">工程 2</span><strong>データの準備</strong><p>仮想スキャンの作成、実測データの欠けや配置の再現</p></li>
-<li class="stage-step"><span class="stage-num">工程 3</span><strong>軽量化の設計</strong><p>用途ごとに必要な点を残す選点規則の設計と改良</p></li>
-<li class="stage-step"><span class="stage-num">工程 4</span><strong>評価と診断</strong><p>失敗原因の切り分け、壊れる条件の探索、評価器の監査</p></li>
-<li class="stage-step"><span class="stage-num">工程 5</span><strong>判断と報告</strong><p>間引き可否の判断、論文の主張と根拠の対応点検</p></li>
-<li class="stage-step"><span class="stage-num">工程 6</span><strong>研究の進め方</strong><p>事前封印と独立照合を守ったAIチームでの検証運用</p></li>
-</ol>
+<h3 id="real-data-title">実測データでの位置合わせと部材分類</h3>
+<p class="section-lead">室内の連続スキャンで位置合わせを、文化財2棟の点群で部材分類を試しました。</p>
+<h3>位置合わせ</h3>
+<p>初期姿勢が正解に近い条件では、土台30%で無削減と同程度以上の通過数でした。</p>
+<div class="table-scroll">
+<table class="data-table">
+<caption>ETH Apartmentの室内スキャン18対（初期ずれ1°、20 mm）</caption>
+<thead><tr><th scope="col">点群</th><th scope="col">並進誤差5 mm以内</th><th scope="col">10 mm以内</th></tr></thead>
+<tbody>
+<tr><th scope="row">無削減</th><td>8/18</td><td>17/18</td></tr>
+<tr><th scope="row">土台30%</th><td>14/18</td><td>18/18</td></tr>
+</tbody>
+</table>
+</div>
+<details><summary>点を大きく減らした場合の比較</summary>
+<p>土台1%では、無削減で10 mm以内だった対のうち1対が新たに基準を外れました。</p>
+<table class="data-table">
+<caption>土台0.2%に0.1%を加えた試行（検証用9対）</caption>
+<tbody>
+<tr><th scope="row">AIによる反復改善</th><td>9/9</td></tr>
+<tr><th scope="row">同じ点数の均一間引き</th><td>7/9</td></tr>
+<tr><th scope="row">従来の人の規則</th><td>2/9</td></tr>
+<tr><th scope="row">土台への均一な追加</th><td>1/9</td></tr>
+<tr><th scope="row">機械的な探索</th><td>0〜1/9</td></tr>
+</tbody>
+</table>
+<p>均一間引きとの差は2対でした。事前に設定した3対の差には届きませんでした。</p>
+</details>
+<figure class="fig-card">
+<div class="fig-frame">
+<img alt="ETH Apartmentの実測室内点群スキャン3（372,331点）とスキャン4（370,939点）の重ね合わせ上面図、極端な間引き0.2%＋0.1%（点を大きく減らした試行）での各方式の合格対数棒グラフ（反復AI 9/9対普通の均一 7/9）、および100%・30%・1%・0.2%の間引き段階比較図" decoding="async" loading="lazy" src="assets/fig-eth-apartment.webp"/>
+</div>
+<figcaption>
+<p class="fig-title">図5-1　Apartmentの連続スキャンと間引き</p>
+<p class="fig-desc">保持率1%でも壁や扉の輪郭が見えます。</p>
+<div class="fig-meta">
+<span class="badge badge-info">実データ・開発用</span>
+<span>データ名：ETH Zurich Challenging Data Sets — Apartment（スキャン3・4）</span>
+<span>出典：Pomerleau et al., <a href="https://www.research-collection.ethz.ch/items/100a8c95-7d38-4e80-a3ce-0e211153a22b" rel="noopener" target="_blank">ETH Zurich配布版3（2025年）</a></span>
+<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（点群を抽出・間引き・描画）</span>
+</div>
+</figcaption>
+</figure>
+<h3>部材分類</h3>
+<p>Pellisの開発用2棟では、土台1%にしても平均IoUの低下は最大7.0ポイントでした。柱、アーチ、窓扉、装飾の低下はいずれも10ポイント未満でした。</p>
+<div class="fig-grid-2">
+<figure class="fig-card">
+<div class="fig-frame">
+<img alt="イタリア文化財建築1_SCの元写真と、点群の部材注釈（窓扉・階段・装飾）および誤差点を重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-1sc.webp"/>
+</div>
+<figcaption>
+<p class="fig-title">図5-2　Pellis 1_SCの元写真と点群注釈</p>
+<p class="fig-desc">アーチ回廊の写真に窓扉などの部材注釈を重ねています。</p>
+<div class="fig-meta">
+<span class="badge badge-info">実データ・開発用</span>
+<span>データ名：Pellis v1.0.0 — 1_SC</span>
+<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
+<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
+</div>
+</figcaption>
+</figure>
+<figure class="fig-card">
+<div class="fig-frame">
+<img alt="イタリア文化財建築3_SSのファサード元写真と、点群の窓扉・装飾ラベルを重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-3ss.webp"/>
+</div>
+<figcaption>
+<p class="fig-title">図5-3　Pellis 3_SSの元写真と点群注釈</p>
+<p class="fig-desc">部材分類に使った開発用建物です。</p>
+<div class="fig-meta">
+<span class="badge badge-info">実データ・開発用</span>
+<span>データ名：Pellis v1.0.0 — 3_SS</span>
+<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
+<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
+</div>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<article id="next-registration-test" class="card card-orange" style="margin-bottom:20px;">
+<h3>位置合わせの次の試験</h3>
+<p>通常の均一間引きで誤差が増え始める点数を調べます。同じ点数で、失敗記録をもとにAIが改良した点の選び方が、位置合わせの誤差を小さくできるかを比べる予定です。</p>
+<details><summary>予定する検証条件</summary>
+<p>ApartmentとPellis 1_SCをもとにした仮想スキャンで条件を探し、規則を固定します。承認後に評価用のETH Hauptgebäudeで1回検証します。取得できない場合はStairsの後半を使う案です。追加API費用は0円の予定です。</p>
+</details>
+</article>
+    <div class="chapter-scope" id="ch5-scope">
+      <h3 id="ch5-scope-title">この結果の範囲</h3>
+      <p>実測の位置合わせは初期姿勢が正解に近い場合に限ります。部材分類は2棟の各1区画で、分類器自体の平均IoUは10〜45%でした。保持率0.2%では各方式とも1〜4%でした。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>点をさらに減らした位置合わせ：評価用データでの確認は結果待ちです。実行には承認が必要です。</li></ul>
+      <p>目安 <time datetime="2026-12-20">12月20日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-real-data">実測の位置合わせと部材分類</a></li><li><a href="#next-registration-test">次の位置合わせ試験</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch6" aria-labelledby="ch6-title">
+  <div class="wrap">
+    <h2 id="ch6-title">6章　結果③ 要求の把握</h2>
+    <p class="chapter-claim">人が書いた実際の要求文で、判断系AIが固定の規則を上回るという事前の基準は満たしませんでした。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <div class="table-scroll" id="intake-results" tabindex="0" role="region" aria-label="要求文44件の比較">
+<table class="data-table">
+<caption>公開資料から集めた要求文44件の判定</caption>
+<thead><tr><th scope="col">方式</th><th scope="col">正しく自動判定</th><th scope="col">誤った自動判定</th><th scope="col">確認へ回した件数</th></tr></thead>
+<tbody><tr><th scope="row">判断系AI</th><td>3</td><td>2</td><td>39</td></tr>
+<tr><th scope="row">固定規則</th><td>4</td><td>5</td><td>35</td></tr></tbody>
+</table>
+</div>
+<p>研究者が書いた要求文の予備試験では48件すべてで正解しました。</p>
+    <div class="chapter-scope" id="ch6-scope">
+      <h3 id="ch6-scope-title">この結果の範囲</h3>
+      <p>正解ラベルは研究側で付けました。和訳した英語の発注・測量などの要求文が多く、今回の44件から全用途への一般化はできません。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>研究者が書いた文と公開資料から集めた要求文を分けて、判定基準を記述します。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#intake-results">実際の要求文の比較</a></li><li><a href="#story-intervention-map">介入余地の地図</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch7" aria-labelledby="ch7-title">
+  <div class="wrap">
+    <h2 id="ch7-title">7章　結果④ 研究の進め方</h2>
+    <p class="chapter-claim">AIのチームは約28時間で、事前に条件を固定した28件を含む検証を進めました。作業中の誤りも、結果の照合で見つけました。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <section aria-labelledby="ai-team-title" class="story-section" id="story-ai-team">
+<div class="wrap">
+<h3 id="ai-team-title">AIを使った研究作業の記録</h3>
+<p class="section-lead">図面抽出を見直し、実測データで位置合わせと部材分類の条件を探りました。</p>
+<div class="stat-grid">
+<div class="stat-card">
+<div class="stat-label">11月28日から29日まで</div>
+<div class="stat-value">約28時間</div>
+<div class="stat-sub">62作業群</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">事前に条件を固定</div>
+<div class="stat-value">28件</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">API呼び出し</div>
+<div class="stat-value">253回</div>
+<div class="stat-sub">推定約3.2〜4.1米ドル</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">卒研生1人での作業量の推定</div>
+<div class="stat-value">96〜194人時</div>
+<div class="stat-sub">主要26作業の積み上げ</div>
+</div>
+</div>
+<details>
+<summary>作業と照合の内訳</summary>
+<table class="data-table">
+<tbody>
+<tr><th scope="row">割当</th><td>114件（完了109件、失敗5件）。最大5件が同時に割り当てられました。</td></tr>
+<tr><th scope="row">記録と照合</th><td>成果の保存25件。別担当の確認32件、別実装2件、独立照合4件、実行担当の読み戻し33件。別実装で351行が一致しました。</td></tr>
+<tr><th scope="row">利用量</th><td>1,253,359トークン。推定上限にはタイムアウト5件の予約分を含めています。定額プラン分と実際の請求額は未確認です。</td></tr>
+<tr><th scope="row">担当</th><td>Claudeが計画と照合、Codexが実装と調査、Geminiが主要結果の独立照合を担当しました。</td></tr>
+</tbody>
+</table>
 </details>
 </div>
 </section>
-<!-- 02: 2つの地図 -->
-<section aria-labelledby="two-maps-title" class="story-section alt-bg" id="story-two-maps">
+    <div class="chapter-scope" id="ch7-scope">
+      <h3 id="ch7-scope-title">この結果の範囲</h3>
+      <p>人だけで同じ作業を行う対照実験は未実施です。人時とAPI費用は推定値で、作業時間の短縮率は算出していません。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>作業の実績と費用の集計範囲をそろえ、照合で発見した誤りをまとめます。</li></ul>
+      <p>目安 <time datetime="2026-12-26">12月26日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-ai-team">作業と照合の記録</a></li><li><a href="#research-log">研究ログ</a></li></ul></details>
+  </div>
+</section>
+<section class="thesis-chapter" id="ch8" aria-labelledby="ch8-title">
+  <div class="wrap">
+    <h2 id="ch8-title">8章　結果⑤ 用途の地図</h2>
+    <p class="chapter-claim">位置合わせと部材分類では、開発用の実測データで土台だけで基準を満たす条件がありました。人工データの図面抽出では、用途に合わせて点を足すと通過数が増えました。</p>
+    <p class="chapter-evidence" data-evidence="waiting">評価用で未確認</p>
+    <section aria-labelledby="two-maps-title" class="story-section alt-bg" id="story-two-maps">
 <div class="wrap">
-<h2 id="two-maps-title">用途別に見た軽量化の結果</h2>
+<h3 id="two-maps-title">用途別に見た軽量化の結果</h3>
 <p class="section-lead">実測の位置合わせと部材分類では、少ない点で基準を満たす条件がありました。</p>
 <details><summary>用途別の結果一覧</summary>
 <div class="table-scroll">
@@ -162,17 +521,16 @@
 </details>
 </div>
 </section>
-<!-- 03: 舞台（軽量化）の実験を図で見る -->
 <section aria-labelledby="stage-figures-title" class="story-section" id="story-stage-figures">
 <div class="wrap">
-<h2 id="stage-figures-title">図面に必要な点を残す</h2>
+<h3 id="stage-figures-title">図面に必要な点を残す</h3>
 <p class="section-lead">人工建物の図面抽出では、壁や柱の近くに点を足すと、土台だけでは欠けていた線を回復できました。</p>
 <figure class="fig-card">
 <div class="fig-frame">
 <img alt="人工の建物平面断面における間引く前（11,220点・合格）、共通の土台30%のみ（3,466点・壁が分断し柱が欠落して不合格）、土台30%に用途別の点114点を足した結果（3,580点・合格）の3段階比較と拡大図、およびノイズ3水準での4形状通過数の棒グラフ" decoding="async" loading="lazy" src="assets/fig-base-plus-add.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図1　人工建物の断面と追加点</p>
+<p class="fig-title">図8-1　人工建物の断面と追加点</p>
 <p class="fig-desc">形状05に標準偏差5.625 mmのノイズを加えました。土台30%に114点を足すと基準を通過しました。同じ点数の均一間引きは、どのノイズ水準も0/4でした。</p>
 <p class="fig-meta">本研究の人工データ</p>
 </figcaption>
@@ -180,20 +538,10 @@
 <div class="fig-grid-2">
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="窓とドアの人工点群（固定側・移動側の各5,000点）を立体表示した図" decoding="async" loading="lazy" src="assets/fig-synthetic-3d.webp"/>
-</div>
-<figcaption>
-<p class="fig-title">図2　開口寸法と位置合わせの人工点群</p>
-<p class="fig-desc">寸法と位置の変化が既知の点群です。</p>
-<p class="fig-meta">本研究の人工データ</p>
-</figcaption>
-</figure>
-<figure class="fig-card">
-<div class="fig-frame">
 <img alt="開口の左上隅と右上隅における無削減・均一間引き・形状特徴を考慮した間引きの支持点分布の比較図" decoding="async" loading="lazy" src="assets/fig-corner-support.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図3　開口の隅に残る点</p>
+<p class="fig-title">図8-2　開口の隅に残る点</p>
 <p class="fig-desc">間引き後に隅を支える点が少なくなり、一部の隅を測れなくなりました。</p>
 <p class="fig-meta">本研究の人工データ</p>
 </figcaption>
@@ -302,17 +650,16 @@
       </details>
 </div>
 </section>
-<!-- 04: 人工データの落とし穴 -->
 <section aria-labelledby="noise-title" class="story-section alt-bg" id="story-noise-pitfall">
 <div class="wrap">
-<h2 id="noise-title">ノイズを加えた図面抽出</h2>
+<h3 id="noise-title">ノイズを加えた図面抽出</h3>
 <p class="section-lead">ノイズを加えると、従来の方法では図面が取れませんでした。抽出方法を見直すと通過数が回復しました。</p>
 <figure class="fig-card">
 <div class="fig-frame">
 <img alt="壁の水平断面を超拡大した3パネル比較。左はノイズなしで点が1 mm帯に一直線に並び24/24合格。中央は実測相当ノイズσ=5.63 mmで点が1 mm帯から外れて無削減から0/24に崩壊。右は改良抽出v2の±20 mm帯で無削減24/24に回復し50%間引きでは均一22/24対形状特徴20/24となる" decoding="async" loading="lazy" src="assets/fig-noise-pitfall.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図4　人工図面のノイズと抽出方法</p>
+<p class="fig-title">図8-3　人工図面のノイズと抽出方法</p>
 <p class="fig-desc">抽出方法を見直すと、全点を使った場合は24/24に回復しました。50%の間引きでは、均一22/24、形状特徴20/24でした。</p>
 <p class="fig-meta">本研究の人工データ</p>
 </figcaption>
@@ -351,320 +698,63 @@
 </details>
 </div>
 </section>
-<!-- 05: 実データ（ETH・Pellis） -->
-<section aria-labelledby="real-data-title" class="story-section" id="story-real-data">
-<div class="wrap">
-<h2 id="real-data-title">実測データでの位置合わせと部材分類</h2>
-<p class="section-lead">室内の連続スキャンで位置合わせを、文化財2棟の点群で部材分類を試しました。</p>
-<h3>位置合わせ</h3>
-<p>初期姿勢が正解に近い条件では、土台30%で無削減と同程度以上の通過数でした。</p>
-<div class="table-scroll">
-<table class="data-table">
-<caption>ETH Apartmentの室内スキャン18対（初期ずれ1°、20 mm）</caption>
-<thead><tr><th scope="col">点群</th><th scope="col">並進誤差5 mm以内</th><th scope="col">10 mm以内</th></tr></thead>
-<tbody>
-<tr><th scope="row">無削減</th><td>8/18</td><td>17/18</td></tr>
-<tr><th scope="row">土台30%</th><td>14/18</td><td>18/18</td></tr>
-</tbody>
-</table>
-</div>
-<details><summary>点を大きく減らした場合の比較</summary>
-<p>土台1%では、無削減で10 mm以内だった対のうち1対が新たに基準を外れました。</p>
-<table class="data-table">
-<caption>土台0.2%に0.1%を加えた試行（検証用9対）</caption>
-<tbody>
-<tr><th scope="row">AIによる反復改善</th><td>9/9</td></tr>
-<tr><th scope="row">同じ点数の均一間引き</th><td>7/9</td></tr>
-<tr><th scope="row">従来の人の規則</th><td>2/9</td></tr>
-<tr><th scope="row">土台への均一な追加</th><td>1/9</td></tr>
-<tr><th scope="row">機械的な探索</th><td>0〜1/9</td></tr>
-</tbody>
-</table>
-<p>均一間引きとの差は2対でした。事前に設定した3対の差には届きませんでした。</p>
-</details>
-<figure class="fig-card">
-<div class="fig-frame">
-<img alt="ETH Apartmentの実測室内点群スキャン3（372,331点）とスキャン4（370,939点）の重ね合わせ上面図、極端な間引き0.2%＋0.1%（点を大きく減らした試行）での各方式の合格対数棒グラフ（反復AI 9/9対普通の均一 7/9）、および100%・30%・1%・0.2%の間引き段階比較図" decoding="async" loading="lazy" src="assets/fig-eth-apartment.webp"/>
-</div>
-<figcaption>
-<p class="fig-title">図5　Apartmentの連続スキャンと間引き</p>
-<p class="fig-desc">保持率1%でも壁や扉の輪郭が見えます。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：ETH Zurich Challenging Data Sets — Apartment（スキャン3・4）</span>
-<span>出典：Pomerleau et al., <a href="https://www.research-collection.ethz.ch/items/100a8c95-7d38-4e80-a3ce-0e211153a22b" rel="noopener" target="_blank">ETH Zurich配布版3（2025年）</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（点群を抽出・間引き・描画）</span>
-</div>
-</figcaption>
-</figure>
-<h3>部材分類</h3>
-<p>Pellisの開発用2棟では、土台1%にしても平均IoUの低下は最大7.0ポイントでした。柱、アーチ、窓扉、装飾の低下はいずれも10ポイント未満でした。</p>
-<div class="fig-grid-2">
-<figure class="fig-card">
-<div class="fig-frame">
-<img alt="イタリア文化財建築1_SCの元写真と、点群の部材注釈（窓扉・階段・装飾）および誤差点を重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-1sc.webp"/>
-</div>
-<figcaption>
-<p class="fig-title">図6　Pellis 1_SCの元写真と点群注釈</p>
-<p class="fig-desc">アーチ回廊の写真に窓扉などの部材注釈を重ねています。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：Pellis v1.0.0 — 1_SC</span>
-<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
-</div>
-</figcaption>
-</figure>
-<figure class="fig-card">
-<div class="fig-frame">
-<img alt="イタリア文化財建築3_SSのファサード元写真と、点群の窓扉・装飾ラベルを重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-3ss.webp"/>
-</div>
-<figcaption>
-<p class="fig-title">図7　Pellis 3_SSの元写真と点群注釈</p>
-<p class="fig-desc">部材分類に使った開発用建物です。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：Pellis v1.0.0 — 3_SS</span>
-<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
-</div>
-</figcaption>
-</figure>
-</div>
-</div>
+    <div class="chapter-scope" id="ch8-scope">
+      <h3 id="ch8-scope-title">この結果の範囲</h3>
+      <p>人工図面の追加点は4形状で試しました。規則作成時の記録がなく、AIの寄与は確認できません。実測の欠測やばらつきへの適用は未確認です。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>評価用データを少ない点で扱えるかの確認は結果待ちです。実行には承認が必要です。</li><li>CRASLABの図面は結果待ちです。設計は固定済みで、実行後に結果を確認します。</li></ul>
+      <p>目安 <time datetime="2026-12-20">12月20日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-two-maps">用途の地図</a></li><li><a href="#story-noise-pitfall">ノイズを加えた図面抽出</a></li><li><a href="#latest-results">以前の用途別比較</a></li></ul></details>
+  </div>
 </section>
-<!-- 06: 介入余地の地図 -->
-<section aria-labelledby="imap-title" class="story-section alt-bg" id="story-intervention-map">
-<div class="wrap">
-<h2 id="imap-title">生成AIを使った工程と結果</h2>
-<p class="section-lead">事前の基準を満たしたのは、論文の主張と根拠の照合でした。</p>
-<div aria-label="判定で絞り込む" class="filter-bar" role="group">
-<button aria-pressed="true" class="filter-btn" data-filter="all" type="button">すべて（15）</button>
-<button aria-pressed="false" class="filter-btn" data-filter="pass" type="button">成立（1）</button>
-<button aria-pressed="false" class="filter-btn" data-filter="fail" type="button">不成立（6）</button>
-<button aria-pressed="false" class="filter-btn" data-filter="hold" type="button">途中・保留（2）</button>
-<button aria-pressed="false" class="filter-btn" data-filter="todo" type="button">未着手（3）</button>
-<button aria-pressed="false" class="filter-btn" data-filter="existing" type="button">既存記録（3）</button>
-</div>
-<div class="imap-grid" id="imap-grid">
-<article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">点を極端に減らした条件での規則づくり</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>位置合わせ（土台0.2%＋追加0.1%、検証9対）：AIの反復 9/9、普通の均一7/9（差2、線は3）、一発8/9、人の規則2/9、土台＋同数一様1/9、機械的探索0〜1/9。部材分類：全方式で平均IoU 1〜4%（分類器が機能しない水準）</p>
-<p>比較対象　同点数の普通の均一、土台＋同数一様、人の既存規則、機械的探索4種（格子・ランダム・ベイズ・進化、各36）、AIの一発提案</p>
-<p>検証は9対だけ。普通の均一（土台を持たない）との差が線に届かない。部材分類は比較の意味がない</p>
-</details>
-</article><article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">図面で途切れた壁線を救う</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>全方式が検証2形状で2/2通過。回復の余地（両対照が落ちる親）が0件</p>
-<p>比較対象　普通の均一、機械的探索、既存の規則</p>
-<p>検証が2形状だけで、差の出る条件にならなかった</p>
-</details>
-</article><article class="imap-card" data-outcome="todo">
-<div class="imap-head">
-<h3 class="imap-title">人工の欠け方を直して実測の方式差を予測</h3>
-<span class="badge badge-neutral">未着手</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>—</p>
-<p>比較対象　手作りの設定、ランダム探索</p>
-<p>ETH Apartmentの保留6対の利用履歴と参照精度を確認できなかった</p>
-</details>
-</article><article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">図面が壊れる最小の条件を見つける</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>成立した種類はAI・格子・ランダムとも0。無削減でも連続の欠けで壁が欠落し、間引き後に限った失敗にならなかった</p>
-<p>比較対象　格子探索、ランダム（同じ回数）</p>
-</details>
-</article><article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">曖昧な用途や単位を聞き返す（受付）</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>正しく自動・誤り・確認：API 3・2・39、規則 4・5・35。研究者が書いた文では48/48だった</p>
-<p>比較対象　固定の規則（キーワード）</p>
-<p>正解は事前に別担当AIが付けた。実際の要求の半分は研究の用途の外か目的不明</p>
-</details>
-</article><article class="imap-card" data-outcome="hold">
-<div class="imap-head">
-<h3 class="imap-title">未知の区画で間引きを控える判断</h3>
-<span class="badge badge-hold">途中（判定保留）</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>検証区画（3_SS）を8等分すると5/8区画が1,000点未満で、事前の要件により保留</p>
-<p>比較対象　固定保持率、断面点数での保留、開発で選んだ閾値表</p>
-<p>開発用の固定区画が小さく偏っていた（部材分類の1回目と同じ原因）</p>
-</details>
-</article><article class="imap-card" data-outcome="todo">
-<div class="imap-head">
-<h3 class="imap-title">複数用途に追加点を配分する</h3>
-<span class="badge badge-neutral">未着手</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>—</p>
-<p>比較対象　組合せ探索</p>
-<p>2用途を同じ入力で採点できる仕組みの準備が必要（実行可否の判断まで）</p>
-</details>
-</article><article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">失敗を分ける次の検査を選ぶ</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>初手で原因を区別できた数：AI 4/6、固定順2/6、ランダム2/6。ただしAIが証拠を越えた断定を1件しており、断定0件の条件を満たさない</p>
-<p>比較対象　決まった確認リストの順番、ランダム</p>
-</details>
-</article><article class="imap-card" data-outcome="todo">
-<div class="imap-head">
-<h3 class="imap-title">実際の欠けの模様を学習して転写</h3>
-<span class="badge badge-neutral">未着手</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>—</p>
-<p>比較対象　—</p>
-<p>機械学習を使わない方針</p>
-</details>
-</article><article class="imap-card" data-outcome="hold">
-<div class="imap-head">
-<h3 class="imap-title">未検査の配置を仕様から作る</h3>
-<span class="badge badge-hold">途中</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>固定表と機械的対照の予備試験まで。人が独立に作る8候補の表を受け取っていない</p>
-<p>比較対象　人が作ったパラメータ表（独立）</p>
-<p>人の独立の表が必要。予備試験では、全群で無削減から図面が通らなかった</p>
-</details>
-</article><article class="imap-card" data-outcome="fail">
-<div class="imap-head">
-<h3 class="imap-title">評価器を別手順で監査する</h3>
-<span class="badge badge-fail">不成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>AI 7/8、対照3つの和集合7/8、誤警報はどれも0</p>
-<p>比較対象　既存の固定テスト、ランダム入力、不変条件の表</p>
-<p>AIの呼出しで記憶が明示的に無効でなかった</p>
-</details>
-</article><article class="imap-card" data-outcome="pass">
-<div class="imap-head">
-<h3 class="imap-title">論文の主張ごとに言える範囲を示す</h3>
-<span class="badge badge-pass">成立</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>AI：検出10・見逃し0・誤検出1。キーワード2・8・5、合わせた規則4・6・6</p>
-<p>比較対象　キーワード規則、数値・IDの突合</p>
-<p>初回は同系統のAIで実施しました。別の系統のAIで再試験すると、誤り10件をすべて検出し、誤検出は0件でした。結果は執筆補助の範囲です。</p>
-</details>
-</article><article class="imap-card" data-outcome="existing">
-<div class="imap-head">
-<h3 class="imap-title">規則づくり：実データ</h3>
-<span class="badge badge-info">差が出ない</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>位置合わせ・部材分類とも点を大きく減らしても困らず、AIの規則の余地なし</p>
-<p>比較対象　—</p>
-<p>開発用の範囲</p>
-</details>
-</article><article class="imap-card" data-outcome="existing">
-<div class="imap-head">
-<h3 class="imap-title">規則づくり：人工の図面</h3>
-<span class="badge badge-info">参考（作成記録なし）</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>土台30%で4・2・3／4 対 0／4</p>
-<p>比較対象　普通の均一、土台＋同数一様</p>
-<p>規則の作成時の記録がなく、AIの寄与は推定できない</p>
-</details>
-</article><article class="imap-card" data-outcome="existing">
-<div class="imap-head">
-<h3 class="imap-title">研究の進め方</h3>
-<span class="badge badge-info">記録（成否の線なし）</span>
-</div>
-<details><summary>結果と比較条件</summary>
-<p>約28時間、62作業群、事前固定28件、API253回（推定3.2〜4.1ドル）、人の推定96〜194人時</p>
-<p>比較対象　人の推定（対照の実測なし）</p>
-<p>人だけの対照がない。短縮率は言えない</p>
-</details>
-</article>
-</div>
-</div>
+<section class="thesis-chapter" id="ch9" aria-labelledby="ch9-title">
+  <div class="wrap">
+    <h2 id="ch9-title">9章　考察</h2>
+    <p class="chapter-claim">生成AIは、根拠資料を入力にそろえた文章点検で基準を満たしました。実行しなければ分からない結果の予測では、基準を満たしませんでした。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <p class="figure-pending">図：未作成</p>
+    <div class="chapter-scope" id="result-scope">
+      <h3 id="result-scope-title">この結果の範囲</h3>
+      <p>試行は主に開発用データに限ります。評価用のETH StairsとHauptgebäude、Pellisの2_OSA・4_CG・5_CB、CRASLAB、FLAIRでの本評価は未実施です。Pellisの旧図は当時の資料です。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>成立した条件と、結論を適用できる範囲を考察にまとめます。</li></ul>
+      <p>目安 <time datetime="2027-01-10">2027年1月10日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-intervention-map">成立と不成立の一覧</a></li><li><a href="#story-two-maps">用途別の結果</a></li></ul></details>
+  </div>
 </section>
-<!-- 07: AIチームの記録 -->
-<section aria-labelledby="ai-team-title" class="story-section" id="story-ai-team">
-<div class="wrap">
-<h2 id="ai-team-title">AIを使った研究作業の記録</h2>
-<p class="section-lead">図面抽出を見直し、実測データで位置合わせと部材分類の条件を探りました。</p>
-<div class="stat-grid">
-<div class="stat-card">
-<div class="stat-label">11月28日から29日まで</div>
-<div class="stat-value">約28時間</div>
-<div class="stat-sub">62作業群</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">事前に条件を固定</div>
-<div class="stat-value">28件</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">API呼び出し</div>
-<div class="stat-value">253回</div>
-<div class="stat-sub">推定約3.2〜4.1米ドル</div>
-</div>
-<div class="stat-card">
-<div class="stat-label">卒研生1人での作業量の推定</div>
-<div class="stat-value">96〜194人時</div>
-<div class="stat-sub">主要26作業の積み上げ</div>
-</div>
-</div>
-<details>
-<summary>作業と照合の内訳</summary>
-<table class="data-table">
-<tbody>
-<tr><th scope="row">割当</th><td>114件（完了109件、失敗5件）。最大5件が同時に割り当てられました。</td></tr>
-<tr><th scope="row">記録と照合</th><td>成果の保存25件。別担当の確認32件、別実装2件、独立照合4件、実行担当の読み戻し33件。別実装で351行が一致しました。</td></tr>
-<tr><th scope="row">利用量</th><td>1,253,359トークン。推定上限にはタイムアウト5件の予約分を含めています。定額プラン分と実際の請求額は未確認です。</td></tr>
-<tr><th scope="row">担当</th><td>Claudeが計画と照合、Codexが実装と調査、Geminiが主要結果の独立照合を担当しました。</td></tr>
-</tbody>
-</table>
-</details>
-</div>
+<section class="thesis-chapter" id="ch10" aria-labelledby="ch10-title">
+  <div class="wrap">
+    <h2 id="ch10-title">10章　結論と今後</h2>
+    <p class="chapter-claim">介入余地の地図と、研究の進め方から得た要点をまとめます。</p>
+    <p class="chapter-evidence" data-evidence="draft">未着手</p>
+    <p class="figure-pending">図：未作成</p>
+    <div class="chapter-scope" id="ch10-scope">
+      <h3 id="ch10-scope-title">この結果の範囲</h3>
+      <p>結論は現在の開発試行と照合の範囲で整理しています。評価用データでの確認は結果待ちです。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>点が少ない条件、正解が確認できる実データ、人による比較を今後の課題として整理します。</li></ul>
+      <p>目安 <time datetime="2027-01-10">2027年1月10日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#story-intervention-map">介入余地の地図</a></li><li><a href="#result-scope">この結果の範囲</a></li></ul></details>
+  </div>
 </section>
-<section aria-labelledby="result-scope-title" class="story-section" id="result-scope">
+<section class="thesis-chapter" id="appendix" aria-labelledby="appendix-title">
+  <div class="wrap">
+    <h2 id="appendix-title">付録</h2>
+    <p class="chapter-claim">事前に決めた条件、結果の照合、研究上の判断、費用の記録をまとめます。</p>
+    <p class="chapter-evidence" data-evidence="ready">照合済み</p>
+    <section aria-labelledby="next-title" class="story-section alt-bg" id="story-next">
 <div class="wrap">
-<h2 id="result-scope-title">この結果の範囲</h2>
-<p class="section-lead">開発段階の結果です。評価用データでの本評価は未実施です。</p>
-    <details><summary>対象データと評価上の限界</summary>
-<ul>
-<li>検証は開発段階です。評価用のETH StairsとHauptgebäude、Pellisの2_OSA・4_CG・5_CB、CRASLAB、FLAIRでの本評価は未実施です。Pellisの旧図は当時の資料として掲載しています。</li>
-<li>実測での位置合わせは初期姿勢が正解に近い場合の結果です。部材分類は2棟の各1区画に限ります。分類器自体の平均IoUは10〜45%で、保持率0.2%では各方式とも1〜4%でした。</li>
-<li>人工図面は4形状での試行です。規則作成時の記録がなく、AIの寄与は確認できません。実測の欠測やばらつきへの適用には追加検証が必要です。</li>
-<li>文章の根拠点検の初回では、誤りの作成と検出に同系統のAIを使いました。初回の文章点検と評価器の監査では、過去の会話記憶を明示的に無効化していません。</li>
-<li>人だけで同じ作業を行う対照実験は未実施です。作業時間の短縮率は算出していません。</li>
-</ul>
-</details>
-</div>
-</section>
-<!-- 08: これから決まること・進捗と記録 -->
-<section aria-labelledby="next-title" class="story-section alt-bg" id="story-next">
-<div class="wrap">
-<h2 id="next-title">次の検証と研究記録</h2>
-<p class="section-lead">ゼミでは仮題、章立て、仮梗概に載せる結果を相談します。</p>
-<article class="card card-orange" style="margin-bottom:20px;">
-<h3>位置合わせの次の試験</h3>
-<p>通常の均一間引きで誤差が増え始める点数を調べます。同じ点数で、失敗記録をもとにAIが改良した点の選び方が、位置合わせの誤差を小さくできるかを比べる予定です。</p>
-<details><summary>予定する検証条件</summary>
-<p>ApartmentとPellis 1_SCをもとにした仮想スキャンで条件を探し、規則を固定します。承認後に評価用のETH Hauptgebäudeで1回検証します。取得できない場合はStairsの後半を使う案です。追加API費用は0円の予定です。</p>
-</details>
-</article>
+<h3 id="next-title">次の検証と研究記録</h3>
+
 <!-- Canonical roadmap.json summary & checklist (preserves all #goal-* and #decision-* IDs) -->
 <!-- GOAL ROADMAP SUMMARY START -->
 <section class="goal-roadmap-summary" id="goal-roadmap" aria-labelledby="goal-roadmap-title">
@@ -890,9 +980,11 @@
         <!-- RESEARCH LOG START -->
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <h2 id="research-log-title">研究ログ</h2>
-<p class="log-meta">58件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">59件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-11-30" open><summary><time datetime="2026-11-30">2026.11.30</time><span>1件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-11-30" open><summary><time datetime="2026-11-30">2026.11.30</time><span>2件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261130-thesis-outline-page"><span class="log-category">マスタ整備</span><h3>進捗ページを卒論の章立てに合わせて整理</h3><p>章ごとに主張、図表、根拠の確認状況、執筆までに残る作業を整理しました。別系統のAIを使った根拠点検の再検証も結果表に加えました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 章立てはゼミでの相談を踏まえて見直します。評価用データでの位置合わせと部材分類、実建物での図面抽出は結果待ちです。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#thesis-toc">卒論の目次 →</a><a href="#ch4">介入余地の地図 →</a><a href="#ch8">用途の地図 →</a></div><span>記録追加：2026-11-30</span></div></article>
 <article class="log-entry" id="log-20261130-master-redesign"><span class="log-category">マスタ整備</span><h3>進捗ページに実測データの図と比較結果を追加</h3><p>人工図面の抽出条件を見直した結果と、室内スキャンや文化財点群での試行を図と表にまとめました。生成AIが関わった検証の結果を工程ごとに掲載しました。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 掲載した結果は開発段階の試行です。評価用に保留したデータでの本評価は未実施です。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#story-noise-pitfall">図面抽出の結果 →</a><a href="#story-real-data">実測データでの結果 →</a><a href="#story-intervention-map">生成AIを使った工程 →</a></div><span>記録追加：2026-11-30</span></div></article>
 </div></details>
@@ -1046,9 +1138,6 @@
       </details>
 </div>
 </section>
-<!-- Preserved past materials & legacy 50-item Supabase checklist (collapsed by default) -->
-<div class="wrap">
-</div></main>
   <details class="dashboard-archive" id="past-materials">
   <summary class="v-wrap">過去の資料</summary>
   <div class="v-wrap dashboard-archive-index">
@@ -1207,12 +1296,12 @@
 <section class="v-wrap v-section" id="ai-workbench" aria-labelledby="ai-workbench-title">
 <h2 id="ai-workbench-title">4群の実証へ：AI作業と判断の管理</h2>
 <p><strong>点群データ活用における、生成AIの介入余地について</strong></p>
-<p>提出：2027年1月18日 ／ 本人の時間：週2時間 ／ 更新：2026-11-30</p>
+<p>提出：2027年1月18日 ／ 筆者の作業時間：週2時間 ／ 更新：2026-11-30</p>
 <p>G1〜G3の予備比較と条件固定を進め、G4の実機比較は別に進めます。各用途の成立条件と評価できなかった範囲を記録し、保存・アーカイブは全群共通で確認します。</p>
 <p><strong>現在の作業：P3-ETH ETH Hauptgebäudeの残りを取得して目録を照合する（着手可能）</strong> この台帳は実装タスクの進行を示します。各用途の品質は実験記録で確認します。</p>
 
 <p><strong>P2-G4の保留理由</strong> 実機試行2件は停止。初回の点群表示時間、画面取得負荷の比較、探索課題の回答は未取得。</p><p><strong>P5-CRASLAB-RUNの保留理由</strong> 実行前に数値枠の空きを確認する。一時ディスク30〜33 GBの見込みに対し固定時の空きは38 GiBで余裕がない。判定規則を維持し、結果に影響しない一時領域削減の付記を決めてから再判定する。</p>
-<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>実行・照合担当のAI</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>実行・照合担当のAI</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AI・G4／本人の目視</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>予備比較・診断を根拠に方向Aの条件を設計・固定</td><td>保管</td><td>AI／本人の承認</td><td>P2-G1, P2-G2, P2-G3</td><td>開発用データで共通土台と用途別追加を設計し、同数の一様追加・用途専用選点・既存3方式、対象、追加率・共用の点数差、探索上限、未使用分割を定めて本人の条件承認を記録する</td></tr><tr><td>P4</td><td>事前登録した方向Aの本比較</td><td>保管</td><td>AI・実験</td><td>P3</td><td>封印済み未使用形状で、土台のみ、用途別追加、同じ土台への一様追加、用途専用選点、既存3方式の結果と追加率・共用の点数差・処理時間・容量・欠測を、承認済み試行一覧と受領・停止記録に対応させる</td></tr><tr><td>P5</td><td>方向Aの独立照合・図表・卒論</td><td>保管</td><td>AI・検証／本人</td><td>P4</td><td>生ログ・集計・本文を照合し、試した条件内の用途別追加量と共用の点数差を、既存予備比較、未測定・用途合否の保留と分けて11用途の一覧で説明する</td></tr><tr><td>P3-ETH</td><td>ETH Hauptgebäudeの残りを取得して目録を照合する</td><td>着手可能</td><td>実行担当のAI実行・AIによる照合</td><td>P1</td><td>HauptgebäudeのZIPの全バイト数・公開MD5・目録とREADMEを照合する。12/1 18:00 JSTまでに取得できなければ、AIが未取得を記録して封印票の分岐を判断する</td></tr><tr><td>P3-CLS</td><td>Pellis実建物で部材分類の条件を探す（2回目）</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>P2-G3</td><td>封印した探索の結果をAIが照合し、条件あり／なしの一方を証跡とともに記録する</td></tr><tr><td>P3-RD-LINE</td><td>部材分類の実データ版の成否の線を決め、AIによる規則の反復設計へ進む</td><td>保管</td><td>照合担当のAI起案・本人確認・実行担当のAI実行</td><td>P3-CLS</td><td>探索で条件が見つかった場合のみ、成否の線を起案し、本人の確認を経て事前登録を封印する。ゼミ回答の反映後、承認済みのラン票でAIによる規則の反復設計と照合を行う</td></tr><tr><td>P5-RD-MAP</td><td>用途の地図の正本とCRASLAB図面評価の設計を保存</td><td>完了</td><td>照合担当のAI作成・照合</td><td>P3-CLS</td><td>用途の地図の正本に11用途の分類と根拠を記し、CRASLAB図面評価の条件の決め方と設計を固定して保存する。</td></tr><tr><td>P5-AI-TEAM</td><td>実行担当のAIがAIのチームによる研究の進め方を記録し、AIが照合する</td><td>完了</td><td>実行担当のAI作成・AIによる照合</td><td>P0</td><td>照合担当のAI・実行担当のAI・Astra・Geminiの役割、実施期間・並行作業、確認できる呼出し回数・費用、事前封印・独立照合と設計の誤りを見つけた例を、ログや成果物とともに保存する。推定と未確認は明記する。</td></tr><tr><td>P5-OUTLINE</td><td>AIが新しい仮題に沿って卒論の構成案をまとめる</td><td>完了</td><td>照合担当のAI</td><td>P0</td><td>介入余地の地図を結果章に置き、受付の不成立を結果として載せる。用途の地図と方向Aの予備研究の位置づけを根拠に対応させ、章立てをD-CHAPTERSの判断案として保存する。</td></tr><tr><td>P5-CRASLAB-RUN</td><td>CRASLAB 1棟の図面評価を実行して照合する</td><td>阻害あり</td><td>照合担当のAI調整・実行担当のAI実行・AIによる照合</td><td>P5-RD-MAP</td><td>一時領域を減らす付記、空き容量、数値枠、本人確認とラン票の承認をAIが確認した後、1棟を承認範囲で評価する。無削減の成立状況、同点数での方式差、分母、IFCの参照精度の限界を照合し、用途の地図の正本に記述的な結果を追記する。</td></tr><tr><td>P5-D-TITLE</td><td>本人が決めた仮題を記録する</td><td>完了</td><td>本人決定・照合担当のAI記録</td><td>なし</td><td>2026-11-30の本人の決定と仮題を本人判断の候補に記録し、新しい卒論構成案と対応づける。</td></tr><tr><td>P5-AI-MAP-FRAME</td><td>介入余地の地図の枠を固定する</td><td>完了</td><td>照合担当のAI</td><td>P5-D-TITLE</td><td>6工程の分類、AIなしの対照、事前の成功条件、成立・不成立・途中・未着手の扱いを枠に記録する。</td></tr><tr><td>P5-ASTRA-TRIALS</td><td>Astraの11候補を試行して記録する</td><td>完了</td><td>照合担当のAI・Astra・実行担当のAI</td><td>P5-AI-MAP-FRAME</td><td>各候補の事前条件、対照、結果または保留理由、照合範囲をAIが一覧で確認する。</td></tr><tr><td>P5-SPARSE-STAGE1</td><td>案3（W-SPARSE）の段階1で土台率を選ぶ</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>なし</td><td>開発用データの位置合わせと部材分類で、封印した選択規則に従って段階2の対象を選び、集計と点IDの根拠を保存する。</td></tr><tr><td>P5-SPARSE-STAGE2</td><td>案3（W-SPARSE）の段階2で同点数の対照と比較する</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>P5-SPARSE-STAGE1</td><td>承認済みの再開設定と封印した比較条件で採点を終え、保存結果・判定をAIが照合する。</td></tr></tbody></table></div>
+<div class="brief-table-wrap" role="region" aria-label="AI作業台帳の一覧" tabindex="0"><table class="brief-table"><thead><tr><th scope="col">ID</th><th scope="col">作業</th><th scope="col">状態</th><th scope="col">担当</th><th scope="col">依存</th><th scope="col">完了条件</th></tr></thead><tbody><tr><td>P0</td><td>11用途の現状監査</td><td>完了</td><td>実行・照合担当のAI</td><td>なし</td><td>各用途の入力・独立参照・既存実装・不足・人の確認量を一覧化</td></tr><tr><td>P1</td><td>共通実験基盤</td><td>完了</td><td>実行・照合担当のAI</td><td>P0</td><td>3方式の小標本実行、資源計測、読戻し、中断再開テストが通る</td></tr><tr><td>P2-G1</td><td>寸法・位置の評価器</td><td>完了</td><td>AI・G1</td><td>P1</td><td>寸法・図面・位置合わせ・変化検出の既知正解と失敗を識別できる</td></tr><tr><td>P2-G2</td><td>面・接続の評価器</td><td>完了</td><td>AI・G2</td><td>P1</td><td>メッシュ・構造振動・流体・音響の評価と適用条件を検証できる</td></tr><tr><td>P2-G3</td><td>分類の評価器</td><td>完了</td><td>AI・G3</td><td>P1</td><td>元点への転写、建物別・重要クラス別評価と失敗テストが通る</td></tr><tr><td>P2-G4</td><td>表示・共有の評価器</td><td>阻害あり</td><td>AIと実機計測の担当、筆者による目視確認</td><td>P1</td><td>固定表示条件の性能測定と人の探索課題の記録が可能</td></tr><tr><td>P3</td><td>予備比較・診断を根拠に方向Aの条件を設計・固定</td><td>保管</td><td>AI／筆者の承認</td><td>P2-G1, P2-G2, P2-G3</td><td>開発用データで共通土台と用途別追加を設計し、同数の一様追加・用途専用選点・既存3方式、対象、追加率・共用の点数差、探索上限、未使用分割を定めて筆者の条件承認を記録する</td></tr><tr><td>本比較</td><td>事前登録した方向Aの本比較</td><td>保管</td><td>AI・実験</td><td>P3</td><td>封印済み未使用形状で、土台のみ、用途別追加、同じ土台への一様追加、用途専用選点、既存3方式の結果と追加率・共用の点数差・処理時間・容量・欠測を、承認済み試行一覧と受領・停止記録に対応させる</td></tr><tr><td>P5</td><td>方向Aの独立照合・図表・卒論</td><td>保管</td><td>AI・検証／筆者</td><td>本比較</td><td>生ログ・集計・本文を照合し、試した条件内の用途別追加量と共用の点数差を、既存予備比較、未測定・用途合否の保留と分けて11用途の一覧で説明する</td></tr><tr><td>P3-ETH</td><td>ETH Hauptgebäudeの残りを取得して目録を照合する</td><td>着手可能</td><td>実行担当のAI実行・AIによる照合</td><td>P1</td><td>HauptgebäudeのZIPの全バイト数・公開MD5・目録とREADMEを照合する。12/1 18:00 JSTまでに取得できなければ、AIが未取得を記録して封印票の分岐を判断する</td></tr><tr><td>P3-CLS</td><td>Pellis実建物で部材分類の条件を探す（2回目）</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>P2-G3</td><td>封印した探索の結果をAIが照合し、条件あり／なしの一方を証跡とともに記録する</td></tr><tr><td>P3-RD-LINE</td><td>部材分類の実データ版の成否の線を決め、AIによる規則の反復設計へ進む</td><td>保管</td><td>照合担当のAI起案・筆者確認・実行担当のAI実行</td><td>P3-CLS</td><td>探索で条件が見つかった場合のみ、成否の線を起案し、筆者の確認を経て事前登録を封印する。ゼミ回答の反映後、承認済みのラン票でAIによる規則の反復設計と照合を行う</td></tr><tr><td>P5-RD-MAP</td><td>用途の地図の正本とCRASLAB図面評価の設計を保存</td><td>完了</td><td>照合担当のAI作成・照合</td><td>P3-CLS</td><td>用途の地図の正本に11用途の分類と根拠を記し、CRASLAB図面評価の条件の決め方と設計を固定して保存する。</td></tr><tr><td>P5-AI-TEAM</td><td>実行担当のAIがAIのチームによる研究の進め方を記録し、AIが照合する</td><td>完了</td><td>実行担当のAI作成・AIによる照合</td><td>P0</td><td>照合担当のAI・実行担当のAI・Astra・Geminiの役割、実施期間・並行作業、確認できる呼出し回数・費用、事前封印・独立照合と設計の誤りを見つけた例を、ログや成果物とともに保存する。推定と未確認は明記する。</td></tr><tr><td>P5-OUTLINE</td><td>AIが新しい仮題に沿って卒論の構成案をまとめる</td><td>完了</td><td>照合担当のAI</td><td>P0</td><td>介入余地の地図を結果章に置き、受付の不成立を結果として載せる。用途の地図と方向Aの予備研究の位置づけを根拠に対応させ、章立てをD-CHAPTERSの判断案として保存する。</td></tr><tr><td>P5-CRASLAB-RUN</td><td>CRASLAB 1棟の図面評価を実行して照合する</td><td>阻害あり</td><td>照合担当のAI調整・実行担当のAI実行・AIによる照合</td><td>P5-RD-MAP</td><td>一時領域を減らす付記、空き容量、数値枠、筆者確認とラン票の承認をAIが確認した後、1棟を承認範囲で評価する。無削減の成立状況、同点数での方式差、分母、IFCの参照精度の限界を照合し、用途の地図の正本に記述的な結果を追記する。</td></tr><tr><td>P5-D-TITLE</td><td>筆者が決めた仮題を記録する</td><td>完了</td><td>筆者決定・照合担当のAI記録</td><td>なし</td><td>2026-11-30の筆者の決定と仮題を筆者判断の候補に記録し、新しい卒論構成案と対応づける。</td></tr><tr><td>P5-AI-MAP-FRAME</td><td>介入余地の地図の枠を固定する</td><td>完了</td><td>照合担当のAI</td><td>P5-D-TITLE</td><td>6工程の分類、AIなしの対照、事前の成功条件、成立・不成立・途中・未着手の扱いを枠に記録する。</td></tr><tr><td>P5-ASTRA-TRIALS</td><td>Astraの11候補を試行して記録する</td><td>完了</td><td>照合担当のAI・Astra・実行担当のAI</td><td>P5-AI-MAP-FRAME</td><td>各候補の事前条件、対照、結果または保留理由、照合範囲をAIが一覧で確認する。</td></tr><tr><td>P5-SPARSE-STAGE1</td><td>点を大きく減らす試行（第1段階）で、最初に残す点の割合を選ぶ</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>なし</td><td>開発用データの位置合わせと部材分類で、封印した選択規則に従って段階2の対象を選び、集計と点IDの根拠を保存する。</td></tr><tr><td>P5-SPARSE-STAGE2</td><td>点を大きく減らす試行（第2段階）で、同じ点数の対照と比べる</td><td>完了</td><td>実行担当のAI実行・AIによる照合</td><td>P5-SPARSE-STAGE1</td><td>承認済みの再開設定と封印した比較条件で採点を終え、保存結果・判定をAIが照合する。</td></tr></tbody></table></div>
 <details><summary>本人との確認・週2時間の使い方</summary><ul><li>2026-11-29に採用した共通の土台＋用途別追加点（方向A）の開発結果・設計・承認待ちを予備研究として保持</li><li>G4の実機をいつ使えるか</li><li>11月30日のゼミで確認する事項</li><li>登録Aは間引く前の点群を使える場合に適用。基準は並進5 mm・回転0.05°・四隅10 mmを維持</li><li>D-REAL-STAGE・D-CORE-CLASSIFICATIONは11/29時点の計画として保持。部材分類の条件探索は2回目が0/5で終了。位置合わせと部材分類は確認した開発用実データの範囲で土台だけで足りる用途に置く</li><li>D-NO-ML・D-API-SCOPE。規則はサブスクの対話型エージェントで設計し、機械学習モデルは規則設計・比較に入れない。既存の分類器と基準は採点用に維持。APIは判断系のみに限定</li><li>D-DRAW-NOISE・D-SIM-HERITAGE・D-SIM-OCCLUSION。図面抽出の新しい版はノイズありの人工開発ケースで検討し、文化財の実測点群を下敷きにする仮想スキャンに遮蔽による欠測を入れる</li><li>D-EVAL-PARALLEL。採点は1ラン内で最大8並列、他の作業と重なる場合は最大4並列。同時に実行する数値ラン票は1件</li><li>D-HUMAN-REQUESTS（変更後）・D-DEC-USE1。公開資料の実際の要求文を使い、正解を先に封印。受付窓口の試験上限は1米ドル。受付は主張から外し、結果を限界に記録</li><li>D-REAL-SUCCESS-LINE。部材分類中心の線は検討終了。案1ではCRASLABの図面を1棟で記述的に確認する線をAIが起案する。条件の探し方を先に封印し、本人確認・条件固定・ラン票の承認を経て評価する</li><li>D-GOAL-FRAME。11/30に本人が案1を選択。AIのチームによる進め方と用途の地図を研究の軸とし、旧AI介入計画は予備研究として保持</li><li>D-AI-GOAL。ゼミの回答待ち。窓口の指示を受けて公開側への反映を行う</li><li>D-TITLE。2026-11-30に本人が仮題「点群データ活用における、生成AIの介入余地について」を決定。介入余地の地図を主軸とし、受付の不成立は結果章に置く構成案を保存。章立てはD-CHAPTERSの本人判断の案。</li></ul>
 <p>週報20分、真値や画像の確認40分、方針判断30分、先生への相談・原稿確認30分を目安にします。AIは判断事項を最大3件にまとめます。</p></details>
 <p>AIは原本を変更せず、小標本から開始。同じ原因で2回失敗したら診断へ切り替えます。課金・外部送信・評価条件変更は確認待ちで停止します。</p>
@@ -1852,17 +1941,23 @@
 </section>
 <!-- RESEARCH ROADMAP END -->
 </details>
-  </div>
-
-  <!-- Glossary -->
-
 <section class="v-wrap v-section dashboard-glossary" id="research-glossary" aria-labelledby="research-glossary-title">
   <h2 id="research-glossary-title">用語集</h2>
   <dl><div class="glossary-item"><dt id="glossary-u95">U95（拡張不確かさ）</dt><dd>測定値の不確かさを、約95%の包含確率に対応する範囲で示す指標。本研究の人工データ実験では未評価。</dd></div><div class="glossary-item"><dt>予備実験の基準</dt><dd>比較実験で暫定的に使った通過基準。実務での最終合否基準ではない。</dd></div><div class="glossary-item"><dt>共通の土台（ベース点群）</dt><dd>複数用途で共有して配る1つの軽量点群（例：元の30%を均一間引きで残したもの）。必要に応じて用途ごとの追加点（2%以内）を足す。</dd></div><div class="glossary-item"><dt>事前封印（事前登録）</dt><dd>実験の結果を見る前に、データの分け方・評価指標・成否の線・コードの指紋（SHA-256）を固定すること。後出しの条件変更を防ぐ。</dd></div><div class="glossary-item"><dt>独立照合</dt><dd>実験を実行した担当とは別のAIや別の計算手順で、保存データから数値を再計算して一致を確かめること。</dd></div><div class="glossary-item"><dt>平均IoU</dt><dd>部材分類の精度指標。正解と予測の重なり（積集合）を合わせた範囲（和集合）で割った値をクラス平均したもの。</dd></div><div class="glossary-item"><dt>局所平面残差</dt><dd>近傍の点に平面を当てはめたときの各点のずれ。実測レーザースキャンの表面粗さやノイズの大きさの目安になる。</dd></div><div class="glossary-item"><dt>遮蔽（陰による欠け）</dt><dd>スキャナから見て手前の柱や壁に隠れ、奥の面の点が計測できずに空白の帯が生じる現象。</dd></div><div class="glossary-item"><dt>SHA-256</dt><dd>ファイル内容から計算する固定長の値（指紋）。1文字でも変わると値が変化するため、改変がないことの確認に使う。</dd></div></dl>
 </section>
+    <div class="chapter-scope" id="appendix-scope">
+      <h3 id="appendix-scope-title">この結果の範囲</h3>
+      <p>過去の資料は作成時点の記録です。共有チェックの件数は卒論の完成率を表しません。</p>
+    </div>
+    <div class="chapter-pending">
+      <h3>残る作業</h3>
+      <ul><li>提出版で参照する資料と対応先を確定します。</li></ul>
+      <p>目安 <time datetime="2027-01-14">2027年1月14日</time></p>
+    </div>
+    <details class="chapter-sources"><summary>根拠資料</summary><ul><li><a href="#goal-roadmap">ロードマップ</a></li><li><a href="#research-log">研究ログ</a></li><li><a href="#research-roadmap">旧50項目</a></li></ul></details>
+  </div>
+</section>
 </main>
-
-
   <footer class="site-footer">
     <div class="wrap">
       <p>卒業研究「点群データ活用における、生成AIの介入余地について」（仮題）研究管理マスタ（2026-11-30更新）。</p>
@@ -1914,7 +2009,7 @@
 
       // Intervention Map filter pills
       const filterBtns = [...document.querySelectorAll('.filter-btn')];
-      const cards = [...document.querySelectorAll('#imap-grid .imap-card')];
+      const cards = [...document.querySelectorAll('#imap-grid .intervention-row')];
       filterBtns.forEach(b => b.addEventListener('click', () => {
         const f = b.dataset.filter;
         filterBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
