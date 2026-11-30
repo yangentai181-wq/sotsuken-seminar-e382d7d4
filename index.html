@@ -85,9 +85,9 @@
     <h2 id="ch3-title">3章　方法</h2>
     <p class="chapter-claim">生成AIを使う作業を6つの工程に分けます。比較対象と判定基準を実験前に決め、別の担当が保存結果を照合します。</p>
     <p class="chapter-evidence" data-evidence="ready">照合済み</p>
-    <details class="supporting-details" id="story-question">
-<summary id="question-title">点群活用の6工程</summary>
-<ol aria-label="点群活用の6工程" class="stage-flow">
+    <figure class="stage-diagram" id="story-question">
+<figcaption id="question-title"><p class="fig-title">点群活用の6工程</p><p class="fig-meta">本研究の作業工程</p></figcaption>
+<ol aria-labelledby="question-title" class="stage-flow">
 <li class="stage-step"><span class="stage-num">工程 1</span><strong>要求の把握</strong><p>曖昧な依頼文から用途や単位を読み取り、迷えば聞き返す</p></li>
 <li class="stage-step"><span class="stage-num">工程 2</span><strong>データの準備</strong><p>仮想スキャンの作成、実測データの欠けや配置の再現</p></li>
 <li class="stage-step"><span class="stage-num">工程 3</span><strong>軽量化の設計</strong><p>用途ごとに必要な点を残す選点規則の設計と改良</p></li>
@@ -95,15 +95,14 @@
 <li class="stage-step"><span class="stage-num">工程 5</span><strong>判断と報告</strong><p>間引き可否の判断、論文の主張と根拠の対応点検</p></li>
 <li class="stage-step"><span class="stage-num">工程 6</span><strong>研究の進め方</strong><p>事前封印と独立照合を守ったAIチームでの検証運用</p></li>
 </ol>
-</details>
+</figure>
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="窓とドアの人工点群（固定側・移動側の各5,000点）を立体表示した図" decoding="async" loading="lazy" src="assets/fig-synthetic-3d.webp"/>
+<img alt="窓とドアの人工点群（固定側・移動側の各5,000点）を立体表示した図" decoding="async" width="1600" height="1120" src="assets/fig-synthetic-3d.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図3-1　開口寸法と位置合わせの人工点群</p>
-<p class="fig-desc">寸法と位置の変化が既知の点群です。</p>
-<p class="fig-meta">本研究の人工データ</p>
+<p class="fig-title">図3-1　開口寸法・位置が既知の点群</p>
+<p class="fig-meta">本研究の人工開発データ</p>
 </figcaption>
 </figure>
     <div class="chapter-scope" id="ch3-scope">
@@ -313,7 +312,17 @@
 <p class="section-lead">室内の連続スキャンで位置合わせを、文化財2棟の点群で部材分類を試しました。</p>
 <h3>位置合わせ</h3>
 <p>初期姿勢が正解に近い条件では、土台30%で無削減と同程度以上の通過数でした。</p>
-<details class="supporting-details"><summary>位置合わせの通過数と図5-1</summary>
+<figure class="fig-card">
+<div class="fig-frame">
+<img alt="ETH Apartmentの実測室内点群スキャン3（372,331点）とスキャン4（370,939点）の重ね合わせ上面図、極端な間引き0.2%＋0.1%（点を大きく減らした試行）での各方式の合格対数棒グラフ（反復AI 9/9対普通の均一 7/9）、および100%・30%・1%・0.2%の間引き段階比較図" decoding="async" width="1920" height="1126" src="assets/fig-eth-apartment.webp"/>
+</div>
+<figcaption>
+<p class="fig-title">図5-1　室内スキャンと間引き</p>
+<p class="fig-meta"><a href="https://www.research-collection.ethz.ch/items/100a8c95-7d38-4e80-a3ce-0e211153a22b" rel="noopener" target="_blank">ETH Zurich公開データ</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</figcaption>
+</figure>
+<details class="supporting-details"><summary>位置合わせの通過数</summary>
+<p>図5-1では保持率1%でも壁や扉の輪郭が見えます。</p>
 <div class="table-scroll">
 <table class="data-table">
 <caption>ETH Apartmentの室内スキャン18対（初期ずれ1°、20 mm）</caption>
@@ -338,58 +347,29 @@
 </table>
 <p>均一間引きとの差は2対でした。事前に設定した3対の差には届きませんでした。</p>
 </details>
-<figure class="fig-card">
-<div class="fig-frame">
-<img alt="ETH Apartmentの実測室内点群スキャン3（372,331点）とスキャン4（370,939点）の重ね合わせ上面図、極端な間引き0.2%＋0.1%（点を大きく減らした試行）での各方式の合格対数棒グラフ（反復AI 9/9対普通の均一 7/9）、および100%・30%・1%・0.2%の間引き段階比較図" decoding="async" loading="lazy" src="assets/fig-eth-apartment.webp"/>
-</div>
-<figcaption>
-<p class="fig-title">図5-1　Apartmentの連続スキャンと間引き</p>
-<p class="fig-desc">保持率1%でも壁や扉の輪郭が見えます。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：ETH Zurich Challenging Data Sets — Apartment（スキャン3・4）</span>
-<span>出典：Pomerleau et al., <a href="https://www.research-collection.ethz.ch/items/100a8c95-7d38-4e80-a3ce-0e211153a22b" rel="noopener" target="_blank">ETH Zurich配布版3（2025年）</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（点群を抽出・間引き・描画）</span>
-</div>
-</figcaption>
-</figure>
 </details>
 <h3>部材分類</h3>
 <p>Pellisの開発用2棟では、土台1%にしても平均IoUの低下は最大7.0ポイントでした。柱、アーチ、窓扉、装飾の低下はいずれも10ポイント未満でした。</p>
-<details class="supporting-details"><summary>部材分類に用いた実測点群（図5-2・5-3）</summary>
 <div class="fig-grid-2">
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="イタリア文化財建築1_SCの元写真と、点群の部材注釈（窓扉・階段・装飾）および誤差点を重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-1sc.webp"/>
+<img alt="イタリア文化財建築1_SCの元写真と、点群の部材注釈（窓扉・階段・装飾）および誤差点を重ね合わせた監査図" decoding="async" width="1800" height="952" src="assets/fig-pellis-photo-1sc.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図5-2　Pellis 1_SCの元写真と点群注釈</p>
-<p class="fig-desc">アーチ回廊の写真に窓扉などの部材注釈を重ねています。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：Pellis v1.0.0 — 1_SC</span>
-<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
-</div>
+<p class="fig-title">図5-2　1_SCの回廊写真と点群注釈</p>
+<p class="fig-meta"><a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Pellis公開データ</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </figcaption>
 </figure>
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="イタリア文化財建築3_SSのファサード元写真と、点群の窓扉・装飾ラベルを重ね合わせた監査図" decoding="async" loading="lazy" src="assets/fig-pellis-photo-3ss.webp"/>
+<img alt="イタリア文化財建築3_SSのファサード元写真と、点群の窓扉・装飾ラベルを重ね合わせた監査図" decoding="async" width="1800" height="952" src="assets/fig-pellis-photo-3ss.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図5-3　Pellis 3_SSの元写真と点群注釈</p>
-<p class="fig-desc">部材分類に使った開発用建物です。</p>
-<div class="fig-meta">
-<span class="badge badge-info">実データ・開発用</span>
-<span>データ名：Pellis v1.0.0 — 3_SS</span>
-<span>出典：Pellis et al. (2025), <a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Zenodo 14626611</a></span>
-<span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>（写真と点群を縮小・重ね合わせ）</span>
-</div>
+<p class="fig-title">図5-3　3_SSの外観写真と点群注釈</p>
+<p class="fig-meta"><a href="https://doi.org/10.5281/zenodo.14626611" rel="noopener" target="_blank">Pellis公開データ</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </figcaption>
 </figure>
 </div>
-</details>
 </div>
 </section>
 <article id="next-registration-test" class="card card-orange" style="margin-bottom:20px;">
@@ -566,33 +546,29 @@
 <div class="wrap">
 <h3 id="stage-figures-title">図面に必要な点を残す</h3>
 <p class="section-lead">人工建物の図面抽出では、壁や柱の近くに点を足すと、土台だけでは欠けていた線を回復できました。</p>
-<details class="supporting-details"><summary>図面の断面と開口の隅（図8-1・8-2）</summary>
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="人工の建物平面断面における間引く前（11,220点・合格）、共通の土台30%のみ（3,466点・壁が分断し柱が欠落して不合格）、土台30%に用途別の点114点を足した結果（3,580点・合格）の3段階比較と拡大図、およびノイズ3水準での4形状通過数の棒グラフ" decoding="async" loading="lazy" src="assets/fig-base-plus-add.webp"/>
+<img alt="人工の建物平面断面における間引く前（11,220点・合格）、共通の土台30%のみ（3,466点・壁が分断し柱が欠落して不合格）、土台30%に用途別の点114点を足した結果（3,580点・合格）の3段階比較と拡大図、およびノイズ3水準での4形状通過数の棒グラフ" decoding="async" width="1920" height="1127" src="assets/fig-base-plus-add.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図8-1　人工建物の断面と追加点</p>
-<p class="fig-desc">形状05に標準偏差5.625 mmのノイズを加えました。土台30%に114点を足すと基準を通過しました。同じ点数の均一間引きは、どのノイズ水準も0/4でした。</p>
-<p class="fig-meta">本研究の人工データ</p>
+<p class="fig-title">図8-1　114点で壁・柱を回復</p>
+<p class="fig-meta">本研究の人工開発データ</p>
 </figcaption>
 </figure>
-<div class="fig-grid-2">
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="開口の左上隅と右上隅における無削減・均一間引き・形状特徴を考慮した間引きの支持点分布の比較図" decoding="async" loading="lazy" src="assets/fig-corner-support.webp"/>
+<img alt="開口の左上隅と右上隅における無削減・均一間引き・形状特徴を考慮した間引きの支持点分布の比較図" decoding="async" width="1600" height="1066" src="assets/fig-corner-support.webp"/>
 </div>
 <figcaption>
 <p class="fig-title">図8-2　開口の隅に残る点</p>
-<p class="fig-desc">間引き後に隅を支える点が少なくなり、一部の隅を測れなくなりました。</p>
-<p class="fig-meta">本研究の人工データ</p>
+<p class="fig-meta">本研究の人工開発データ</p>
 </figcaption>
 </figure>
-</div>
-</details>
 <!-- Canonical results-matrix.json rendered dynamically with SHA-256 verification -->
 <details class="matrix-history">
         <summary>11月28日から29日の比較表</summary>
+        <p>図8-1の形状05に標準偏差5.625 mmのノイズを加えました。土台30%に114点を足すと基準を通過しました。同じ点数の均一間引きは、どのノイズ水準も0/4でした。</p>
+        <p>図8-2では間引き後に隅を支える点が少なくなり、一部の隅を測れなくなりました。</p>
         <!-- RESEARCH RESULTS MATRIX START -->
 <section class="v-wrap v-section dashboard-results" id="latest-results" aria-labelledby="latest-results-title">
   <h2 id="latest-results-title">最新の結果</h2>
@@ -697,18 +673,17 @@
 <div class="wrap">
 <h3 id="noise-title">ノイズを加えた図面抽出</h3>
 <p class="section-lead">ノイズを加えると、従来の方法では図面が取れませんでした。抽出方法を見直すと通過数が回復しました。</p>
-<details class="supporting-details"><summary>抽出方法の比較（図8-3）と通過数</summary>
 <figure class="fig-card">
 <div class="fig-frame">
-<img alt="壁の水平断面を超拡大した3パネル比較。左はノイズなしで点が1 mm帯に一直線に並び24/24合格。中央は実測相当ノイズσ=5.63 mmで点が1 mm帯から外れて無削減から0/24に崩壊。右は改良抽出v2の±20 mm帯で無削減24/24に回復し50%間引きでは均一22/24対形状特徴20/24となる" decoding="async" loading="lazy" src="assets/fig-noise-pitfall.webp"/>
+<img alt="壁の水平断面を超拡大した3パネル比較。左はノイズなしで点が1 mm帯に一直線に並び24/24合格。中央は実測相当ノイズσ=5.63 mmで点が1 mm帯から外れて無削減から0/24に崩壊。右は改良抽出v2の±20 mm帯で無削減24/24に回復し50%間引きでは均一22/24対形状特徴20/24となる" decoding="async" width="1920" height="930" src="assets/fig-noise-pitfall.webp"/>
 </div>
 <figcaption>
-<p class="fig-title">図8-3　人工図面のノイズと抽出方法</p>
-<p class="fig-desc">抽出方法を見直すと、全点を使った場合は24/24に回復しました。50%の間引きでは、均一22/24、形状特徴20/24でした。</p>
-<p class="fig-meta">本研究の人工データ</p>
+<p class="fig-title">図8-3　ノイズと断面の抽出幅</p>
+<p class="fig-meta">本研究の人工開発データ</p>
 </figcaption>
 </figure>
-<details><summary>ノイズ水準ごとの通過数</summary>
+<details class="supporting-details"><summary>ノイズ水準ごとの通過数</summary>
+<p>図8-3では抽出方法を見直すと、全点を使った場合は24/24に回復しました。50%の間引きでは、均一22/24、形状特徴20/24でした。</p>
 <div class="table-scroll">
 <table class="data-table">
 <thead>
@@ -739,7 +714,6 @@
 </tbody>
 </table>
 </div>
-</details>
 </details>
 </div>
 </section>
@@ -2018,6 +1992,7 @@
       <p>卒業研究「点群データ活用における、生成AIの介入余地について」（仮題）研究管理マスタ（2026-11-30更新）。</p>
       <details><summary>実データの出典</summary>
         <p>Pellis et al. (2025) <em>Images&amp;PointClouds Cultural Heritage Dataset</em> v1.0.0（CC BY 4.0, Zenodo 14626611）、Pomerleau et al. <em>Challenging data sets for point cloud registration algorithms — Apartment</em>（ETH Zurich配布版3、2025年）（CC BY 4.0, doi:10.3929/ethz-b-000721626）。</p>
+        <p>図5-1は開発用のApartmentスキャン3・4を抽出・間引きして描画しました。図5-2・5-3は部材分類の開発に用いたPellis 1_SC・3_SSの写真と点群を縮小して重ね合わせました。</p>
       </details>
     </div>
   </footer>

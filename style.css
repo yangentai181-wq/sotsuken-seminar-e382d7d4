@@ -591,6 +591,10 @@ code {
 }
 
 /* 6-Stage Process Flow */
+.stage-diagram {
+  margin: 20px 0;
+}
+
 .stage-flow {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -769,6 +773,7 @@ code {
   flex-wrap: wrap;
   gap: 6px 10px;
   align-items: center;
+  margin: 0;
   font-size: 0.78rem;
   color: var(--muted);
 }
