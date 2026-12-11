@@ -390,7 +390,7 @@
 <section aria-labelledby="nb3-title" class="story-section" id="story-nb3">
 <div class="wrap">
 <h3 id="nb3-title">画像生成AIの追加試行（2026年12月11日）</h3>
-<p class="section-lead">点群の介入候補25件とは別に、画像生成AI（gemini-nano-banana-3、12月11日時点）を図面の壁線のSVG化と、点群の陰影画像の塗り分けに使いました。比較方法と成否の基準は実行前に固定しています。</p>
+<p class="section-lead">点群の介入候補25件とは別に、画像生成AI（gemini-nano-banana-3、12月11日時点）を図面の壁線のSVG化と、点群の陰影画像の塗り分けに使いました。比較方法と成否の基準は実行前に固定しています。あわせて、別のAIツールに内蔵された画像生成（モデル名は表示されない）で図面を清書させる試行も行いました。</p>
 <div class="table-scroll">
 <table class="data-table">
 <caption>画像生成AIの追加試行の結果（人工図面と陰影画像）</caption>
@@ -398,11 +398,12 @@
 <tbody>
 <tr><th scope="row">図面の壁線のSVG化（重劣化した人工図面10枚）</th><td>成立</td><td>F1（拾い漏れと拾い過ぎをまとめた得点）の平均はAI 0.90、固定手順 0.78。10枚中9枚でAIが高い。事前の3条件をすべて満たした。別実装の再計算でも成立</td></tr>
 <tr><th scope="row">同じ試行のきれいな図面・スキャン風の図面20枚</th><td>差は小さい</td><td>AI 0.991、固定手順 0.997。AIの低下は0.006で、基準の0.02以内。固定手順がほぼ満点の条件</td></tr>
+<tr><th scope="row">図面を画像生成で清書してから固定手順で壁線を取り出す（重劣化した人工図面10枚）</th><td>成立</td><td>F1の平均は清書あり 0.94、固定手順だけ 0.78。10枚すべてで清書ありが高い。きれいな図面・スキャン風の図面20枚では下がらなかった。事前の3条件をすべて満たした。別実装の再計算でも成立</td></tr>
 <tr><th scope="row">点群の陰影画像の部材の塗り分け（10枚）</th><td>不成立（2回とも）</td><td>平均のmIoU（部材ごとの重なり率の平均）の差は、アプリ版 +0.057、API版 +0.025。基準は +0.10 以上で、AIが高いのは10枚中6枚（基準は9枚以上）</td></tr>
 </tbody>
 </table>
 </div>
-<p>言えるのは、この人工図面30枚、この指示文、12月11日時点のモデルでの結果までです。図面のSVG化に使った重劣化10枚は、別の試し図面で固定手順がほぼ満点と分かったあと、AIの出力を見る前に加えた組です。壁は軸に沿った矩形や多角形で返ることが多く、斜めの壁は評価していません。紙の図面と実案件の図面は未検証です。図面の別条件の試行は判定待ちで、結果を載せていません。</p>
+<p>言えるのは、この人工図面30枚、この指示文、12月11日時点のモデルでの結果までです。図面のSVG化に使った重劣化10枚は、別の試し図面で固定手順がほぼ満点と分かったあと、AIの出力を見る前に加えた組です。壁は軸に沿った矩形や多角形で返ることが多く、斜めの壁は評価していません。紙の図面と実案件の図面は未検証です。清書の試行は、モデル名が表示されない画像生成によるもので、Nano Banana 3 の結果とは扱いません。清書は線の描き直しなので、寸法の正しさは保証しません。</p>
 </div>
 </section>
     <div class="chapter-scope" id="ch4-scope">
@@ -904,8 +905,8 @@
   <div class="goal-roadmap-progress">
     <div class="goal-roadmap-score" id="goal-roadmap-count"><strong>項目 17/30 完了</strong><strong>56.7%</strong></div>
     <progress value="17" max="30" aria-labelledby="goal-roadmap-count"></progress>
-    <div class="goal-roadmap-score goal-roadmap-action-score" id="goal-roadmap-action-count"><strong>部分作業 79/92 完了</strong><strong title="2026年11月28日18時（日本時間）以降に完了">今夜 +71</strong></div>
-    <progress class="goal-roadmap-action-progress" value="79" max="92" aria-labelledby="goal-roadmap-action-count"></progress>
+    <div class="goal-roadmap-score goal-roadmap-action-score" id="goal-roadmap-action-count"><strong>部分作業 81/92 完了</strong><strong title="2026年11月28日18時（日本時間）以降に完了">今夜 +73</strong></div>
+    <progress class="goal-roadmap-action-progress" value="81" max="92" aria-labelledby="goal-roadmap-action-count"></progress>
     <p>実データの検証と主張・証拠の対応表を含む30項目を集計しています。共通の土台と用途別の追加点の設計・開発試行などを部分作業に追加しました。</p>
   </div>
   <dl class="goal-roadmap-metrics">
@@ -941,12 +942,12 @@
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-supervisor-review">
     <summary><span class="goal-roadmap-label">卒論初稿を筆者の通読に向けて準備する</span><time datetime="2026-12-22">12月22日（計画）</time><span class="goal-roadmap-status" data-status="done">完了</span></summary>
-    <div><p><strong>完了条件</strong>　実行担当のAIが通読用の初稿と指摘対応表をまとめ、AIが版と確認事項を照合する。指導教員への共有は筆者の指示があった場合に筆者が行う。</p><p><strong>先に完了する項目</strong>　<a href="#goal-item-write-thesis">卒論初稿を統合して通読用に整える</a></p><p>12/22初稿確定向けの筆者通読パッケージ先行版を12/6に組版・照合済み（docs/longrun/review-copy-2026-12-22/）。12/22（またはK4・I到着時）に差分確認のうえ窓口経由で筆者へ正式渡しし、筆者は1/5・1/8の夜に通読する。 2026-12-06〜07、残-01の書誌を公開一次情報で再照合（4行・6資料を確定、8行・11資料は未確定のまま理由を記録。Gemini抜き取り照合で不一致0）。梗概v5.3との整合点検で数値・判定は一致し、12/22に初稿第9章と図4副題の『正解を付けた主体』を第6章に合わせる1件、1/17に発表資料の申し送り3件。12/8に12/22反映パッチ案（未適用）に着手したがCodexが使えず停止し、12/9にClaude Sonnetで作り直した（11項目・4ファイル、一時コピーでの適用試験が通過、正本・通読版のSHA-256は不変）。Gemini照合で不一致0。S193の会議版DOIは12/9時点で未解決のため12/22に再確認。12/22にAIが正本へ適用する。 12/9夜、付属文書4点（未確定・筆者待ち一覧、筆者通読ガイド、指摘対応表、照合記録）の同期案を作成（16項目、未適用。Gemini照合で不一致1件＝U-06の日程の束ね表記→修正しAIが確認、適用試験は再実行で通過）。12/22に置換表_v2.jsonと置換表_付属文書.jsonを各1回だけ当てる。 12/11、Astra査読の推奨A（筆者承認、item 15）により12/22の確定手順を固定した：担当は照合担当のAI（coordinator.jsonのactive）、正本はdocs/thesis-draft-2026-11-30-title/（マニフェスト4c3eb5f2…）、候補は通読版.pdf（839cdd9f…）と未適用の置換表_v2.json（fbd27bb5…）・置換表_付属文書.json（4bf76d83…）、確定日12/22。当日は同時手編集を点検してから照合済み差分だけを各1回適用し、再組版、図4の正解付与主体・数値・分母・判定・根拠・差分頁とともに窓口へ正式に渡す。未受領の人対照（K4・I）は現行の既定記述で初稿を成立させる。再開は既存の本項目とボットの12/22の依頼で行い、新しいタスクは作らない。初稿確定と先生への送付は早めない。 12/11夜、筆者の指示で確定を12/22から前倒しした。照合済みの置換表 v2→付属文書→v3→v4 を各1回、正本へ当てた。別系統Claudeの照合で出た不一致4件（表3の行数、試行B′の枚数、満たした範囲の列挙2か所）を v4.1 で直し、再照合で不一致0件。確定版の通読版はA4・53頁。K4・Iは未受領で既定の記述のまま。試行B′は判定待ちのままで、判定後にv5として足す。残-02は提出版で削除を推奨。指導教員への共有は筆者が行う。 窓口が筆者へ渡した時点で完了にする。 12/11、確定版の頁を確かめて筆者へ渡した。追加の既定（窓口）：1/12の提出版を組むとき、残-02の削除と一緒に、第10章の内部の作業名を読者向けに言い換えるか削る。数値と限定の言葉は変えず、別系統で照合する。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#roadmap-10">原稿確認の条件</a></li><li><a href="#thesis-draft-prep">章別草稿の準備</a></li><li><a href="#thesis-results-prep">第6章の予備比較結果と図表の出典照合</a></li><li><a href="#goal-roadmap">公式コース65304の日程と作業計画</a></li><li><a href="#goal-roadmap">残-01 書誌確認</a></li><li><a href="#goal-roadmap">梗概v5.3と初稿・発表資料の整合点検</a></li><li><a href="#goal-roadmap">12/22反映パッチ案（差分一覧・Gemini照合で不一致0）</a></li><li><a href="#goal-roadmap">付属文書の同期案</a></li><li><a href="#goal-roadmap">12/22初稿の確定手順（担当・正本・候補・差分のSHA-256）</a></li><li><a href="#goal-roadmap">初稿の確定記録（12/11前倒し、v2〜v4.1適用・照合）</a></li><li><a href="#goal-roadmap">確定版の別系統照合（不一致4→v4.1で0）</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　実行担当のAIが通読用の初稿と指摘対応表をまとめ、AIが版と確認事項を照合する。指導教員への共有は筆者の指示があった場合に筆者が行う。</p><p><strong>先に完了する項目</strong>　<a href="#goal-item-write-thesis">卒論初稿を統合して通読用に整える</a></p><p>12/22初稿確定向けの筆者通読パッケージ先行版を12/6に組版・照合済み（docs/longrun/review-copy-2026-12-22/）。12/22（またはK4・I到着時）に差分確認のうえ窓口経由で筆者へ正式渡しし、筆者は1/5・1/8の夜に通読する。 2026-12-06〜07、残-01の書誌を公開一次情報で再照合（4行・6資料を確定、8行・11資料は未確定のまま理由を記録。Gemini抜き取り照合で不一致0）。梗概v5.3との整合点検で数値・判定は一致し、12/22に初稿第9章と図4副題の『正解を付けた主体』を第6章に合わせる1件、1/17に発表資料の申し送り3件。12/8に12/22反映パッチ案（未適用）に着手したがCodexが使えず停止し、12/9にClaude Sonnetで作り直した（11項目・4ファイル、一時コピーでの適用試験が通過、正本・通読版のSHA-256は不変）。Gemini照合で不一致0。S193の会議版DOIは12/9時点で未解決のため12/22に再確認。12/22にAIが正本へ適用する。 12/9夜、付属文書4点（未確定・筆者待ち一覧、筆者通読ガイド、指摘対応表、照合記録）の同期案を作成（16項目、未適用。Gemini照合で不一致1件＝U-06の日程の束ね表記→修正しAIが確認、適用試験は再実行で通過）。12/22に置換表_v2.jsonと置換表_付属文書.jsonを各1回だけ当てる。 12/11、Astra査読の推奨A（筆者承認、item 15）により12/22の確定手順を固定した：担当は照合担当のAI（coordinator.jsonのactive）、正本はdocs/thesis-draft-2026-11-30-title/（マニフェスト4c3eb5f2…）、候補は通読版.pdf（839cdd9f…）と未適用の置換表_v2.json（fbd27bb5…）・置換表_付属文書.json（4bf76d83…）、確定日12/22。当日は同時手編集を点検してから照合済み差分だけを各1回適用し、再組版、図4の正解付与主体・数値・分母・判定・根拠・差分頁とともに窓口へ正式に渡す。未受領の人対照（K4・I）は現行の既定記述で初稿を成立させる。再開は既存の本項目とボットの12/22の依頼で行い、新しいタスクは作らない。初稿確定と先生への送付は早めない。 12/11夜、筆者の指示で確定を12/22から前倒しした。照合済みの置換表 v2→付属文書→v3→v4 を各1回、正本へ当てた。別系統Claudeの照合で出た不一致4件（表3の行数、試行B′の枚数、満たした範囲の列挙2か所）を v4.1 で直し、再照合で不一致0件。確定版の通読版はA4・53頁。K4・Iは未受領で既定の記述のまま。試行B′は判定待ちのまま確定し、同日夜に判定を足した（末尾）。残-02は提出版で削除を推奨。指導教員への共有は筆者が行う。 窓口が筆者へ渡した時点で完了にする。 12/11、確定版の頁を確かめて筆者へ渡した。追加の既定（窓口）：1/12の提出版を組むとき、残-02の削除と一緒に、第10章の内部の作業名を読者向けに言い換えるか削る。数値と限定の言葉は変えず、別系統で照合する。 12/11夜、試行B′の判定（成立）を差分v5として正本へ1回だけ当てた。別系統の照合で不一致0件、頁数は53のまま変わらない。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#roadmap-10">原稿確認の条件</a></li><li><a href="#thesis-draft-prep">章別草稿の準備</a></li><li><a href="#thesis-results-prep">第6章の予備比較結果と図表の出典照合</a></li><li><a href="#goal-roadmap">公式コース65304の日程と作業計画</a></li><li><a href="#goal-roadmap">残-01 書誌確認</a></li><li><a href="#goal-roadmap">梗概v5.3と初稿・発表資料の整合点検</a></li><li><a href="#goal-roadmap">12/22反映パッチ案（差分一覧・Gemini照合で不一致0）</a></li><li><a href="#goal-roadmap">付属文書の同期案</a></li><li><a href="#goal-roadmap">12/22初稿の確定手順（担当・正本・候補・差分のSHA-256）</a></li><li><a href="#goal-roadmap">初稿の確定記録（12/11前倒し、v2〜v4.1適用・照合）</a></li><li><a href="#goal-roadmap">確定版の別系統照合（不一致4→v4.1で0）</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-read-thesis">
     <summary><span class="goal-roadmap-label">筆者が卒論を通読し修正する</span><time datetime="2027-01-10">2027年1月10日（計画）</time><span class="goal-roadmap-status" data-status="pending">未着手</span></summary>
-    <div><p><strong>完了条件</strong>　筆者が1/5・1/8の夜に各45分通読し、1/10に30分で修正と指摘の採否を確認する。実行担当のAIが修正を反映し、AIが指摘対応表と改訂稿を照合する。</p><p><strong>先に完了する項目</strong>　<a href="#goal-item-supervisor-review">卒論初稿を筆者の通読に向けて準備する</a></p><p>1/5〜1/10の通読・修正確認の枠は12/6に筆者が確定。教員への共有は筆者が指示した場合に限る。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#goal-roadmap">公式コース65304の日程と作業計画</a></li></ul></div>
+    <div><p><strong>完了条件</strong>　筆者が1/5・1/8の夜に各45分通読し、1/10に30分で修正と指摘の採否を確認する。実行担当のAIが修正を反映し、AIが指摘対応表と改訂稿を照合する。</p><p><strong>先に完了する項目</strong>　<a href="#goal-item-supervisor-review">卒論初稿を筆者の通読に向けて準備する</a></p><p>1/5〜1/10の通読・修正確認の枠は12/6に筆者が確定。初稿は12/11に筆者の指示で前倒しして確定し、同日窓口が筆者に渡した（通読版A4・53頁。人による対照K4・Iは未受領のため既定の記述）。12/22の正式渡しは不要になった。教員への共有は筆者が行う。</p><ul class="goal-roadmap-evidence" aria-label="根拠"><li><a href="#goal-roadmap">公式コース65304の日程と作業計画</a></li><li><a href="#goal-roadmap">初稿の確定記録（12/11）</a></li></ul></div>
   </details>
 </li><li>
   <details class="goal-roadmap-item" id="goal-item-register-title">
@@ -1168,15 +1169,19 @@
         <!-- RESEARCH LOG START -->
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <h2 id="research-log-title">研究ログ</h2>
-<p class="log-meta">78件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">79件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-12-11" open><summary><time datetime="2026-12-11">2026.12.11</time><span>3件<span class="log-day-categories">文献・資料・予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-12-11" open><summary><time datetime="2026-12-11">2026.12.11</time><span>4件<span class="log-day-categories">予備実験・文献・資料</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261211-nb3-bprime-cleanup"><span class="log-category">予備実験</span><h3>画像生成AIで図面を清書してから壁線を取り出す試行：成立</h3><p>重劣化した人工図面10枚を画像生成AI（別のAIツールに内蔵、モデル名は表示されない）で清書してから固定手順で壁線を取り出す試行を、比較方法と成否の基準を実行前に固定して行った。F1の平均は清書あり 0.94、固定手順だけ 0.78で、10枚すべてで清書ありが高く、きれいな図面・スキャン風の図面20枚では下がらなかった。事前の3条件をすべて満たして成立し、別実装の再計算でも成立で一致した。この判定を論文に同日に足し、別系統の照合で不一致は0件、頁数53は変わらなかった。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 評価は人工図面30枚だけで、紙の図面と実案件は未検証。清書は線の描き直しで、寸法の正しさは保証しない。モデル名が表示されない画像生成で、Nano Banana 3の結果とは扱わない。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#story-nb3">画像生成AIの追加試行 →</a></div><span>記録追加：2026-12-11</span></div></article>
 <article class="log-entry" id="log-20261211-thesis-first-draft-fixed"><span class="log-category">文献・資料</span><h3>論文初稿の確定（前倒し）：照合済みの差分を当て、別系統の照合で不一致0件</h3><p>筆者の指示で、論文初稿の確定を12月22日から前倒しした。照合済みの差分（参考文献と採点主体の訂正、Nano Banana 3の追加試行、筆者の決定2件、照合の指摘4件の修正）を当て、別系統の照合で不一致は0件だった。通読版はA4・53頁で、図6点・表18点。第6章の前半44件の正解は筆者未確認のままで、後半80件は筆者が確認した（事後の申告で、記録はない）。試行B′は判定待ちで、人による対照（K4・I）は未受領のため、未実施の記述のままにした。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 筆者の通読（1月5日・8日・10日）。1月12日の題目登録と提出用PDFの固定。試行B′の判定後に差分を足す。指導教員への共有は筆者が行う。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#thesis-draft-prep">論文の章立てと確認状況 →</a><a href="#ch10">結論の範囲 →</a></div><span>記録追加：2026-12-11</span></div></article>
 <article class="log-entry" id="log-20261211-abstract-v6-3-conclusion"><span class="log-category">文献・資料</span><h3>仮梗概v6.3と結論の整理：成立した作業の共通点と不成立の位置づけ</h3><p>仮梗概v6.3の数字と限定を、介入候補の集計（延べ25件で成立8、不成立10、前提不成立2、途中・保留2、未着手3）と画像生成AIの追加試行に合わせて、公開ページの結果と結論に反映した。成立した作業に共通するのは、答えの根拠が入力の中にそろっていたこと。根拠が入力の外にある用途の選択や規則づくりの試行は事前基準に届かず、これは効かない所を事前基準で切り分けた結果と位置づけた。実務に言えるのは事前基準を満たした範囲に限り、実案件・紙の図面・CRASLABの比較は未検証と明記した。処理条件の読取り80件の正解は、筆者が12月11日に確認したと申告している（日時・方法・件ごとの記録はない）。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 論文本文への反映は12月22日の初稿で適用する。実案件の納品検収、紙の図面、CRASLABの方式比較は未検証。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ch10">結論の範囲 →</a><a href="#story-intervention-map">介入余地の地図 →</a></div><span>記録追加：2026-12-11</span></div></article>
+<details class="log-archive"><summary>もっと見る（1件）</summary><div class="log-entries">
 <article class="log-entry" id="log-20261211-nb3-additional-trials"><span class="log-category">予備実験</span><h3>画像生成AIの追加試行：図面のSVG化は成立、陰影画像の塗り分けは不成立</h3><p>画像生成AI（gemini-nano-banana-3、12月11日時点）を、比較方法と成否の基準を実行前に固定して試した。重劣化した人工図面10枚の壁線のSVG化は、F1の平均がAI 0.90、固定手順 0.78で、10枚中9枚でAIが高く、きれいな図面・スキャン風の図面20枚でのAIの低下は0.006（基準0.02以内）で、事前の3条件を満たして成立した。別実装の再計算でも成立で一致した。点群の陰影画像の部材の塗り分けは、アプリ版（平均mIoUの差 +0.057）とAPI版（+0.025）の2回とも、基準の +0.10 に届かず不成立だった。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 評価は人工図面30枚と陰影画像10枚だけで、紙の図面と実案件は未検証。重劣化10枚は、固定手順がほぼ満点の別の試し図面を見たあとにAIの出力を見る前に加えた組。図面の別条件の試行は判定待ちで、結果は載せていない。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#story-nb3">画像生成AIの追加試行 →</a></div><span>記録追加：2026-12-11</span></div></article>
+</div></details>
 </div></details>
 <details class="log-archive" id="archived-research-log"><summary>以前の日付の記録（75件）</summary><div class="log-days">
 <details class="log-day" id="log-day-2026-12-06"><summary><time datetime="2026-12-06">2026.12.06</time><span>1件<span class="log-day-categories">マスタ整備</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
