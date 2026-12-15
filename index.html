@@ -905,13 +905,13 @@
   <div class="goal-roadmap-progress">
     <div class="goal-roadmap-score" id="goal-roadmap-count"><strong>項目 17/30 完了</strong><strong>56.7%</strong></div>
     <progress value="17" max="30" aria-labelledby="goal-roadmap-count"></progress>
-    <div class="goal-roadmap-score goal-roadmap-action-score" id="goal-roadmap-action-count"><strong>部分作業 96/108 完了</strong><strong title="2026年11月28日18時（日本時間）以降に完了">今夜 +88</strong></div>
-    <progress class="goal-roadmap-action-progress" value="96" max="108" aria-labelledby="goal-roadmap-action-count"></progress>
+    <div class="goal-roadmap-score goal-roadmap-action-score" id="goal-roadmap-action-count"><strong>部分作業 98/109 完了</strong><strong title="2026年11月28日18時（日本時間）以降に完了">今夜 +90</strong></div>
+    <progress class="goal-roadmap-action-progress" value="98" max="109" aria-labelledby="goal-roadmap-action-count"></progress>
     <p>実データの検証と主張・証拠の対応表を含む30項目を集計しています。共通の土台と用途別の追加点の設計・開発試行などを部分作業に追加しました。</p>
   </div>
   <dl class="goal-roadmap-metrics">
     <div id="goal-roadmap-current"><dt>今ここ</dt><dd><a href="#goal-item-draft-abstract">仮梗概を提出</a></dd></div>
-    <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2027-01-12">2027年1月12日</time> <strong>あと28日</strong> <span>研究タイトルをMoodleに登録する</span> <span>期限経過 1件</span> <small>ビルド日 2026-12-15 基準</small></dd></div>
+    <div id="goal-roadmap-deadline"><dt>次の締切</dt><dd><time datetime="2027-01-12">2027年1月12日</time> <strong>あと27日</strong> <span>研究タイトルをMoodleに登録する</span> <span>期限経過 1件</span> <small>ビルド日 2026-12-16 基準</small></dd></div>
     <div id="goal-roadmap-blocker"><dt>阻害</dt><dd>現在の阻害なし</dd></div>
   </dl>
 
@@ -1169,15 +1169,21 @@
         <!-- RESEARCH LOG START -->
 <section class="v-wrap v-section" id="research-log" aria-labelledby="research-log-title">
 <h2 id="research-log-title">研究ログ</h2>
-<p class="log-meta">89件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
+<p class="log-meta">91件 · 新しい日付から表示 · 同日の項目順は作業順を表しません</p>
 <div class="log-days">
-<details class="log-day" id="log-day-2026-12-15" open><summary><time datetime="2026-12-15">2026.12.15</time><span>2件<span class="log-day-categories">予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<details class="log-day" id="log-day-2026-12-16" open><summary><time datetime="2026-12-16">2026.12.16</time><span>2件<span class="log-day-categories">予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
+<article class="log-entry" id="log-20261216-gen-n1-compliance-review"><span class="log-category">予備実験</span><h3>模擬納品物の要領適合点検（N1）を世代の違う生成AIで比べた（追加の試し）</h3><p>N2と同じ形で、事前登録を固定してから同じ課題・入力・採点規則で5世代×3回を回した。元の判定を引き継げない300件は、モデル名と世代を伏せて2人（ClaudeとGemini）が独立に判定し、食い違った2件は事前登録どおり検出なしとして数えた。結果、5世代すべてが3回とも専用判定・キーワード基準（不適合20束のうち13束以上を検出し誤警報0）に届き、事前登録の「世代で変わらなかった」に当たった。最古世代も20束中19〜20束を検出した。判定者1人だけで採点しても判定は変わらない。AIが隔離の記録と警報を出した束の集合を数え直し一致を確認した。</p><p class="log-remaining"><strong>当時の残り・限界</strong> N1は最古世代で既にできていた課題で、「前の世代ではできなかった」の根拠には使わない。元のN1の全4対照に対する判定（不成立）は構造上限によるもので変えない。差が出なかった課題として全課題の比較表に並べ、1/10の論文修正へ反映する。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ch4">第4章の結果と範囲 →</a><a href="#log-20261213-n2-generations">処理条件の読取りの世代別（N2） →</a></div><span>記録追加：2026-12-16</span></div></article>
+<article class="log-entry" id="log-20261216-gen-g9-staircase-mep-code-audit"><span class="log-category">予備実験</span><h3>階段・踊り場・手すり・天井配管を含む3D点群の復元と建築基準の検収判定を世代の違う生成AIで比べた（追加の試しG9）</h3><p>事前登録固定前に隠れ評価データとは別の開発用5シーンだけで非AI対照・純numpy参照・最古世代を1回ずつ確認し、最古世代が段数一致0/5と参照（5/5）から離れていたため課題と採点器を変えずに固定した。隠れ15シーン・検収75項目で事前基準（段数一致0.80以上、蹴上げ・踏面の誤差40mm以下、幅20mm以下、手すり40mm以下、頭上50mm以下、検収一致0.85以上、全シーンでエラーなし、5秒以下）の下で5世代×3回を回した結果、成立の回数は古い順に0・1・0・3・2回で、事前基準「前の世代ではできなかった」を満たした。最古世代は3回とも段数を取り違え（段数一致0.20〜0.60）、第4世代は3回とも、最新世代は2回、検収75/75と誤差1mm前後で復元した。最新世代の残り1回と第2・第3世代の不成立の多くは一部シーンでの実行時エラーによる。AIが既存の採点器を使わず事前登録の定義から書いた再計算で全15枠の合否と指標を照合し不一致0、隔離の機械検査も全採択回で確認した。</p><p class="log-remaining"><strong>当時の残り・限界</strong> 成立の回数は世代順に単調ではなく（第3世代0回、第4世代3回、最新世代2回）、最新世代が第4世代を上回ったとは言えない。差が出なかった課題と事前難易度調整の履歴も含めて、全課題を同じ比較表に並べて1/10の論文修正へ反映する。</p>
+<div class="log-entry-foot"><div class="log-links"><a href="#ch4">第4章の結果と範囲 →</a><a href="#log-20261215-gen-g8-asbuilt-bim-compliance">壁線・開口復元と検収判定の世代別（G8） →</a></div><span>記録追加：2026-12-16</span></div></article>
+</div></details>
+<details class="log-archive" id="archived-research-log"><summary>以前の日付の記録（89件）</summary><div class="log-days">
+<details class="log-day" id="log-day-2026-12-15"><summary><time datetime="2026-12-15">2026.12.15</time><span>2件<span class="log-day-categories">予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
 <article class="log-entry" id="log-20261215-gen-g8-asbuilt-bim-compliance"><span class="log-category">予備実験</span><h3>3D傾斜と壁際棚遮蔽を含む点群からの壁線・開口復元と建築検収判定を世代の違う生成AIで比べた（追加の試しG8）</h3><p>事前登録固定前に隠れ評価データとは別の開発用5シーンのみで非AI対照と最古世代の難易度調整を2回実施した（初回は傾斜・遮蔽なしで最古世代がほぼ満点となったため、±6度の3D傾斜・壁際大型棚による遮蔽欠損2台・可変6〜7壁および3〜5開口を導入した第2版へ改訂し、最古世代が壁F1 0.650・最小壁F1 0.195・開口F1 0.615、純numpy参照が壁F1 0.981・開口F1 0.783へ分離することを確認して固定）。隠れ15シーン・61開口・60検収項目で事前基準（平均壁F1 0.85以上・最小壁F1 0.75以上・開口F1 0.75以上・検収一致率0.80以上・5秒以下）の下5世代×3回を回した結果、最古世代は0/3回不成立（開口F1 0.352〜0.532、壁際棚の遮蔽を誤検出）、第2世代は2/3回、第3世代は1/3回（2回目の時間切れ2回で実行不能）、第4世代は3/3回、最新世代は3/3回すべて完全一致（壁F1 1.000・開口F1 1.000 [61/0/0]・検収一致1.000 [60/60]）となり、事前基準「前の世代ではできなかった」を満たした。別の生成AIによる生出力再実行・隔離監査で全15枠不一致0を確認。</p><p class="log-remaining"><strong>当時の残り・限界</strong> N2とG1〜G8の計9課題が独立照合まで完了し、点群利用の第1〜6段階すべてで「前の世代ではできなかった」の照合済み根拠がそろった（成立5課題：N2・G1・G6・G7・G8、結果の表のみ1課題：G5、世代で変わらなかった3課題：G2・G3・G4）。差が出なかった課題および事前難易度調整の2回の履歴も含めて全9課題を同一の比較表に並べて1/10の論文修正へ反映する。N1世代別の別系統判定者Aは残り枠回復後に実施する。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ch4">第4章の結果と範囲 →</a><a href="#log-20261215-gen-g7-feature-preserving-thinning">2%極端軽量化の世代別（G7） →</a></div><span>記録追加：2026-12-15</span></div></article>
 <article class="log-entry" id="log-20261215-gen-g7-feature-preserving-thinning"><span class="log-category">予備実験</span><h3>2%極端軽量化における形状特徴保存の間引きを世代の違う生成AIで比べた（追加の試しG7）</h3><p>事前登録固定前に隠れ評価データとは別の開発用5シーンのみで非AI均一ランダム対照（隅・開口縁10cm被覆0.102・細長少数派12cm被覆0.290）と最古世代1回（隅・開口縁0.127・細長0.345、純numpy参照0.746・1.000）を確認し、課題改変なしで基準（隠れ15シーン・2%保持で外れ値率0.015以下・隅および開口縁0.60以上・細長少数派0.80以上・全体面p95 0.60m以下・5秒以下）を固定して5世代×3回を回した。古い2世代はともに0/3回不成立（隅・開口縁被覆0.116〜0.217）、新しい3世代は全回成立（3/3・3/3・3/3、隅・開口縁0.938〜0.969・細長少数派0.956〜1.000、最新世代は全3回で外れ値率0.0009〜0.0010・全体面p95 0.396〜0.399m）となり、事前基準「前の世代ではできなかった」を満たした。別の生成AIによる生出力再検証で全15回初回隔離通過・不一致0を確認。</p><p class="log-remaining"><strong>当時の残り・限界</strong> N2とG1〜G7の計8課題（点群利用の第1〜6段階を網羅）が独立照合まで完了した（前の世代ではできなかった成立4課題：N2・G1・G6・G7、結果の表のみ1課題：G5、世代で変わらなかった3課題：G2・G3・G4）。全8課題を差が出なかった課題や事前確認の事実も含めて同一の比較表に並べて1/10の論文修正へ反映する。N1世代別の別系統判定者Aは残り枠回復後に実施する。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ch4">第4章の結果と範囲 →</a><a href="#log-20261214-gen-g1-rule-discovery">人工点群規則の世代別（G1） →</a></div><span>記録追加：2026-12-15</span></div></article>
 </div></details>
-<details class="log-archive" id="archived-research-log"><summary>以前の日付の記録（87件）</summary><div class="log-days">
 <details class="log-day" id="log-day-2026-12-14"><summary><time datetime="2026-12-14">2026.12.14</time><span>6件<span class="log-day-categories">予備実験</span></span><span class="log-toggle" aria-hidden="true"></span></summary><div class="log-entries">
 <article class="log-entry" id="log-20261214-gen-g6-registration-change-detection"><span class="log-category">予備実験</span><h3>未知剛体位置合わせ＋遮蔽考慮の変化検出を世代の違う生成AIで比べた（追加の試しG6）</h3><p>事前登録固定前に隠れ評価データとは別の開発用5シーンのみで非AI対照（位置合わせ0/5・変化F1 0.0）と最古世代1回（厳格隔離通過も5シーンで120秒超過、純numpy参照は5/5・変化F1 0.9091・0.43秒/シーン）を確認し、課題改変なしで基準（隠れ15シーン・30変化で位置合わせ80%以上・変化F1 0.75以上・5秒以下）を固定して5世代×3回を回した。最古世代は0/3回不成立（実行失敗・120秒超過・6/15・F1 0.3256）、中間2世代は2/3・1/3回、最新の2世代は全3回成立（最新世代は全3回とも位置合わせ15/15・中央値0.009〜0.010度/0.8〜1.2mm・変化F1 0.931〜0.966・0.11〜0.16秒/シーン、可視性チェックなしの単純差分は誤検出97件でF1 0.3822）となり、事前基準「前の世代ではできなかった」を満たした。別の生成AIによる生出力再検証で15枠不一致0・採択13回すべて初回厳格隔離通過を確認。</p><p class="log-remaining"><strong>当時の残り・限界</strong> G1〜G6とN2の計7課題が独立照合まで完了した（前の世代ではできなかった成立3課題：N2・G1・G6、結果の表のみ1課題：G5、世代で変わらなかった3課題：G2・G3・G4）。全7課題を差が出なかった課題や事前確認の事実も含めて同一の比較表に並べて論文へ反映する。N1世代別の別系統判定者Aは残り枠回復後に実施する。</p>
 <div class="log-entry-foot"><div class="log-links"><a href="#ch4">第4章の結果と範囲 →</a><a href="#log-20261214-gen-g1-rule-discovery">人工点群規則の世代別（G1） →</a></div><span>記録追加：2026-12-15</span></div></article>
